@@ -9,7 +9,7 @@ use calabi_client::{
     ws::{AccountFrame, ServerMessage, StreamData, Subscription},
 };
 
-const BTC_USDC: u64 = 1;
+const BTC_USDC: u64 = 0;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {

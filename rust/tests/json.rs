@@ -1,6 +1,6 @@
-//! Every fixture is a golden JSON file of the server. Each one must decode, and
-//! encode back to the same JSON: a field the client types lack shows up as a
-//! difference.
+//! Every fixture in `testdata/fixtures/` is a golden JSON file of the server.
+//! Each one must decode, and encode back to the same JSON: a field the client
+//! types lack shows up as a difference.
 
 use std::{fs, path::Path};
 
@@ -22,7 +22,7 @@ use serde_json::Value;
 
 fn fixture(name: &str) -> Value {
     let path = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("tests/fixtures")
+        .join("../testdata/fixtures")
         .join(format!("{name}.json"));
     serde_json::from_str(&fs::read_to_string(&path).unwrap()).unwrap()
 }

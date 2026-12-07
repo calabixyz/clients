@@ -1,2 +1,16 @@
-/target
+# Build output
+target/
+dist/
+*.egg-info/
+
+# Python environments and caches
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# Local only
 CLAUDE.md
+.claude/

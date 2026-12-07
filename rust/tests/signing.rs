@@ -1,8 +1,11 @@
-//! Signed bytes and digests against the chain's golden vectors: one sample of
-//! every payload in one fixed envelope. A failure means the encoding changed;
-//! fix the encoding, never the vector.
+//! Signed bytes and digests against the chain's golden vectors
+//! (`testdata/vectors/chain_goldens.json`): one sample of every payload in one
+//! fixed envelope. A failure means the encoding changed: fix the encoding,
+//! never the vector.
 
-use alloy_primitives::{Address, address};
+use std::{fs, path::Path};
+
+use alloy_primitives::{Address, B256, Bytes, address};
 use calabi_client::{
     ChainId, PrivateKeySigner, Transaction,
     tx::{
@@ -14,6 +17,7 @@ use calabi_client::{
     types::{MarginMode, OrderSide},
 };
 use rust_decimal::dec;
+use serde::Deserialize;
 
 const ACCOUNT: Address = address!("276c57e99bc2cc04ebb73d055a489cec1b5859e6");
 const OTHER: Address = address!("40311e55f7770cc1de7330f7345ea87dac6d6ca8");
@@ -171,114 +175,26 @@ fn samples() -> Vec<(&'static str, Payload)> {
     ]
 }
 
-/// `(sample, BCS of the envelope, digest the key signs)`.
-const GOLDENS: &[(&str, &str, &str)] = &[
-    (
-        "PlaceOrder",
-        "276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce990100000100000201000000000000000003302e35010536333930300200012a0000000000000001000000000000000103302e3501053634313030020000",
-        "bfd3febfe414455912e6f9db82c7ec3c9a5f3362bc4ce952346ce194ca78044d",
-    ),
-    (
-        "ModifyOrderSize",
-        "276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce99010000010001b12300000000000004302e3235",
-        "7f2935b944998e7c73aec0b7a5430915fc8a9305579bae73ad05a52ba351cf9b",
-    ),
-    (
-        "CancelOrders",
-        "276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce9901000001000202b123000000000000b2230000000000000000",
-        "caac5df3333bb18d8ce0b3d5532ee8038eb24be57a79e3ef916bdaa5ae82eb5e",
-    ),
-    (
-        "CancelByCloid",
-        "276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce99010000010003022a000000000000002b00000000000000",
-        "697b3b54d5e998b6489b7d7bbc097c1900dd4b8490c5a7659dbfc341c8164e9b",
-    ),
-    (
-        "SetPositionTpSl",
-        "276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce990100000100040100000000000000010537303030300004302e30310105363030303001053539353030",
-        "f242e394e0847e784ff8c40b9bef8c20adb377ba601992edd6704a002256305c",
-    ),
-    (
-        "PlaceBracketOrder",
-        "276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce9901000001000501000000000000000003302e35010536343030300000012b00000000000000010537303030300105373031303000",
-        "42c8ebcfea01fa6fcca2d8e6039d2b2b42fabb46d19c90a6c15c7b5a6c2689b7",
-    ),
-    (
-        "AdjustIsolatedMargin",
-        "276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce99010000010006276c57e99bc2cc04ebb73d055a489cec1b5859e60100000000000000052d32352e35",
-        "80b2940c30546f2e45403534a786e9374599719ff3836d136534a19eeb7bd35c",
-    ),
-    (
-        "SetLeverage",
-        "276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce99010000010007276c57e99bc2cc04ebb73d055a489cec1b5859e60100000000000000023130",
-        "0ed11864bc5e9ecd787833e2cc36e5b20dd84f5efad68427ca40eaac4bd3ea78",
-    ),
-    (
-        "SetMarginMode",
-        "276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce99010000010008276c57e99bc2cc04ebb73d055a489cec1b5859e6010000000000000000",
-        "3081978ae5584d2f555c2bdb5441a1b5cc87e62f040bfbca474ad9de0a64e410",
-    ),
-    (
-        "CreateSubaccount",
-        "276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce99010000010009276c57e99bc2cc04ebb73d055a489cec1b5859e6",
-        "0a1eea5c26366a31aa9682fd2135cd94a00d5cec5f8f9204597e27141423eb2f",
-    ),
-    (
-        "Transfer",
-        "276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce9901000001000a276c57e99bc2cc04ebb73d055a489cec1b5859e640311e55f7770cc1de7330f7345ea87dac6d6ca80000000000000000023235b1a4000000000000",
-        "5e1120b4c4d6eff0d59fb1844962796febe09fbfddf0193a0e1064335e42dc1c",
-    ),
-    (
-        "RequestWithdrawal",
-        "276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce9901000001000b0000000000000000023235b1a4000000000000",
-        "0a5d618273ed287f4338ec9018ed982e97d3b5551a7b5d75e0f6f24540f7d5a7",
-    ),
-    (
-        "RegisterTradingKey",
-        "276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce9901000001000c276c57e99bc2cc04ebb73d055a489cec1b5859e68556b912b6430735c890dd9f78fd9e260417577403626f74b1a4000000000000",
-        "9b9d345935575b286a8833d55eed577ba92c76a36b6d603bfd7a9ba97e896c0e",
-    ),
-    (
-        "RevokeTradingKey",
-        "276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce9901000001000d276c57e99bc2cc04ebb73d055a489cec1b5859e68556b912b6430735c890dd9f78fd9e2604175774b1a4000000000000",
-        "b9c245b2b165169b2a49e856a999637442e75d32b10efb9419781e2009d66a75",
-    ),
-    (
-        "RenameTradingKey",
-        "276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce9901000001000e276c57e99bc2cc04ebb73d055a489cec1b5859e68556b912b6430735c890dd9f78fd9e260417577405626f742d32b1a4000000000000",
-        "b410a3d360c23722f709a29c9b145609dc2e984e1e07203777c26c1fe1fe833c",
-    ),
-    (
-        "BindReferrer",
-        "276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce9901000001000fa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1b1a4000000000000",
-        "49d9a6f0bfea84062a58fd34bb2825241c5f3713d838e9b1378ca969ba6e11b2",
-    ),
-    (
-        "VaultDeposit",
-        "276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce990100000100100431303030",
-        "bf5aeac7b0a06da73fa8594010c38b72467c3caf2ddafb76bccf26685fa19d74",
-    ),
-    (
-        "VaultRequestWithdraw",
-        "276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce99010000010011053235302e35",
-        "b5f3dd66a20829a0340812190efe4e0ed924a4716f99875c387bfc08b864fdab",
-    ),
-    (
-        "VaultCompleteWithdraw",
-        "276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce990100000100120700000000000000",
-        "06a27d75e100a8f83abf7c005d15ebfefffdced19288bb3d43cd58b52a1b63cb",
-    ),
-    (
-        "SetReferralCode",
-        "276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce9901000001001305616c696365",
-        "1c5c9804149d1dca7ff6f4775deef49e05617f0fb1df46b10407b5335b2266a2",
-    ),
-    (
-        "ClaimReferralRewards",
-        "276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce99010000010014b1a4000000000000",
-        "0b62ff34d74b1dd64ce91f8c148ad65d206fb21c69c365e2cd3ffa5f50615629",
-    ),
-];
+/// One golden vector of `testdata/vectors/chain_goldens.json`.
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct Golden {
+    name: String,
+    payload: Payload,
+    signing_bytes: Bytes,
+    signing_hash: B256,
+}
+
+/// The chain's golden vectors, in the same order as `samples()`.
+fn goldens() -> Vec<Golden> {
+    #[derive(Deserialize)]
+    struct File {
+        vectors: Vec<Golden>,
+    }
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../testdata/vectors/chain_goldens.json");
+    let file: File = serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
+    file.vectors
+}
 
 fn envelope(payload: Payload) -> Transaction {
     Transaction::new(ACCOUNT, payload, ChainId::Mainnet)
@@ -289,28 +205,32 @@ fn envelope(payload: Payload) -> Transaction {
 #[test]
 fn signed_bytes_and_digests_match_the_chain() {
     let samples = samples();
-    assert_eq!(samples.len(), GOLDENS.len());
-    for ((name, payload), (golden_name, bytes, digest)) in samples.into_iter().zip(GOLDENS) {
-        assert_eq!(name, *golden_name);
+    let goldens = goldens();
+    assert_eq!(samples.len(), goldens.len());
+    for ((name, payload), golden) in samples.into_iter().zip(goldens) {
+        assert_eq!(golden.name.to_lowercase(), name.to_lowercase());
+        // The payload built here and the payload read from the golden's JSON
+        // must both give the chain's bytes.
+        assert_eq!(payload, golden.payload, "{name}: JSON payload");
         let transaction = envelope(payload);
         assert_eq!(
-            hex::encode(transaction.signing_bytes().unwrap()),
-            *bytes,
+            transaction.signing_bytes().unwrap(),
+            golden.signing_bytes,
             "{name}: bytes"
         );
         assert_eq!(
-            hex::encode(transaction.signing_hash().unwrap()),
-            *digest,
+            transaction.signing_hash().unwrap(),
+            golden.signing_hash,
             "{name}: digest"
         );
-        let decoded = Transaction::from_signing_bytes(&hex::decode(bytes).unwrap()).unwrap();
+        let decoded = Transaction::from_signing_bytes(&golden.signing_bytes).unwrap();
         assert_eq!(decoded, transaction, "{name}: decode");
     }
 }
 
 #[test]
 fn malformed_bytes_are_refused() {
-    let bytes = hex::decode(GOLDENS[0].1).unwrap();
+    let bytes = goldens()[0].signing_bytes.to_vec();
     let error = |bytes: &[u8]| Transaction::from_signing_bytes(bytes).unwrap_err().to_string();
 
     assert!(error(&bytes[..36]).contains("truncated"));

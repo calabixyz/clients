@@ -14,5 +14,5 @@ First release, for exchange API version 20.
 - Signed invite-code requests and invite redemption.
 - `Transaction::from_signing_bytes`: reads a transaction back from its
   signed bytes.
-- Test vectors in `tests/vectors/` for other implementations: signed
+- Test vectors in `testdata/vectors/` for other implementations: signed
   requests, EIP-712 typed data and BCS field encodings.

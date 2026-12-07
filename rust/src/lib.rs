@@ -21,7 +21,7 @@
 //! let signer: PrivateKeySigner = std::env::var("CALABI_PRIVATE_KEY").unwrap().parse().unwrap();
 //! let client = RestClient::mainnet();
 //!
-//! let order = OrderRequest::limit(1, OrderSide::Buy, dec!(0.01), dec!(60000)).post_only();
+//! let order = OrderRequest::limit(0, OrderSide::Buy, dec!(0.01), dec!(40000)).post_only();
 //! let committed = Transaction::new(signer.address(), PlaceOrder::single(order), ChainId::Mainnet)
 //!     .sign(&signer)?
 //!     .submit(&client)

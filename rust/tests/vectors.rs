@@ -1,4 +1,4 @@
-//! Test vectors in `tests/vectors/`, usable by any implementation:
+//! Test vectors in `testdata/vectors/`, usable by any implementation:
 //!
 //! - `transactions.json`: complete signed requests by a public test key
 //!   (account 0 of Anvil and Hardhat; never fund it), with the signed bytes,
@@ -25,7 +25,9 @@ use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use serde_json::Value;
 
 fn load<T: DeserializeOwned>(name: &str) -> T {
-    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/vectors").join(name);
+    let path = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../testdata/vectors")
+        .join(name);
     serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap()
 }
 
