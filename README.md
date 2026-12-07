@@ -7,11 +7,12 @@ feed.
 | Folder | Language | Package |
 |--------|----------|---------|
 | [`rust/`](rust/) | Rust | `calabi-client` on crates.io |
+| [`python/`](python/) | Python | `calabi-client` on PyPI |
 | [`testdata/`](testdata/) | any | The test data every client runs against |
 
 ## Test data
 
-Every client runs the same files, and any other implementation can use them.
+Both clients run the same files, and any other implementation can use them.
 
 - `testdata/vectors/transactions.json`: complete signed requests, signed by a
   public test key (account 0 of Anvil and Hardhat; never fund it). Each has
