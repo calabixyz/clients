@@ -1,0 +1,49 @@
+[package]
+name = "calabi-client"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Rust client for the Calabi exchange: REST, WebSocket and transaction signing"
+license = "Apache-2.0"
+readme = "README.md"
+keywords = ["calabi", "exchange", "trading", "perpetuals", "api"]
+categories = ["api-bindings", "cryptography::cryptocurrencies"]
+
+[features]
+default = ["rest", "ws"]
+# Async REST client (`RestClient`).
+rest = ["dep:reqwest"]
+# Async WebSocket client (`WsClient`).
+ws = ["dep:tokio", "dep:tokio-tungstenite", "dep:futures-util"]
+
+[dependencies]
+alloy-primitives = { version = "1.6", features = ["serde"] }
+alloy-signer = "2.3"
+alloy-signer-local = "2.3"
+alloy-sol-types = "1.6"
+calabi-bcs = "0.1.4"
+rust_decimal = { version = "1.42", features = ["serde-with-str"] }
+serde = { version = "1.0.226", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+url = "2.5"
+
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"], optional = true }
+
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"], optional = true }
+tokio = { version = "1.43", features = ["net"], optional = true }
+tokio-tungstenite = { version = "0.28", features = ["rustls-tls-webpki-roots"], optional = true }
+
+[dev-dependencies]
+alloy-dyn-abi = { version = "1.6", features = ["eip712"] }
+hex = "0.4"
+rust_decimal = { version = "1.42", features = ["macros"] }
+tokio = { version = "1.43", features = ["macros", "rt-multi-thread"] }
+
+[[example]]
+name = "place_order"
+required-features = ["rest"]
+
+[[example]]
+name = "stream"
+required-features = ["ws"]

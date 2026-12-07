@@ -1,0 +1,348 @@
+[
+  {
+    "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+    "nonce": 1760100000123,
+    "expiresAt": 1760100030123,
+    "chainId": 1,
+    "payload": {
+      "placeOrder": {
+        "orders": [
+          {
+            "marketId": 1,
+            "side": "buy",
+            "size": "0.5",
+            "orderType": {
+              "limit": {
+                "price": "63900"
+              }
+            },
+            "timeInForce": "po",
+            "reduceOnly": false,
+            "clientOrderId": 42
+          },
+          {
+            "marketId": 1,
+            "side": "sell",
+            "size": "0.5",
+            "orderType": {
+              "limit": {
+                "price": "64100"
+              }
+            },
+            "timeInForce": "po",
+            "reduceOnly": false,
+            "clientOrderId": null
+          }
+        ]
+      }
+    },
+    "signature": "0x111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222222222222222222222222222221b"
+  },
+  {
+    "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+    "nonce": 1760100000123,
+    "expiresAt": 1760100030123,
+    "chainId": 1,
+    "payload": {
+      "modifyOrderSize": {
+        "orderId": 9137,
+        "size": "0.25"
+      }
+    },
+    "signature": "0x111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222222222222222222222222222221b"
+  },
+  {
+    "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+    "nonce": 1760100000123,
+    "expiresAt": 1760100030123,
+    "chainId": 1,
+    "payload": {
+      "cancelOrders": {
+        "orderIds": [
+          9137,
+          9138
+        ],
+        "cancelAll": false,
+        "marketId": null
+      }
+    },
+    "signature": "0x111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222222222222222222222222222221b"
+  },
+  {
+    "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+    "nonce": 1760100000123,
+    "expiresAt": 1760100030123,
+    "chainId": 1,
+    "payload": {
+      "cancelByCloid": {
+        "clientOrderIds": [
+          42,
+          43
+        ]
+      }
+    },
+    "signature": "0x111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222222222222222222222222222221b"
+  },
+  {
+    "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+    "nonce": 1760100000123,
+    "expiresAt": 1760100030123,
+    "chainId": 1,
+    "payload": {
+      "setPositionTpSl": {
+        "marketId": 1,
+        "takeProfit": {
+          "triggerPrice": "70000",
+          "execution": {
+            "market": {
+              "maxSlippage": "0.01"
+            }
+          }
+        },
+        "stopLoss": {
+          "triggerPrice": "60000",
+          "execution": {
+            "limit": {
+              "price": "59500"
+            }
+          }
+        }
+      }
+    },
+    "signature": "0x111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222222222222222222222222222221b"
+  },
+  {
+    "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+    "nonce": 1760100000123,
+    "expiresAt": 1760100030123,
+    "chainId": 1,
+    "payload": {
+      "placeBracketOrder": {
+        "order": {
+          "marketId": 1,
+          "side": "buy",
+          "size": "0.5",
+          "orderType": {
+            "limit": {
+              "price": "64000"
+            }
+          },
+          "timeInForce": "gtc",
+          "reduceOnly": false,
+          "clientOrderId": 43
+        },
+        "takeProfit": {
+          "triggerPrice": "70000",
+          "execution": {
+            "limit": {
+              "price": "70100"
+            }
+          }
+        },
+        "stopLoss": null
+      }
+    },
+    "signature": "0x111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222222222222222222222222222221b"
+  },
+  {
+    "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+    "nonce": 1760100000123,
+    "expiresAt": 1760100030123,
+    "chainId": 1,
+    "payload": {
+      "adjustIsolatedMargin": {
+        "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+        "marketId": 1,
+        "amount": "-25.5"
+      }
+    },
+    "signature": "0x111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222222222222222222222222222221b"
+  },
+  {
+    "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+    "nonce": 1760100000123,
+    "expiresAt": 1760100030123,
+    "chainId": 1,
+    "payload": {
+      "setLeverage": {
+        "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+        "marketId": 1,
+        "leverage": "10"
+      }
+    },
+    "signature": "0x111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222222222222222222222222222221b"
+  },
+  {
+    "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+    "nonce": 1760100000123,
+    "expiresAt": 1760100030123,
+    "chainId": 1,
+    "payload": {
+      "setMarginMode": {
+        "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+        "marketId": 1,
+        "marginMode": "cross"
+      }
+    },
+    "signature": "0x111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222222222222222222222222222221b"
+  },
+  {
+    "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+    "nonce": 1760100000123,
+    "expiresAt": 1760100030123,
+    "chainId": 1,
+    "payload": {
+      "createSubaccount": {
+        "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6"
+      }
+    },
+    "signature": "0x111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222222222222222222222222222221b"
+  },
+  {
+    "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+    "nonce": 1760100000123,
+    "expiresAt": 1760100030123,
+    "chainId": 1,
+    "payload": {
+      "transfer": {
+        "from": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+        "to": "0x40311e55f7770cc1de7330f7345ea87dac6d6ca8",
+        "assetId": 0,
+        "amount": "25",
+        "signatureChainId": 42161
+      }
+    },
+    "signature": "0x111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222222222222222222222222222221b"
+  },
+  {
+    "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+    "nonce": 1760100000123,
+    "expiresAt": 1760100030123,
+    "chainId": 1,
+    "payload": {
+      "requestWithdrawal": {
+        "assetId": 0,
+        "amount": "25",
+        "signatureChainId": 42161
+      }
+    },
+    "signature": "0x111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222222222222222222222222222221b"
+  },
+  {
+    "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+    "nonce": 1760100000123,
+    "expiresAt": 1760100030123,
+    "chainId": 1,
+    "payload": {
+      "registerTradingKey": {
+        "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+        "tradingKey": "0x8556b912b6430735c890dd9f78fd9e2604175774",
+        "name": "bot",
+        "signatureChainId": 42161
+      }
+    },
+    "signature": "0x111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222222222222222222222222222221b"
+  },
+  {
+    "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+    "nonce": 1760100000123,
+    "expiresAt": 1760100030123,
+    "chainId": 1,
+    "payload": {
+      "revokeTradingKey": {
+        "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+        "tradingKey": "0x8556b912b6430735c890dd9f78fd9e2604175774",
+        "signatureChainId": 42161
+      }
+    },
+    "signature": "0x111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222222222222222222222222222221b"
+  },
+  {
+    "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+    "nonce": 1760100000123,
+    "expiresAt": 1760100030123,
+    "chainId": 1,
+    "payload": {
+      "renameTradingKey": {
+        "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+        "tradingKey": "0x8556b912b6430735c890dd9f78fd9e2604175774",
+        "name": "bot-2",
+        "signatureChainId": 42161
+      }
+    },
+    "signature": "0x111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222222222222222222222222222221b"
+  },
+  {
+    "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+    "nonce": 1760100000123,
+    "expiresAt": 1760100030123,
+    "chainId": 1,
+    "payload": {
+      "bindReferrer": {
+        "referrer": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "signatureChainId": 42161
+      }
+    },
+    "signature": "0x111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222222222222222222222222222221b"
+  },
+  {
+    "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+    "nonce": 1760100000123,
+    "expiresAt": 1760100030123,
+    "chainId": 1,
+    "payload": {
+      "vaultDeposit": {
+        "amount": "1000"
+      }
+    },
+    "signature": "0x111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222222222222222222222222222221b"
+  },
+  {
+    "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+    "nonce": 1760100000123,
+    "expiresAt": 1760100030123,
+    "chainId": 1,
+    "payload": {
+      "vaultRequestWithdraw": {
+        "amount": "250.5"
+      }
+    },
+    "signature": "0x111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222222222222222222222222222221b"
+  },
+  {
+    "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+    "nonce": 1760100000123,
+    "expiresAt": 1760100030123,
+    "chainId": 1,
+    "payload": {
+      "vaultCompleteWithdraw": {
+        "withdrawalId": 7
+      }
+    },
+    "signature": "0x111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222222222222222222222222222221b"
+  },
+  {
+    "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+    "nonce": 1760100000123,
+    "expiresAt": 1760100030123,
+    "chainId": 1,
+    "payload": {
+      "setReferralCode": {
+        "code": "alice"
+      }
+    },
+    "signature": "0x111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222222222222222222222222222221b"
+  },
+  {
+    "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+    "nonce": 1760100000123,
+    "expiresAt": 1760100030123,
+    "chainId": 1,
+    "payload": {
+      "claimReferralRewards": {
+        "signatureChainId": 42161
+      }
+    },
+    "signature": "0x111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222222222222222222222222222221b"
+  }
+]

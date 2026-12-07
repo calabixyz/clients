@@ -1,0 +1,313 @@
+[
+  {
+    "type": "accountState",
+    "address": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+    "exists": true,
+    "owner": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+    "whitelisted": true,
+    "summary": {
+      "accountEquity": "10120.5",
+      "collateral": "10000",
+      "unrealizedPnl": "120.5",
+      "totalNotional": "32000.75",
+      "initialMargin": "640.01",
+      "orderMargin": "64",
+      "maintenanceMargin": "320",
+      "availableToTrade": "9416.49",
+      "withdrawable": "9296",
+      "marginRatio": "0.0315",
+      "healthStatus": "healthy"
+    },
+    "crossSummary": {
+      "accountEquity": "0",
+      "collateral": "10000",
+      "unrealizedPnl": "120.5",
+      "totalNotional": "32000.75",
+      "initialMargin": "640.01",
+      "orderMargin": "64",
+      "maintenanceMargin": "320",
+      "availableToTrade": "9416.49",
+      "withdrawable": "9296",
+      "marginRatio": null,
+      "healthStatus": "atRisk"
+    },
+    "balances": [
+      {
+        "assetId": 0,
+        "symbol": "USDC",
+        "balance": "10000"
+      }
+    ],
+    "positions": [
+      {
+        "marketId": 1,
+        "size": "0.5",
+        "entryPrice": "63760.5",
+        "markPrice": "64001.5",
+        "positionValue": "32000.75",
+        "unrealizedPnl": "120.5",
+        "returnOnEquity": "0.1882",
+        "realizedPnl": "14.2",
+        "liquidationPrice": "44100",
+        "initialMargin": "640.01",
+        "maintenanceMargin": "320",
+        "marginUsed": "640.01",
+        "leverage": {
+          "type": "cross",
+          "value": "50"
+        },
+        "isolatedMargin": null,
+        "funding": {
+          "sinceOpen": "-1.25",
+          "unsettled": "0.04"
+        }
+      }
+    ],
+    "openOrders": [
+      {
+        "orderId": 9140,
+        "clientOrderId": 42,
+        "marketId": 1,
+        "side": "sell",
+        "orderType": "limit",
+        "price": "64500",
+        "maxSlippage": null,
+        "triggerPrice": null,
+        "triggerOrigin": null,
+        "entryOrderId": null,
+        "size": "1",
+        "filledSize": "0.25",
+        "remainingSize": "0.75",
+        "timeInForce": "gtc",
+        "reduceOnly": false,
+        "status": "partiallyFilled",
+        "placedTime": 1760099990112,
+        "updatedTime": 1760100000412
+      }
+    ],
+    "marketSettings": [
+      {
+        "marketId": 1,
+        "marginMode": "isolated",
+        "leverage": "10"
+      }
+    ],
+    "tradingKeys": [
+      {
+        "address": "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+        "name": "bot-1"
+      }
+    ],
+    "subaccounts": [
+      "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed"
+    ]
+  },
+  {
+    "type": "orderUpdate",
+    "status": "resting",
+    "reason": null,
+    "order": {
+      "orderId": 9140,
+      "clientOrderId": 42,
+      "marketId": 1,
+      "side": "sell",
+      "orderType": "limit",
+      "price": "64500",
+      "maxSlippage": null,
+      "triggerPrice": null,
+      "triggerOrigin": null,
+      "entryOrderId": null,
+      "size": "1",
+      "filledSize": "0",
+      "remainingSize": "1",
+      "timeInForce": "gtc",
+      "reduceOnly": false,
+      "status": "resting",
+      "placedTime": 1760099990112,
+      "updatedTime": 1760100000412
+    }
+  },
+  {
+    "type": "orderUpdate",
+    "status": "filled",
+    "reason": null,
+    "order": {
+      "orderId": 9140,
+      "clientOrderId": 42,
+      "marketId": 1,
+      "side": "sell",
+      "orderType": "limit",
+      "price": "64500",
+      "maxSlippage": null,
+      "triggerPrice": null,
+      "triggerOrigin": null,
+      "entryOrderId": null,
+      "size": "1",
+      "filledSize": "1",
+      "remainingSize": "0",
+      "timeInForce": "gtc",
+      "reduceOnly": false,
+      "status": "filled",
+      "placedTime": 1760099990112,
+      "updatedTime": 1760100000412
+    }
+  },
+  {
+    "type": "orderUpdate",
+    "status": "cancelled",
+    "reason": "iocRemainder",
+    "order": {
+      "orderId": 9140,
+      "clientOrderId": 42,
+      "marketId": 1,
+      "side": "sell",
+      "orderType": "limit",
+      "price": "64500",
+      "maxSlippage": null,
+      "triggerPrice": null,
+      "triggerOrigin": null,
+      "entryOrderId": null,
+      "size": "1",
+      "filledSize": "0.25",
+      "remainingSize": "0.75",
+      "timeInForce": "gtc",
+      "reduceOnly": false,
+      "status": "cancelled",
+      "placedTime": 1760099990112,
+      "updatedTime": 1760100000412
+    }
+  },
+  {
+    "type": "fill",
+    "tradeId": 77311,
+    "orderId": 9140,
+    "clientOrderId": 42,
+    "marketId": 1,
+    "side": "sell",
+    "liquidity": "maker",
+    "price": "64500",
+    "size": "0.25",
+    "fee": "0.48375",
+    "realizedPnl": "14.2",
+    "realizedFunding": "-0.03",
+    "reduceOnly": false,
+    "liquidation": false,
+    "blockTime": 1760100000412,
+    "startPosition": "1.5",
+    "startEntryPrice": "64443.2",
+    "direction": "closeLong",
+    "remainingSize": "0.75",
+    "balanceAfter": "10230.44"
+  },
+  {
+    "type": "marginUpdate",
+    "kind": "withdrawal",
+    "assetId": 0,
+    "amount": "-100",
+    "fee": "1",
+    "netAmount": "99",
+    "counterparty": null,
+    "marketId": null,
+    "size": null,
+    "price": null,
+    "blockTime": 1760090000000
+  },
+  {
+    "type": "positionUpdate",
+    "marketId": 1,
+    "size": "0.25",
+    "entryPrice": "63760.5",
+    "realizedPnl": "14.2",
+    "realizedFunding": "-0.03",
+    "isolatedMargin": null,
+    "marginMode": "cross",
+    "reason": "fill",
+    "realizedPnlDelta": "14.2",
+    "realizedFundingDelta": "-0.03",
+    "balanceAfter": "10230.44"
+  },
+  {
+    "type": "fundingSettled",
+    "marketId": 1,
+    "fundingRate": "0.0000125",
+    "oraclePrice": "64000",
+    "positionSize": "-0.5",
+    "payment": "0.4",
+    "balanceAfter": "10230.84"
+  },
+  {
+    "type": "leverageChanged",
+    "marketId": 1,
+    "leverage": "10"
+  },
+  {
+    "type": "marginModeChanged",
+    "marketId": 1,
+    "marginMode": "isolated"
+  },
+  {
+    "type": "feeTier",
+    "tierLevel": "tier2",
+    "volume14d": "10000001",
+    "makerFeeRate": "0",
+    "takerFeeRate": "0.00038"
+  },
+  {
+    "type": "cancelRejected",
+    "orderId": 9999,
+    "error": {
+      "code": "orderNotFound",
+      "message": "order not found",
+      "data": null
+    }
+  },
+  {
+    "type": "modifyRejected",
+    "orderId": 9140,
+    "error": {
+      "code": "insufficientMargin",
+      "message": "insufficient margin",
+      "data": {
+        "required": "120.500001",
+        "available": "80.1"
+      }
+    }
+  },
+  {
+    "type": "cancelAllRejected",
+    "failures": [
+      {
+        "orderId": 9141,
+        "error": {
+          "code": "orderNotFound",
+          "message": "order not found",
+          "data": null
+        }
+      }
+    ]
+  },
+  {
+    "type": "liquidationBatch",
+    "scope": null,
+    "marketId": 1,
+    "aggressive": false,
+    "targetSize": "0.5",
+    "filledSize": "0.5",
+    "averagePrice": "60010",
+    "realizedPnl": "-1875.25",
+    "cancelledOrders": 2,
+    "equityAfter": "410",
+    "maintenanceMarginAfter": "300"
+  },
+  {
+    "type": "positionAdl",
+    "bankruptAccount": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+    "counterpartyAccount": "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+    "scope": 1,
+    "marketId": 1,
+    "size": "0.1",
+    "price": "60000",
+    "bankruptcyDeficit": "12.5",
+    "counterpartyKind": "user"
+  }
+]

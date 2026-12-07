@@ -1,0 +1,8 @@
+{
+  "type": "subscribed",
+  "id": 3,
+  "topics": [
+    "l2Book::1::5",
+    "account::0x276c57e99bc2cc04ebb73d055a489cec1b5859e6"
+  ]
+}

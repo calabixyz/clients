@@ -1,0 +1,6 @@
+{
+  "type": "error",
+  "code": "invalidRequest",
+  "message": "invalid request",
+  "data": null
+}

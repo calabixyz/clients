@@ -1,0 +1,23 @@
+{
+  "marketId": 1,
+  "size": "0.5",
+  "entryPrice": "63760.5",
+  "markPrice": "64001.5",
+  "positionValue": "32000.75",
+  "unrealizedPnl": "120.5",
+  "returnOnEquity": "0.1882",
+  "realizedPnl": "14.2",
+  "liquidationPrice": "44100",
+  "initialMargin": "640.01",
+  "maintenanceMargin": "320",
+  "marginUsed": "640.01",
+  "leverage": {
+    "type": "cross",
+    "value": "50"
+  },
+  "isolatedMargin": null,
+  "funding": {
+    "sinceOpen": "-1.25",
+    "unsettled": "0.04"
+  }
+}

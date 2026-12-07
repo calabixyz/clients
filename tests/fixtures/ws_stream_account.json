@@ -1,0 +1,26 @@
+{
+  "type": "stream",
+  "topic": "account::0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+  "data": {
+    "type": "fill",
+    "tradeId": 77311,
+    "orderId": 9140,
+    "clientOrderId": 42,
+    "marketId": 1,
+    "side": "sell",
+    "liquidity": "maker",
+    "price": "64500",
+    "size": "0.25",
+    "fee": "0.48375",
+    "realizedPnl": "14.2",
+    "realizedFunding": "-0.03",
+    "reduceOnly": false,
+    "liquidation": false,
+    "blockTime": 1760100000412,
+    "startPosition": "1.5",
+    "startEntryPrice": "64443.2",
+    "direction": "closeLong",
+    "remainingSize": "0.75",
+    "balanceAfter": "10230.44"
+  }
+}

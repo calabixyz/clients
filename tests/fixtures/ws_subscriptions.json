@@ -1,0 +1,23 @@
+[
+  {
+    "type": "markets"
+  },
+  {
+    "type": "market",
+    "marketId": 1
+  },
+  {
+    "type": "l2Book",
+    "marketId": 1,
+    "nlevels": null
+  },
+  {
+    "type": "candle",
+    "marketId": 1,
+    "resolution": "1h"
+  },
+  {
+    "type": "account",
+    "address": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6"
+  }
+]

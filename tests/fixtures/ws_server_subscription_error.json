@@ -1,0 +1,7 @@
+{
+  "type": "subscriptionError",
+  "code": "notWhitelisted",
+  "message": "not whitelisted",
+  "data": null,
+  "topic": "account::0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed"
+}

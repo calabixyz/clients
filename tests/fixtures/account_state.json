@@ -1,0 +1,102 @@
+{
+  "address": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+  "exists": true,
+  "owner": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+  "whitelisted": true,
+  "summary": {
+    "accountEquity": "10120.5",
+    "collateral": "10000",
+    "unrealizedPnl": "120.5",
+    "totalNotional": "32000.75",
+    "initialMargin": "640.01",
+    "orderMargin": "64",
+    "maintenanceMargin": "320",
+    "availableToTrade": "9416.49",
+    "withdrawable": "9296",
+    "marginRatio": "0.0315",
+    "healthStatus": "healthy"
+  },
+  "crossSummary": {
+    "accountEquity": "0",
+    "collateral": "10000",
+    "unrealizedPnl": "120.5",
+    "totalNotional": "32000.75",
+    "initialMargin": "640.01",
+    "orderMargin": "64",
+    "maintenanceMargin": "320",
+    "availableToTrade": "9416.49",
+    "withdrawable": "9296",
+    "marginRatio": null,
+    "healthStatus": "atRisk"
+  },
+  "balances": [
+    {
+      "assetId": 0,
+      "symbol": "USDC",
+      "balance": "10000"
+    }
+  ],
+  "positions": [
+    {
+      "marketId": 1,
+      "size": "0.5",
+      "entryPrice": "63760.5",
+      "markPrice": "64001.5",
+      "positionValue": "32000.75",
+      "unrealizedPnl": "120.5",
+      "returnOnEquity": "0.1882",
+      "realizedPnl": "14.2",
+      "liquidationPrice": "44100",
+      "initialMargin": "640.01",
+      "maintenanceMargin": "320",
+      "marginUsed": "640.01",
+      "leverage": {
+        "type": "cross",
+        "value": "50"
+      },
+      "isolatedMargin": null,
+      "funding": {
+        "sinceOpen": "-1.25",
+        "unsettled": "0.04"
+      }
+    }
+  ],
+  "openOrders": [
+    {
+      "orderId": 9140,
+      "clientOrderId": 42,
+      "marketId": 1,
+      "side": "sell",
+      "orderType": "limit",
+      "price": "64500",
+      "maxSlippage": null,
+      "triggerPrice": null,
+      "triggerOrigin": null,
+      "entryOrderId": null,
+      "size": "1",
+      "filledSize": "0.25",
+      "remainingSize": "0.75",
+      "timeInForce": "gtc",
+      "reduceOnly": false,
+      "status": "partiallyFilled",
+      "placedTime": 1760099990112,
+      "updatedTime": 1760100000412
+    }
+  ],
+  "marketSettings": [
+    {
+      "marketId": 1,
+      "marginMode": "isolated",
+      "leverage": "10"
+    }
+  ],
+  "tradingKeys": [
+    {
+      "address": "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+      "name": "bot-1"
+    }
+  ],
+  "subaccounts": [
+    "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed"
+  ]
+}

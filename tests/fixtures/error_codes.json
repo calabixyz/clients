@@ -1,0 +1,953 @@
+[
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "accountNotFoundDepositFirst",
+    "message": "account not found",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "signerNotAuthorizedForAccount",
+    "message": "signer not authorized for account",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "unauthorizedOrderCancel",
+    "message": "unauthorized order cancel",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "unauthorizedOrderModify",
+    "message": "unauthorized order modify",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "tradingKeyAlreadyRegistered",
+    "message": "trading key already registered",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "transactionAccountMustEqualSigner",
+    "message": "transaction account must equal signer",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "tradingKeyMustTargetMasterAccount",
+    "message": "trading key must target a master account",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "tradingKeyNotFound",
+    "message": "trading key not found",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "tradingKeyNotOwnedByAccount",
+    "message": "trading key not owned by account",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "tradingKeyNameTooLong",
+    "message": "trading key name too long",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "withdrawalAmountBelowFee",
+    "message": "withdrawal amount below fee",
+    "data": {
+      "amount": "0.5",
+      "fee": "1"
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "cannotChangeMarginMode",
+    "message": "cannot change margin mode",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "cannotChangeLeverageWithOpenOrders",
+    "message": "cannot change leverage with open orders",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "notWhitelisted",
+    "message": "not whitelisted",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "invalidTransferAmount",
+    "message": "invalid transfer amount",
+    "data": {
+      "amount": "0"
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "insufficientBalance",
+    "message": "insufficient balance",
+    "data": {
+      "required": "10",
+      "available": "2.5"
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "invalidLeverage",
+    "message": "invalid leverage",
+    "data": {
+      "max": "50"
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "sameAccount",
+    "message": "same account",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "invalidWithdrawalFee",
+    "message": "invalid withdrawal fee",
+    "data": {
+      "fee": "11"
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "subaccountLimitReached",
+    "message": "subaccount limit reached",
+    "data": {
+      "max": 7
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "selfReferral",
+    "message": "self referral",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "invalidReferrer",
+    "message": "invalid referrer",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "referrerNotWhitelisted",
+    "message": "referrer not whitelisted",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "referrerAlreadyBound",
+    "message": "referrer already bound",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "referrerNotQualified",
+    "message": "referrer not qualified",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "cannotLowerIsolatedLeverage",
+    "message": "cannot lower isolated leverage",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "noIsolatedPosition",
+    "message": "no isolated position",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "invitesNotEnabled",
+    "message": "invites not enabled",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "referralCodeAlreadyOwned",
+    "message": "referral code already owned",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "referralCodeTaken",
+    "message": "referral code taken",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "noSeats",
+    "message": "no seats",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "referralCodeNotFound",
+    "message": "referral code not found",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "noSeatsLeft",
+    "message": "no seats left",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "alreadyHasAccess",
+    "message": "already has access",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "accessRevoked",
+    "message": "access revoked",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "inviterNoAccess",
+    "message": "inviter has no access",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "bindReferrerClosed",
+    "message": "bind referrer closed",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "inviteCodeNotFound",
+    "message": "invite code not found",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "inviteCodeUsed",
+    "message": "invite code used",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "tooManyInviteCodes",
+    "message": "too many invite codes",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "noReferralRewards",
+    "message": "no referral rewards",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "marketNotFound",
+    "message": "market not found",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "marketNotAcceptingOrders",
+    "message": "market not accepting orders",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "marketPostOnlyMode",
+    "message": "market in post-only mode",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "invalidOrderSize",
+    "message": "invalid order size",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "invalidLotSize",
+    "message": "invalid lot size",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "invalidTickSize",
+    "message": "invalid tick size",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "invalidPrice",
+    "message": "invalid price",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "invalidSlippage",
+    "message": "invalid slippage",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "reduceOnlyNoPosition",
+    "message": "reduce-only order has no position",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "tooManyRestingOrders",
+    "message": "too many open orders",
+    "data": {
+      "max": 200
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "orderNotionalTooLarge",
+    "message": "order notional too large",
+    "data": {
+      "notional": "6000000",
+      "max": "5000000"
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "oracleDegraded",
+    "message": "oracle degraded",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "oracleHalted",
+    "message": "oracle halted",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "oracleStale",
+    "message": "oracle stale",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "markPriceUnavailable",
+    "message": "mark price unavailable",
+    "data": {
+      "marketId": 1
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "reduceOnlySizeExceedsPosition",
+    "message": "reduce-only size exceeds position",
+    "data": {
+      "requested": "2",
+      "available": "1.5"
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "orderNotFound",
+    "message": "order not found",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "duplicateClientOrderId",
+    "message": "duplicate client order id",
+    "data": {
+      "clientOrderId": 42
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "orderPriceOutsideBand",
+    "message": "order price outside band",
+    "data": {
+      "price": "121",
+      "limit": "110"
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "invalidTriggerPrice",
+    "message": "trigger price would fire at once",
+    "data": {
+      "triggerPrice": "95",
+      "markPrice": "100"
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "triggerLimitTooFar",
+    "message": "trigger limit price too far",
+    "data": {
+      "price": "80",
+      "limit": "85.5"
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "tooManyTriggerOrders",
+    "message": "too many trigger orders",
+    "data": {
+      "max": 20
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "invalidTriggerOrder",
+    "message": "invalid trigger order",
+    "data": {
+      "reason": "a market execution cannot be post-only"
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "isolatedMarginOnly",
+    "message": "isolated margin only",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "takerQueueFull",
+    "message": "taker queue full",
+    "data": {
+      "max": 10000
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "insufficientMargin",
+    "message": "insufficient margin",
+    "data": {
+      "required": "120.5",
+      "available": "80.1"
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "preLiquidationSizeIncrease",
+    "message": "position may not grow in pre-liquidation",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "preLiquidationHealthRatioDecrease",
+    "message": "health may not fall in pre-liquidation",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "openInterestCapExceeded",
+    "message": "open interest cap exceeded",
+    "data": {
+      "cap": "100",
+      "openInterest": "100.5"
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "invalidSignature",
+    "message": "invalid signature",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "invalidNonce",
+    "message": "invalid nonce",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "nonceAlreadyUsed",
+    "message": "nonce already used",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "transactionExpired",
+    "message": "transaction expired",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "badChainId",
+    "message": "bad chain id",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "invalidPayloadField",
+    "message": "invalid payload field",
+    "data": {
+      "field": "size"
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "depositCapExceeded",
+    "message": "deposit cap exceeded",
+    "data": {
+      "amount": "100",
+      "cap": "50"
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "nonPositiveDepositAmount",
+    "message": "deposit amount must be positive",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "nonPositiveWithdrawalShares",
+    "message": "withdrawal shares must be positive",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "insufficientShares",
+    "message": "insufficient shares",
+    "data": {
+      "requested": "5",
+      "available": "4"
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "withdrawalNotFound",
+    "message": "withdrawal not found",
+    "data": {
+      "withdrawalId": 9
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "withdrawalNotYetMature",
+    "message": "withdrawal not yet mature",
+    "data": {
+      "withdrawalId": 9,
+      "matureTime": 1760100000000
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "insufficientVaultLiquidity",
+    "message": "insufficient vault liquidity",
+    "data": {
+      "amount": "10",
+      "available": "3"
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "vaultInsolvent",
+    "message": "vault insolvent",
+    "data": {
+      "nav": "-1",
+      "totalShares": "10"
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "operationNotAllowedForVault",
+    "message": "operation not allowed for the vault",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "insufficientVaultBalance",
+    "message": "insufficient vault balance",
+    "data": {
+      "requested": "250.5",
+      "available": "100.25"
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "invalidRequest",
+    "message": "invalid request",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "invalidPayload",
+    "message": "invalid payload",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "invalidAddress",
+    "message": "invalid address",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "invalidHash",
+    "message": "invalid transaction hash",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "expiryOutOfRange",
+    "message": "expiresAt out of range",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "transactionNotFound",
+    "message": "transaction not found",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "transactionNotIncluded",
+    "message": "transaction not included yet",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "rateLimited",
+    "message": "rate limited",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "payloadTooLarge",
+    "message": "request body too large",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "notFound",
+    "message": "not found",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "methodNotAllowed",
+    "message": "method not allowed",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "internal",
+    "message": "internal error",
+    "data": {
+      "errorId": "5f0c3e2a9b1d4e67"
+    }
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "serviceUnavailable",
+    "message": "service unavailable",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "invalidNlevels",
+    "message": "invalid nlevels",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "invalidResolution",
+    "message": "invalid resolution",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "invalidCursor",
+    "message": "invalid cursor",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "invalidLimit",
+    "message": "invalid limit",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "invalidTimeRange",
+    "message": "invalid time range",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "invalidHistoryKind",
+    "message": "invalid history kind",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "invalidTopic",
+    "message": "invalid topic",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "unknownMarket",
+    "message": "unknown market",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "tooManySubscriptions",
+    "message": "too many subscriptions",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "apiDisabled",
+    "message": "disabled",
+    "data": null
+  },
+  {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "signatureExpired",
+    "message": "signature expired",
+    "data": null
+  }
+]

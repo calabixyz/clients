@@ -1,0 +1,22 @@
+{
+  "startTime": 1763856000000,
+  "time": 1764745200000,
+  "rows": [
+    {
+      "wallet": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "pnl": "1731.42",
+      "realizedPnl": "1698.07",
+      "unrealizedPnl": "33.35",
+      "volume": "4182650.5",
+      "winRate": "0.6214"
+    },
+    {
+      "wallet": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "pnl": "-45.83",
+      "realizedPnl": "-2.1",
+      "unrealizedPnl": "-43.73",
+      "volume": "12840",
+      "winRate": null
+    }
+  ]
+}

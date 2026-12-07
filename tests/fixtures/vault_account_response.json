@@ -1,0 +1,15 @@
+{
+  "address": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+  "shares": "9500",
+  "value": "9899",
+  "navPerShare": "1.042",
+  "withdrawals": [
+    {
+      "withdrawalId": 7,
+      "shares": "500",
+      "value": "521",
+      "matureTime": 1760432000000
+    }
+  ],
+  "time": 1760100000000
+}

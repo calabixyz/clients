@@ -1,0 +1,9 @@
+{
+  "method": "unsubscribe",
+  "id": null,
+  "subscription": [
+    {
+      "type": "markets"
+    }
+  ]
+}

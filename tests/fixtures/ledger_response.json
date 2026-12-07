@@ -1,0 +1,137 @@
+{
+  "history": [
+    {
+      "kind": "deposit",
+      "assetId": 0,
+      "amount": "10000",
+      "fee": null,
+      "netAmount": null,
+      "counterparty": null,
+      "marketId": null,
+      "size": null,
+      "price": null,
+      "blockTime": 1760090000000
+    },
+    {
+      "kind": "withdrawal",
+      "assetId": 0,
+      "amount": "-100",
+      "fee": "1",
+      "netAmount": "99",
+      "counterparty": null,
+      "marketId": null,
+      "size": null,
+      "price": null,
+      "blockTime": 1760090000000
+    },
+    {
+      "kind": "transferIn",
+      "assetId": 0,
+      "amount": "25",
+      "fee": null,
+      "netAmount": null,
+      "counterparty": "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+      "marketId": null,
+      "size": null,
+      "price": null,
+      "blockTime": 1760090000000
+    },
+    {
+      "kind": "transferOut",
+      "assetId": 0,
+      "amount": "-25",
+      "fee": null,
+      "netAmount": null,
+      "counterparty": "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+      "marketId": null,
+      "size": null,
+      "price": null,
+      "blockTime": 1760090000000
+    },
+    {
+      "kind": "vaultDeposit",
+      "assetId": 0,
+      "amount": "-500",
+      "fee": null,
+      "netAmount": null,
+      "counterparty": "0x40311e55f7770cc1de7330f7345ea87dac6d6ca8",
+      "marketId": null,
+      "size": null,
+      "price": null,
+      "blockTime": 1760090000000
+    },
+    {
+      "kind": "vaultWithdrawal",
+      "assetId": 0,
+      "amount": "512.25",
+      "fee": null,
+      "netAmount": null,
+      "counterparty": "0x40311e55f7770cc1de7330f7345ea87dac6d6ca8",
+      "marketId": null,
+      "size": null,
+      "price": null,
+      "blockTime": 1760090000000
+    },
+    {
+      "kind": "adl",
+      "assetId": 0,
+      "amount": "6000",
+      "fee": null,
+      "netAmount": null,
+      "counterparty": "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+      "marketId": 1,
+      "size": "0.1",
+      "price": "60000",
+      "blockTime": 1760090000000
+    },
+    {
+      "kind": "vaultAllocationOut",
+      "assetId": 0,
+      "amount": "-2000",
+      "fee": null,
+      "netAmount": null,
+      "counterparty": "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+      "marketId": null,
+      "size": null,
+      "price": null,
+      "blockTime": 1760090000000
+    },
+    {
+      "kind": "vaultAllocationIn",
+      "assetId": 0,
+      "amount": "2000",
+      "fee": null,
+      "netAmount": null,
+      "counterparty": "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+      "marketId": null,
+      "size": null,
+      "price": null,
+      "blockTime": 1760090000000
+    },
+    {
+      "kind": "feeRevenue",
+      "assetId": 0,
+      "amount": "0.42",
+      "fee": null,
+      "netAmount": null,
+      "counterparty": null,
+      "marketId": null,
+      "size": null,
+      "price": null,
+      "blockTime": 1760090000000
+    },
+    {
+      "kind": "referralReward",
+      "assetId": 0,
+      "amount": "2.4",
+      "fee": null,
+      "netAmount": null,
+      "counterparty": null,
+      "marketId": null,
+      "size": null,
+      "price": null,
+      "blockTime": 1760090000000
+    }
+  ],
+  "nextCursor": null
+}

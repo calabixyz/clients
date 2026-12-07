@@ -1,0 +1,13 @@
+{
+  "funding": [
+    {
+      "marketId": 1,
+      "fundingRate": "0.0000125",
+      "oraclePrice": "64000",
+      "positionSize": "-0.5",
+      "payment": "0.4",
+      "blockTime": 1760097600051
+    }
+  ],
+  "nextCursor": null
+}

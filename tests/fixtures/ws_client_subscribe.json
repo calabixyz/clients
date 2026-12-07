@@ -1,0 +1,15 @@
+{
+  "method": "subscribe",
+  "id": 3,
+  "subscription": [
+    {
+      "type": "l2Book",
+      "marketId": 1,
+      "nlevels": 5
+    },
+    {
+      "type": "account",
+      "address": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6"
+    }
+  ]
+}

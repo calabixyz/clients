@@ -1,0 +1,33 @@
+{
+  "type": "stream",
+  "topic": "markets",
+  "data": {
+    "markets": [
+      {
+        "marketId": 1,
+        "status": "active",
+        "markPrice": "64001.5",
+        "oraclePrice": "64000.9",
+        "midPrice": "64001",
+        "bestBid": "64000.5",
+        "bestAsk": "64001.5",
+        "lastTradePrice": "64001",
+        "openInterest": "12.34",
+        "openInterestNotional": "789778.51",
+        "volume24h": "310.2",
+        "quoteVolume24h": "19843210.4",
+        "trades24h": 5821,
+        "open24h": "63120",
+        "high24h": "64480",
+        "low24h": "62990",
+        "priceChange24h": "881.5",
+        "priceChangePercent24h": "1.3966",
+        "fundingRate": "0.0000125",
+        "predictedFundingRate": "0.0000098",
+        "lastFundingTime": 1760097600000,
+        "nextFundingTime": 1760101200000,
+        "oracleStale": false
+      }
+    ]
+  }
+}

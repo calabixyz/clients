@@ -1,0 +1,435 @@
+[
+  {
+    "status": "ok",
+    "details": {
+      "hash": "0x8e1c9a1e5f0f0e6d4b1f6a9d2c3b4a5968778695a4b3c2d1e0f1a2b3c4d5e6f7",
+      "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+      "nonce": 1760100000123
+    }
+  },
+  {
+    "status": "ok",
+    "details": {
+      "hash": "0x8e1c9a1e5f0f0e6d4b1f6a9d2c3b4a5968778695a4b3c2d1e0f1a2b3c4d5e6f7",
+      "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+      "nonce": 1760100000123,
+      "result": {
+        "placeOrder": {
+          "orders": [
+            {
+              "orderId": 9137,
+              "clientOrderId": 42,
+              "marketId": 1,
+              "side": "buy",
+              "orderStatus": "cancelled",
+              "reason": "iocRemainder",
+              "requestedSize": "0.5",
+              "size": "0.5",
+              "filledSize": "0.3",
+              "restingSize": "0",
+              "averagePrice": "63998.5",
+              "fee": "0.0096",
+              "realizedPnl": "0",
+              "fillCount": 2
+            },
+            {
+              "orderId": 9154,
+              "clientOrderId": 44,
+              "marketId": 1,
+              "side": "sell",
+              "orderStatus": "rejected",
+              "reason": "poWouldCross",
+              "requestedSize": "0.5",
+              "size": "0.5",
+              "filledSize": "0",
+              "restingSize": "0",
+              "averagePrice": null,
+              "fee": "0",
+              "realizedPnl": "0",
+              "fillCount": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "status": "ok",
+    "details": {
+      "hash": "0x8e1c9a1e5f0f0e6d4b1f6a9d2c3b4a5968778695a4b3c2d1e0f1a2b3c4d5e6f7",
+      "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+      "nonce": 1760100000123,
+      "result": {
+        "modifyOrderSize": {
+          "orderId": 9137,
+          "modifyStatus": "rejected",
+          "error": {
+            "code": "insufficientMargin",
+            "message": "insufficient margin",
+            "data": {
+              "required": "120.500001",
+              "available": "80.1"
+            }
+          },
+          "clientOrderId": 42,
+          "marketId": 1,
+          "side": "buy",
+          "previousRemainingSize": "0.5",
+          "remainingSize": "0.5",
+          "marginDelta": "0"
+        }
+      }
+    }
+  },
+  {
+    "status": "ok",
+    "details": {
+      "hash": "0x8e1c9a1e5f0f0e6d4b1f6a9d2c3b4a5968778695a4b3c2d1e0f1a2b3c4d5e6f7",
+      "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+      "nonce": 1760100000123,
+      "result": {
+        "cancelOrders": {
+          "orders": [
+            {
+              "orderId": 9137,
+              "cancelStatus": "cancelled",
+              "error": null,
+              "clientOrderId": 42,
+              "marketId": 1,
+              "side": "buy",
+              "cancelledSize": "0.2",
+              "releasedMargin": "256.01"
+            },
+            {
+              "orderId": 9138,
+              "cancelStatus": "rejected",
+              "error": {
+                "code": "orderNotFound",
+                "message": "order not found",
+                "data": null
+              },
+              "clientOrderId": null,
+              "marketId": null,
+              "side": null,
+              "cancelledSize": "0",
+              "releasedMargin": "0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "status": "ok",
+    "details": {
+      "hash": "0x8e1c9a1e5f0f0e6d4b1f6a9d2c3b4a5968778695a4b3c2d1e0f1a2b3c4d5e6f7",
+      "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+      "nonce": 1760100000123,
+      "result": {
+        "cancelOrders": {
+          "all": {
+            "cancelledOrderIds": [
+              9137,
+              9140
+            ],
+            "failed": [
+              {
+                "orderId": 9141,
+                "error": {
+                  "code": "orderNotFound",
+                  "message": "order not found",
+                  "data": null
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "status": "ok",
+    "details": {
+      "hash": "0x8e1c9a1e5f0f0e6d4b1f6a9d2c3b4a5968778695a4b3c2d1e0f1a2b3c4d5e6f7",
+      "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+      "nonce": 1760100000123,
+      "result": {
+        "cancelByCloid": {
+          "orders": [
+            {
+              "clientOrderId": 42,
+              "orderId": 9137,
+              "cancelStatus": "cancelled",
+              "error": null,
+              "marketId": 1,
+              "side": "sell",
+              "cancelledSize": "0.25",
+              "releasedMargin": "1.5"
+            },
+            {
+              "clientOrderId": 43,
+              "orderId": null,
+              "cancelStatus": "rejected",
+              "error": {
+                "code": "orderNotFound",
+                "message": "order not found",
+                "data": null
+              },
+              "marketId": null,
+              "side": null,
+              "cancelledSize": "0",
+              "releasedMargin": "0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "status": "ok",
+    "details": {
+      "hash": "0x8e1c9a1e5f0f0e6d4b1f6a9d2c3b4a5968778695a4b3c2d1e0f1a2b3c4d5e6f7",
+      "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+      "nonce": 1760100000123,
+      "result": {
+        "setLeverage": {
+          "marketId": 1,
+          "leverage": "10"
+        }
+      }
+    }
+  },
+  {
+    "status": "ok",
+    "details": {
+      "hash": "0x8e1c9a1e5f0f0e6d4b1f6a9d2c3b4a5968778695a4b3c2d1e0f1a2b3c4d5e6f7",
+      "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+      "nonce": 1760100000123,
+      "result": {
+        "setMarginMode": {
+          "marketId": 1,
+          "marginMode": "isolated"
+        }
+      }
+    }
+  },
+  {
+    "status": "ok",
+    "details": {
+      "hash": "0x8e1c9a1e5f0f0e6d4b1f6a9d2c3b4a5968778695a4b3c2d1e0f1a2b3c4d5e6f7",
+      "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+      "nonce": 1760100000123,
+      "result": {
+        "createSubaccount": {
+          "number": 1,
+          "address": "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed"
+        }
+      }
+    }
+  },
+  {
+    "status": "ok",
+    "details": {
+      "hash": "0x8e1c9a1e5f0f0e6d4b1f6a9d2c3b4a5968778695a4b3c2d1e0f1a2b3c4d5e6f7",
+      "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+      "nonce": 1760100000123,
+      "result": {
+        "requestWithdrawal": {
+          "assetId": 0,
+          "amount": "25",
+          "fee": "1",
+          "netAmount": "24"
+        }
+      }
+    }
+  },
+  {
+    "status": "ok",
+    "details": {
+      "hash": "0x8e1c9a1e5f0f0e6d4b1f6a9d2c3b4a5968778695a4b3c2d1e0f1a2b3c4d5e6f7",
+      "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+      "nonce": 1760100000123,
+      "result": {
+        "transfer": {
+          "from": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+          "to": "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+          "assetId": 0,
+          "amount": "25"
+        }
+      }
+    }
+  },
+  {
+    "status": "ok",
+    "details": {
+      "hash": "0x8e1c9a1e5f0f0e6d4b1f6a9d2c3b4a5968778695a4b3c2d1e0f1a2b3c4d5e6f7",
+      "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+      "nonce": 1760100000123,
+      "result": {
+        "vaultDeposit": {
+          "amount": "1000",
+          "sharesMinted": "998.5",
+          "navPerShare": "1.0015"
+        }
+      }
+    }
+  },
+  {
+    "status": "ok",
+    "details": {
+      "hash": "0x8e1c9a1e5f0f0e6d4b1f6a9d2c3b4a5968778695a4b3c2d1e0f1a2b3c4d5e6f7",
+      "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+      "nonce": 1760100000123,
+      "result": {
+        "vaultRequestWithdraw": {
+          "withdrawalId": 7,
+          "shares": "10",
+          "matureTime": 1760532000123
+        }
+      }
+    }
+  },
+  {
+    "status": "ok",
+    "details": {
+      "hash": "0x8e1c9a1e5f0f0e6d4b1f6a9d2c3b4a5968778695a4b3c2d1e0f1a2b3c4d5e6f7",
+      "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+      "nonce": 1760100000123,
+      "result": {
+        "vaultCompleteWithdraw": {
+          "withdrawalId": 7,
+          "owner": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+          "sharesBurned": "10",
+          "amount": "10.02",
+          "navPerShare": "1.002"
+        }
+      }
+    }
+  },
+  {
+    "status": "ok",
+    "details": {
+      "hash": "0x8e1c9a1e5f0f0e6d4b1f6a9d2c3b4a5968778695a4b3c2d1e0f1a2b3c4d5e6f7",
+      "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+      "nonce": 1760100000123,
+      "result": {
+        "registerTradingKey": {
+          "owner": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+          "tradingKey": "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+          "name": "bot"
+        }
+      }
+    }
+  },
+  {
+    "status": "ok",
+    "details": {
+      "hash": "0x8e1c9a1e5f0f0e6d4b1f6a9d2c3b4a5968778695a4b3c2d1e0f1a2b3c4d5e6f7",
+      "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+      "nonce": 1760100000123,
+      "result": {
+        "revokeTradingKey": {
+          "owner": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+          "tradingKey": "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed"
+        }
+      }
+    }
+  },
+  {
+    "status": "ok",
+    "details": {
+      "hash": "0x8e1c9a1e5f0f0e6d4b1f6a9d2c3b4a5968778695a4b3c2d1e0f1a2b3c4d5e6f7",
+      "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+      "nonce": 1760100000123,
+      "result": {
+        "renameTradingKey": {
+          "owner": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+          "tradingKey": "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+          "name": "bot-2"
+        }
+      }
+    }
+  },
+  {
+    "status": "ok",
+    "details": {
+      "hash": "0x8e1c9a1e5f0f0e6d4b1f6a9d2c3b4a5968778695a4b3c2d1e0f1a2b3c4d5e6f7",
+      "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+      "nonce": 1760100000123,
+      "result": {
+        "setPositionTpSl": {
+          "marketId": 1,
+          "takeProfit": 9150,
+          "stopLoss": 9151
+        }
+      }
+    }
+  },
+  {
+    "status": "ok",
+    "details": {
+      "hash": "0x8e1c9a1e5f0f0e6d4b1f6a9d2c3b4a5968778695a4b3c2d1e0f1a2b3c4d5e6f7",
+      "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+      "nonce": 1760100000123,
+      "result": {
+        "placeBracketOrder": {
+          "order": {
+            "orderId": 9152,
+            "clientOrderId": 43,
+            "marketId": 1,
+            "side": "buy",
+            "orderStatus": "resting",
+            "reason": null,
+            "requestedSize": "0.5",
+            "size": "0.5",
+            "filledSize": "0",
+            "restingSize": "0.5",
+            "averagePrice": null,
+            "fee": "0",
+            "realizedPnl": "0",
+            "fillCount": 0
+          },
+          "takeProfit": 9153,
+          "stopLoss": null
+        }
+      }
+    }
+  },
+  {
+    "status": "ok",
+    "details": {
+      "hash": "0x8e1c9a1e5f0f0e6d4b1f6a9d2c3b4a5968778695a4b3c2d1e0f1a2b3c4d5e6f7",
+      "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+      "nonce": 1760100000123,
+      "result": {
+        "adjustIsolatedMargin": {
+          "marketId": 1,
+          "amount": "-25.5",
+          "isolatedMargin": "174.5"
+        }
+      }
+    }
+  },
+  {
+    "status": "ok",
+    "details": {
+      "hash": "0x8e1c9a1e5f0f0e6d4b1f6a9d2c3b4a5968778695a4b3c2d1e0f1a2b3c4d5e6f7",
+      "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+      "nonce": 1760100000123,
+      "result": {
+        "takerQueued": {
+          "seq": 7,
+          "releaseAtMs": 1760100000150
+        }
+      }
+    }
+  },
+  {
+    "status": "ok",
+    "details": {
+      "hash": "0x8e1c9a1e5f0f0e6d4b1f6a9d2c3b4a5968778695a4b3c2d1e0f1a2b3c4d5e6f7",
+      "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+      "nonce": 1760100000123
+    }
+  }
+]

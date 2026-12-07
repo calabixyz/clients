@@ -1,0 +1,301 @@
+{
+  "vectors": [
+    {
+      "type": "OrderSide",
+      "json": "buy",
+      "bcs": "0x00"
+    },
+    {
+      "type": "OrderSide",
+      "json": "sell",
+      "bcs": "0x01"
+    },
+    {
+      "type": "TimeInForce",
+      "json": "gtc",
+      "bcs": "0x00"
+    },
+    {
+      "type": "TimeInForce",
+      "json": "ioc",
+      "bcs": "0x01"
+    },
+    {
+      "type": "TimeInForce",
+      "json": "po",
+      "bcs": "0x02"
+    },
+    {
+      "type": "MarginMode",
+      "json": "cross",
+      "bcs": "0x00"
+    },
+    {
+      "type": "MarginMode",
+      "json": "isolated",
+      "bcs": "0x01"
+    },
+    {
+      "type": "TriggerExecution",
+      "json": {
+        "market": {
+          "maxSlippage": "0.01"
+        }
+      },
+      "bcs": "0x0004302e3031"
+    },
+    {
+      "type": "TriggerExecution",
+      "json": {
+        "limit": {
+          "price": "59500"
+        }
+      },
+      "bcs": "0x01053539353030"
+    },
+    {
+      "type": "Trigger",
+      "json": {
+        "triggerPrice": "60000",
+        "execution": {
+          "limit": {
+            "price": "59500"
+          }
+        }
+      },
+      "bcs": "0x05363030303001053539353030"
+    },
+    {
+      "type": "OrderType",
+      "json": {
+        "market": {
+          "maxSlippage": "0.05"
+        }
+      },
+      "bcs": "0x0004302e3035"
+    },
+    {
+      "type": "OrderType",
+      "json": {
+        "limit": {
+          "price": "64000.5"
+        }
+      },
+      "bcs": "0x010736343030302e35"
+    },
+    {
+      "type": "OrderType",
+      "json": {
+        "stopLoss": {
+          "triggerPrice": "60000",
+          "execution": {
+            "market": {
+              "maxSlippage": "0.01"
+            }
+          }
+        }
+      },
+      "bcs": "0x020536303030300004302e3031"
+    },
+    {
+      "type": "OrderType",
+      "json": {
+        "takeProfit": {
+          "triggerPrice": "70000",
+          "execution": {
+            "limit": {
+              "price": "70100"
+            }
+          }
+        }
+      },
+      "bcs": "0x0305373030303001053730313030"
+    },
+    {
+      "type": "OrderRequest",
+      "json": {
+        "marketId": 1,
+        "side": "buy",
+        "size": "0.5",
+        "orderType": {
+          "limit": {
+            "price": "64000"
+          }
+        },
+        "timeInForce": "gtc",
+        "reduceOnly": false,
+        "clientOrderId": 42
+      },
+      "bcs": "0x01000000000000000003302e35010536343030300000012a00000000000000"
+    },
+    {
+      "type": "OrderRequest",
+      "json": {
+        "marketId": 300,
+        "side": "sell",
+        "size": "0.001",
+        "orderType": {
+          "market": {
+            "maxSlippage": "0.01"
+          }
+        },
+        "timeInForce": "ioc",
+        "reduceOnly": true,
+        "clientOrderId": null
+      },
+      "bcs": "0x2c010000000000000105302e3030310004302e3031010100"
+    },
+    {
+      "type": "PlaceOrder",
+      "json": {
+        "orders": [
+          {
+            "marketId": 1,
+            "side": "buy",
+            "size": "0.5",
+            "orderType": {
+              "limit": {
+                "price": "64000"
+              }
+            },
+            "timeInForce": "po",
+            "reduceOnly": false,
+            "clientOrderId": null
+          }
+        ]
+      },
+      "bcs": "0x0101000000000000000003302e3501053634303030020000"
+    },
+    {
+      "type": "CancelOrders",
+      "json": {
+        "orderIds": [
+          9137
+        ],
+        "cancelAll": false,
+        "marketId": null
+      },
+      "bcs": "0x01b1230000000000000000"
+    },
+    {
+      "type": "CancelOrders",
+      "json": {
+        "orderIds": [],
+        "cancelAll": true,
+        "marketId": null
+      },
+      "bcs": "0x000100"
+    },
+    {
+      "type": "CancelOrders",
+      "json": {
+        "orderIds": [],
+        "cancelAll": true,
+        "marketId": 2
+      },
+      "bcs": "0x0001010200000000000000"
+    },
+    {
+      "type": "SetPositionTpSl",
+      "json": {
+        "marketId": 1,
+        "takeProfit": null,
+        "stopLoss": null
+      },
+      "bcs": "0x01000000000000000000"
+    },
+    {
+      "type": "VaultDeposit",
+      "json": {
+        "amount": "1000"
+      },
+      "bcs": "0x0431303030"
+    },
+    {
+      "type": "VaultDeposit",
+      "json": {
+        "amount": "0.5"
+      },
+      "bcs": "0x03302e35"
+    },
+    {
+      "type": "VaultDeposit",
+      "json": {
+        "amount": "0.50"
+      },
+      "bcs": "0x04302e3530"
+    },
+    {
+      "type": "VaultDeposit",
+      "json": {
+        "amount": "0.000001"
+      },
+      "bcs": "0x08302e303030303031"
+    },
+    {
+      "type": "VaultDeposit",
+      "json": {
+        "amount": "12345678.123456789"
+      },
+      "bcs": "0x1231323334353637382e313233343536373839"
+    },
+    {
+      "type": "AdjustIsolatedMargin",
+      "json": {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "marketId": 1,
+        "amount": "-25.5"
+      },
+      "bcs": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb922660100000000000000052d32352e35"
+    },
+    {
+      "type": "VaultRequestWithdraw",
+      "json": {
+        "amount": "250.5"
+      },
+      "bcs": "0x053235302e35"
+    },
+    {
+      "type": "VaultRequestWithdraw",
+      "json": {
+        "amount": null
+      },
+      "bcs": "0x0130"
+    },
+    {
+      "type": "RegisterTradingKey",
+      "json": {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "tradingKey": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+        "name": "bøt ⚡",
+        "signatureChainId": 42161
+      },
+      "bcs": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb9226670997970c51812dc3a010c7d01b50e0d17dc79c80862c3b87420e29aa1b1a4000000000000"
+    },
+    {
+      "type": "SetReferralCode",
+      "json": {
+        "code": "alice"
+      },
+      "bcs": "0x05616c696365"
+    },
+    {
+      "type": "Payload",
+      "json": {
+        "vaultCompleteWithdraw": {
+          "withdrawalId": 7
+        }
+      },
+      "bcs": "0x120700000000000000"
+    },
+    {
+      "type": "Payload",
+      "json": {
+        "claimReferralRewards": {
+          "signatureChainId": 42161
+        }
+      },
+      "bcs": "0x14b1a4000000000000"
+    }
+  ]
+}

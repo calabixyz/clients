@@ -1,0 +1,14 @@
+{
+  "marketId": 1,
+  "symbol": "BTC/USDC",
+  "marketType": "perpetual",
+  "status": "active",
+  "tickSize": "0.5",
+  "lotSize": "0.0001",
+  "minOrderSize": "0.0001",
+  "maxOrderNotional": "5000000",
+  "maxLeverage": "50",
+  "marginMode": "cross",
+  "maxSlippage": "0.05",
+  "impactNotional": "10000"
+}

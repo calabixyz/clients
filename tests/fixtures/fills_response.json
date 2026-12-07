@@ -1,0 +1,62 @@
+{
+  "fills": [
+    {
+      "tradeId": 77312,
+      "orderId": 9141,
+      "clientOrderId": null,
+      "marketId": 1,
+      "side": "sell",
+      "liquidity": "taker",
+      "price": "64500",
+      "size": "0.25",
+      "fee": "0.48375",
+      "realizedPnl": "-214.2",
+      "realizedFunding": "-0.03",
+      "reduceOnly": true,
+      "liquidation": true,
+      "blockTime": 1760100000412,
+      "startPosition": "1.5",
+      "startEntryPrice": "65356.8",
+      "direction": "closeLong"
+    },
+    {
+      "tradeId": 77311,
+      "orderId": 9140,
+      "clientOrderId": 42,
+      "marketId": 1,
+      "side": "sell",
+      "liquidity": "maker",
+      "price": "64500",
+      "size": "0.25",
+      "fee": "0.48375",
+      "realizedPnl": "14.2",
+      "realizedFunding": "-0.03",
+      "reduceOnly": false,
+      "liquidation": false,
+      "blockTime": 1760100000412,
+      "startPosition": "1.5",
+      "startEntryPrice": "64443.2",
+      "direction": "closeLong"
+    },
+    {
+      "tradeId": 77001,
+      "orderId": 9001,
+      "clientOrderId": 42,
+      "marketId": 1,
+      "side": "buy",
+      "liquidity": "maker",
+      "price": "64500",
+      "size": "0.25",
+      "fee": "0.48375",
+      "realizedPnl": "0",
+      "realizedFunding": "0",
+      "reduceOnly": false,
+      "liquidation": false,
+      "blockTime": 1760090000000,
+      "startPosition": null,
+      "startEntryPrice": null,
+      "direction": null
+    }
+  ],
+  "nextCursor": null
+}

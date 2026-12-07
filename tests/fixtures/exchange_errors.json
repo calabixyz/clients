@@ -1,0 +1,503 @@
+[
+  {
+    "code": "accountNotFoundDepositFirst",
+    "message": "account not found",
+    "data": null
+  },
+  {
+    "code": "signerNotAuthorizedForAccount",
+    "message": "signer not authorized for account",
+    "data": null
+  },
+  {
+    "code": "unauthorizedOrderCancel",
+    "message": "unauthorized order cancel",
+    "data": null
+  },
+  {
+    "code": "unauthorizedOrderModify",
+    "message": "unauthorized order modify",
+    "data": null
+  },
+  {
+    "code": "tradingKeyAlreadyRegistered",
+    "message": "trading key already registered",
+    "data": null
+  },
+  {
+    "code": "transactionAccountMustEqualSigner",
+    "message": "transaction account must equal signer",
+    "data": null
+  },
+  {
+    "code": "tradingKeyMustTargetMasterAccount",
+    "message": "trading key must target a master account",
+    "data": null
+  },
+  {
+    "code": "tradingKeyNotFound",
+    "message": "trading key not found",
+    "data": null
+  },
+  {
+    "code": "tradingKeyNotOwnedByAccount",
+    "message": "trading key not owned by account",
+    "data": null
+  },
+  {
+    "code": "tradingKeyNameTooLong",
+    "message": "trading key name too long",
+    "data": null
+  },
+  {
+    "code": "withdrawalAmountBelowFee",
+    "message": "withdrawal amount below fee",
+    "data": {
+      "amount": "0.5",
+      "fee": "1"
+    }
+  },
+  {
+    "code": "cannotChangeMarginMode",
+    "message": "cannot change margin mode",
+    "data": null
+  },
+  {
+    "code": "cannotChangeLeverageWithOpenOrders",
+    "message": "cannot change leverage with open orders",
+    "data": null
+  },
+  {
+    "code": "notWhitelisted",
+    "message": "not whitelisted",
+    "data": null
+  },
+  {
+    "code": "invalidTransferAmount",
+    "message": "invalid transfer amount",
+    "data": {
+      "amount": "0"
+    }
+  },
+  {
+    "code": "insufficientBalance",
+    "message": "insufficient balance",
+    "data": {
+      "required": "10",
+      "available": "2.5"
+    }
+  },
+  {
+    "code": "invalidLeverage",
+    "message": "invalid leverage",
+    "data": {
+      "max": "50"
+    }
+  },
+  {
+    "code": "sameAccount",
+    "message": "same account",
+    "data": null
+  },
+  {
+    "code": "invalidWithdrawalFee",
+    "message": "invalid withdrawal fee",
+    "data": {
+      "fee": "11"
+    }
+  },
+  {
+    "code": "subaccountLimitReached",
+    "message": "subaccount limit reached",
+    "data": {
+      "max": 7
+    }
+  },
+  {
+    "code": "selfReferral",
+    "message": "self referral",
+    "data": null
+  },
+  {
+    "code": "invalidReferrer",
+    "message": "invalid referrer",
+    "data": null
+  },
+  {
+    "code": "referrerNotWhitelisted",
+    "message": "referrer not whitelisted",
+    "data": null
+  },
+  {
+    "code": "referrerAlreadyBound",
+    "message": "referrer already bound",
+    "data": null
+  },
+  {
+    "code": "referrerNotQualified",
+    "message": "referrer not qualified",
+    "data": null
+  },
+  {
+    "code": "cannotLowerIsolatedLeverage",
+    "message": "cannot lower isolated leverage",
+    "data": null
+  },
+  {
+    "code": "noIsolatedPosition",
+    "message": "no isolated position",
+    "data": null
+  },
+  {
+    "code": "invitesNotEnabled",
+    "message": "invites not enabled",
+    "data": null
+  },
+  {
+    "code": "referralCodeAlreadyOwned",
+    "message": "referral code already owned",
+    "data": null
+  },
+  {
+    "code": "referralCodeTaken",
+    "message": "referral code taken",
+    "data": null
+  },
+  {
+    "code": "noSeats",
+    "message": "no seats",
+    "data": null
+  },
+  {
+    "code": "referralCodeNotFound",
+    "message": "referral code not found",
+    "data": null
+  },
+  {
+    "code": "noSeatsLeft",
+    "message": "no seats left",
+    "data": null
+  },
+  {
+    "code": "alreadyHasAccess",
+    "message": "already has access",
+    "data": null
+  },
+  {
+    "code": "accessRevoked",
+    "message": "access revoked",
+    "data": null
+  },
+  {
+    "code": "inviterNoAccess",
+    "message": "inviter has no access",
+    "data": null
+  },
+  {
+    "code": "bindReferrerClosed",
+    "message": "bind referrer closed",
+    "data": null
+  },
+  {
+    "code": "inviteCodeNotFound",
+    "message": "invite code not found",
+    "data": null
+  },
+  {
+    "code": "inviteCodeUsed",
+    "message": "invite code used",
+    "data": null
+  },
+  {
+    "code": "tooManyInviteCodes",
+    "message": "too many invite codes",
+    "data": null
+  },
+  {
+    "code": "noReferralRewards",
+    "message": "no referral rewards",
+    "data": null
+  },
+  {
+    "code": "marketNotFound",
+    "message": "market not found",
+    "data": null
+  },
+  {
+    "code": "marketNotAcceptingOrders",
+    "message": "market not accepting orders",
+    "data": null
+  },
+  {
+    "code": "marketPostOnlyMode",
+    "message": "market in post-only mode",
+    "data": null
+  },
+  {
+    "code": "invalidOrderSize",
+    "message": "invalid order size",
+    "data": null
+  },
+  {
+    "code": "invalidLotSize",
+    "message": "invalid lot size",
+    "data": null
+  },
+  {
+    "code": "invalidTickSize",
+    "message": "invalid tick size",
+    "data": null
+  },
+  {
+    "code": "invalidPrice",
+    "message": "invalid price",
+    "data": null
+  },
+  {
+    "code": "invalidSlippage",
+    "message": "invalid slippage",
+    "data": null
+  },
+  {
+    "code": "reduceOnlyNoPosition",
+    "message": "reduce-only order has no position",
+    "data": null
+  },
+  {
+    "code": "tooManyRestingOrders",
+    "message": "too many open orders",
+    "data": {
+      "max": 200
+    }
+  },
+  {
+    "code": "orderNotionalTooLarge",
+    "message": "order notional too large",
+    "data": {
+      "notional": "6000000",
+      "max": "5000000"
+    }
+  },
+  {
+    "code": "oracleDegraded",
+    "message": "oracle degraded",
+    "data": null
+  },
+  {
+    "code": "oracleHalted",
+    "message": "oracle halted",
+    "data": null
+  },
+  {
+    "code": "oracleStale",
+    "message": "oracle stale",
+    "data": null
+  },
+  {
+    "code": "markPriceUnavailable",
+    "message": "mark price unavailable",
+    "data": {
+      "marketId": 1
+    }
+  },
+  {
+    "code": "reduceOnlySizeExceedsPosition",
+    "message": "reduce-only size exceeds position",
+    "data": {
+      "requested": "2",
+      "available": "1.5"
+    }
+  },
+  {
+    "code": "orderNotFound",
+    "message": "order not found",
+    "data": null
+  },
+  {
+    "code": "duplicateClientOrderId",
+    "message": "duplicate client order id",
+    "data": {
+      "clientOrderId": 42
+    }
+  },
+  {
+    "code": "orderPriceOutsideBand",
+    "message": "order price outside band",
+    "data": {
+      "price": "121",
+      "limit": "110"
+    }
+  },
+  {
+    "code": "invalidTriggerPrice",
+    "message": "trigger price would fire at once",
+    "data": {
+      "triggerPrice": "95",
+      "markPrice": "100"
+    }
+  },
+  {
+    "code": "triggerLimitTooFar",
+    "message": "trigger limit price too far",
+    "data": {
+      "price": "80",
+      "limit": "85.5"
+    }
+  },
+  {
+    "code": "tooManyTriggerOrders",
+    "message": "too many trigger orders",
+    "data": {
+      "max": 20
+    }
+  },
+  {
+    "code": "invalidTriggerOrder",
+    "message": "invalid trigger order",
+    "data": {
+      "reason": "a market execution cannot be post-only"
+    }
+  },
+  {
+    "code": "isolatedMarginOnly",
+    "message": "isolated margin only",
+    "data": null
+  },
+  {
+    "code": "takerQueueFull",
+    "message": "taker queue full",
+    "data": {
+      "max": 10000
+    }
+  },
+  {
+    "code": "insufficientMargin",
+    "message": "insufficient margin",
+    "data": {
+      "required": "120.5",
+      "available": "80.1"
+    }
+  },
+  {
+    "code": "preLiquidationSizeIncrease",
+    "message": "position may not grow in pre-liquidation",
+    "data": null
+  },
+  {
+    "code": "preLiquidationHealthRatioDecrease",
+    "message": "health may not fall in pre-liquidation",
+    "data": null
+  },
+  {
+    "code": "openInterestCapExceeded",
+    "message": "open interest cap exceeded",
+    "data": {
+      "cap": "100",
+      "openInterest": "100.5"
+    }
+  },
+  {
+    "code": "invalidSignature",
+    "message": "invalid signature",
+    "data": null
+  },
+  {
+    "code": "invalidNonce",
+    "message": "invalid nonce",
+    "data": null
+  },
+  {
+    "code": "nonceAlreadyUsed",
+    "message": "nonce already used",
+    "data": null
+  },
+  {
+    "code": "transactionExpired",
+    "message": "transaction expired",
+    "data": null
+  },
+  {
+    "code": "badChainId",
+    "message": "bad chain id",
+    "data": null
+  },
+  {
+    "code": "invalidPayloadField",
+    "message": "invalid payload field",
+    "data": {
+      "field": "size",
+      "reason": "must be greater than zero"
+    }
+  },
+  {
+    "code": "depositCapExceeded",
+    "message": "deposit cap exceeded",
+    "data": {
+      "amount": "100",
+      "cap": "50"
+    }
+  },
+  {
+    "code": "nonPositiveDepositAmount",
+    "message": "deposit amount must be positive",
+    "data": null
+  },
+  {
+    "code": "nonPositiveWithdrawalShares",
+    "message": "withdrawal shares must be positive",
+    "data": null
+  },
+  {
+    "code": "insufficientShares",
+    "message": "insufficient shares",
+    "data": {
+      "requested": "5",
+      "available": "4"
+    }
+  },
+  {
+    "code": "withdrawalNotFound",
+    "message": "withdrawal not found",
+    "data": {
+      "withdrawalId": 9
+    }
+  },
+  {
+    "code": "withdrawalNotYetMature",
+    "message": "withdrawal not yet mature",
+    "data": {
+      "withdrawalId": 9,
+      "matureTime": 1760100000000,
+      "blockTime": 1760000000000
+    }
+  },
+  {
+    "code": "insufficientVaultLiquidity",
+    "message": "insufficient vault liquidity",
+    "data": {
+      "amount": "10",
+      "available": "3"
+    }
+  },
+  {
+    "code": "vaultInsolvent",
+    "message": "vault insolvent",
+    "data": {
+      "nav": "-1",
+      "totalShares": "10"
+    }
+  },
+  {
+    "code": "operationNotAllowedForVault",
+    "message": "operation not allowed for the vault",
+    "data": null
+  },
+  {
+    "code": "insufficientVaultBalance",
+    "message": "insufficient vault balance",
+    "data": {
+      "requested": "250.5",
+      "available": "100.25"
+    }
+  }
+]

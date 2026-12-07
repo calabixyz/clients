@@ -1,0 +1,1176 @@
+{
+  "privateKey": "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80",
+  "signer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+  "eip191Prefix": "0x24236d51491bf3d0f80f35a69c86ee763208b1d65ba2e380a8879faffc85ad19",
+  "vectors": [
+    {
+      "name": "placeOrder",
+      "scheme": "eip191",
+      "request": {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "nonce": 1760100000123,
+        "expiresAt": 1760100030123,
+        "chainId": 1,
+        "payload": {
+          "placeOrder": {
+            "orders": [
+              {
+                "marketId": 1,
+                "side": "buy",
+                "size": "0.5",
+                "orderType": {
+                  "limit": {
+                    "price": "63900"
+                  }
+                },
+                "timeInForce": "po",
+                "reduceOnly": false,
+                "clientOrderId": 42
+              },
+              {
+                "marketId": 1,
+                "side": "sell",
+                "size": "0.25",
+                "orderType": {
+                  "market": {
+                    "maxSlippage": "0.01"
+                  }
+                },
+                "timeInForce": "ioc",
+                "reduceOnly": true,
+                "clientOrderId": null
+              },
+              {
+                "marketId": 2,
+                "side": "sell",
+                "size": "1.5",
+                "orderType": {
+                  "takeProfit": {
+                    "triggerPrice": "3500",
+                    "execution": {
+                      "limit": {
+                        "price": "3490"
+                      }
+                    }
+                  }
+                },
+                "timeInForce": "gtc",
+                "reduceOnly": true,
+                "clientOrderId": 7
+              }
+            ]
+          }
+        },
+        "signature": "0x58d8a8aa6c01cdd911d68beb346e38393573c1a75f46b1e61a6b1b9ca80eb5fd5d0e1c7237b51cdb198b9548089929e3275dc9a42c228f41823b5ba39d604dd81c"
+      },
+      "signingBytes": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb922667ba122ce99010000ab1623ce990100000100000301000000000000000003302e35010536333930300200012a0000000000000001000000000000000104302e32350004302e303101010002000000000000000103312e350304333530300104333439300001010700000000000000",
+      "signingHash": "0xecce2627e3e77b72bfba85d921f78bc19c98574c08b3f128bd7494bea85a8886"
+    },
+    {
+      "name": "placeOrder on a testnet",
+      "scheme": "eip191",
+      "request": {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "nonce": 1760100000123,
+        "expiresAt": 1760100030123,
+        "chainId": 0,
+        "payload": {
+          "placeOrder": {
+            "orders": [
+              {
+                "marketId": 1,
+                "side": "buy",
+                "size": "0.5",
+                "orderType": {
+                  "stopLoss": {
+                    "triggerPrice": "70000",
+                    "execution": {
+                      "market": {
+                        "maxSlippage": "0.02"
+                      }
+                    }
+                  }
+                },
+                "timeInForce": "ioc",
+                "reduceOnly": false,
+                "clientOrderId": null
+              }
+            ]
+          }
+        },
+        "signature": "0xaa109dc5cc6a55e92c1d4445c74cf843c0dda36465c0d918ff425b77b78ca20e343a62e0df9ae7be4d99956ea0ac9682ce8d63f6da4ecb0d44cd44a032ca9e5d1c"
+      },
+      "signingBytes": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb922667ba122ce99010000ab1623ce990100000000000101000000000000000003302e35020537303030300004302e3032010000",
+      "signingHash": "0xdf44c7aa8bfdf137e00e9f96b40f6a0214b370ca517a355f79621714291c67d3"
+    },
+    {
+      "name": "modifyOrderSize",
+      "scheme": "eip191",
+      "request": {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "nonce": 1760100000123,
+        "expiresAt": 1760100030123,
+        "chainId": 1,
+        "payload": {
+          "modifyOrderSize": {
+            "orderId": 9137,
+            "size": "0.25"
+          }
+        },
+        "signature": "0x9c9a6afab91026621ca107abf937a599e1d25f204fdbcb584e51fb7cc2a9154766ed7f8f1cd0334f271b502d44f02b47b8b561293340744584699d92d53be22d1b"
+      },
+      "signingBytes": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb922667ba122ce99010000ab1623ce99010000010001b12300000000000004302e3235",
+      "signingHash": "0xc5382e734ebb3babab700e5a3c1e378c56bb911211458baa58882fcc4351cbc4"
+    },
+    {
+      "name": "cancelOrders",
+      "scheme": "eip191",
+      "request": {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "nonce": 1760100000123,
+        "expiresAt": 1760100030123,
+        "chainId": 1,
+        "payload": {
+          "cancelOrders": {
+            "orderIds": [
+              9137,
+              9138
+            ],
+            "cancelAll": false,
+            "marketId": null
+          }
+        },
+        "signature": "0xa0b1afaec53f584f4f423e18e0176daa3ce9a93c6190476eadf751187c08075e4b707bdc1052f1c15e86fcc762ff05e77331a9b10745d1dd49a491ac46fd146f1c"
+      },
+      "signingBytes": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb922667ba122ce99010000ab1623ce9901000001000202b123000000000000b2230000000000000000",
+      "signingHash": "0xe96cccb73d5bccd4f79247c71a8cfcc6cadd81b4d6b68e927920dd86442055b4"
+    },
+    {
+      "name": "cancelOrders, all on one market",
+      "scheme": "eip191",
+      "request": {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "nonce": 1760100000123,
+        "expiresAt": 1760100030123,
+        "chainId": 1,
+        "payload": {
+          "cancelOrders": {
+            "orderIds": [],
+            "cancelAll": true,
+            "marketId": 1
+          }
+        },
+        "signature": "0x05c6042b6f0b95ed15bdbebad15c34476101a4efe9f390d0aea676b0a22b8c512a91965692b444458993f6e21df5fb3569138a7787787877d0b080a42750872e1c"
+      },
+      "signingBytes": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb922667ba122ce99010000ab1623ce990100000100020001010100000000000000",
+      "signingHash": "0x97b4c8b385b4e10731d6bda2ac2cca798c30f841776188f0371bd1abd5459ede"
+    },
+    {
+      "name": "cancelByCloid",
+      "scheme": "eip191",
+      "request": {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "nonce": 1760100000123,
+        "expiresAt": 1760100030123,
+        "chainId": 1,
+        "payload": {
+          "cancelByCloid": {
+            "clientOrderIds": [
+              42,
+              43
+            ]
+          }
+        },
+        "signature": "0xdd7c9f9beb3dadd290cb2e2e8ede35bf35a6e6c2617b481954df9fcbd348987c3e44f2e23c81412fd54cbf2dabef8d14c6eb8afcac8c79f5158075f25abc58371c"
+      },
+      "signingBytes": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb922667ba122ce99010000ab1623ce99010000010003022a000000000000002b00000000000000",
+      "signingHash": "0x0987e2252ff5115daff1c45a71dc8f4f8408e99f3eb0fbcbdf1e2d8b85f10db4"
+    },
+    {
+      "name": "setPositionTpSl",
+      "scheme": "eip191",
+      "request": {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "nonce": 1760100000123,
+        "expiresAt": 1760100030123,
+        "chainId": 1,
+        "payload": {
+          "setPositionTpSl": {
+            "marketId": 1,
+            "takeProfit": {
+              "triggerPrice": "70000",
+              "execution": {
+                "market": {
+                  "maxSlippage": "0.01"
+                }
+              }
+            },
+            "stopLoss": {
+              "triggerPrice": "60000",
+              "execution": {
+                "limit": {
+                  "price": "59500"
+                }
+              }
+            }
+          }
+        },
+        "signature": "0x6a15c0290f54c30bef2d6ac102c56baeb2145c5ae6ab5dbf007a3720e182408b02e27830958868ae72e6924acb6a69e34bc2a99fc6070ff9447702b18a947f9d1b"
+      },
+      "signingBytes": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb922667ba122ce99010000ab1623ce990100000100040100000000000000010537303030300004302e30310105363030303001053539353030",
+      "signingHash": "0x576d49d8a820fb0d58ea8c8a02636802d064a9c4724a373de26f9861da9108c0"
+    },
+    {
+      "name": "placeBracketOrder",
+      "scheme": "eip191",
+      "request": {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "nonce": 1760100000123,
+        "expiresAt": 1760100030123,
+        "chainId": 1,
+        "payload": {
+          "placeBracketOrder": {
+            "order": {
+              "marketId": 1,
+              "side": "buy",
+              "size": "0.5",
+              "orderType": {
+                "limit": {
+                  "price": "64000"
+                }
+              },
+              "timeInForce": "gtc",
+              "reduceOnly": false,
+              "clientOrderId": 43
+            },
+            "takeProfit": {
+              "triggerPrice": "70000",
+              "execution": {
+                "limit": {
+                  "price": "70100"
+                }
+              }
+            },
+            "stopLoss": null
+          }
+        },
+        "signature": "0x7feff8083fecbe8ac66984a6d5941518d134c4818d1e4428fbe5addf53486b68258dc64327160914ebce38d31ca540b57f3d50184d28a44b4848ecce1c27dbed1c"
+      },
+      "signingBytes": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb922667ba122ce99010000ab1623ce9901000001000501000000000000000003302e35010536343030300000012b00000000000000010537303030300105373031303000",
+      "signingHash": "0x2c3a666af7d7527508cd56f7e7cdcfe5079252b971f5b3827a48e54bd7e71980"
+    },
+    {
+      "name": "adjustIsolatedMargin",
+      "scheme": "eip191",
+      "request": {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "nonce": 1760100000123,
+        "expiresAt": 1760100030123,
+        "chainId": 1,
+        "payload": {
+          "adjustIsolatedMargin": {
+            "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+            "marketId": 1,
+            "amount": "-25.5"
+          }
+        },
+        "signature": "0xb246a3db65da93cc6ce5dc66b8d62e5c9362788136bb261caaeda51f71b74cbe131311c2d1f34765f232146a02cd505b488e2e81b12f81657acaa1616b880faf1b"
+      },
+      "signingBytes": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb922667ba122ce99010000ab1623ce99010000010006f39fd6e51aad88f6f4ce6ab8827279cfffb922660100000000000000052d32352e35",
+      "signingHash": "0x243a9a23fd187d69de18d42ff7ce57dcbba40b85ef1a119c56aa9f22d571e4c8"
+    },
+    {
+      "name": "setLeverage",
+      "scheme": "eip191",
+      "request": {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "nonce": 1760100000123,
+        "expiresAt": 1760100030123,
+        "chainId": 1,
+        "payload": {
+          "setLeverage": {
+            "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+            "marketId": 1,
+            "leverage": "10"
+          }
+        },
+        "signature": "0xc043cb88a5c3a2c01256832593cceeb228be01ad2d5471c649266eaa3ca7dcd705d2fffb115e20f67e29ced318fb4c390c766059136035867ad44f23f3d52c831b"
+      },
+      "signingBytes": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb922667ba122ce99010000ab1623ce99010000010007f39fd6e51aad88f6f4ce6ab8827279cfffb922660100000000000000023130",
+      "signingHash": "0x78ad479f554f74017ca822a1104df1ef6877bcd6127f3d022809c4f5444dfa85"
+    },
+    {
+      "name": "setMarginMode",
+      "scheme": "eip191",
+      "request": {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "nonce": 1760100000123,
+        "expiresAt": 1760100030123,
+        "chainId": 1,
+        "payload": {
+          "setMarginMode": {
+            "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+            "marketId": 1,
+            "marginMode": "isolated"
+          }
+        },
+        "signature": "0xb064a8feb0c71df895ac7c2c78b8088b3d350941c55bf26251df9933cf5f8af941bea23fd4e500527afc1fecde3dfbe65ee5303afdad7847ceb74a07676b3dc41c"
+      },
+      "signingBytes": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb922667ba122ce99010000ab1623ce99010000010008f39fd6e51aad88f6f4ce6ab8827279cfffb92266010000000000000001",
+      "signingHash": "0x31e19de90db2cca34e39e10054d2ac8b5af26b30b43d266657f20ab7f1645164"
+    },
+    {
+      "name": "createSubaccount",
+      "scheme": "eip191",
+      "request": {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "nonce": 1760100000123,
+        "expiresAt": 1760100030123,
+        "chainId": 1,
+        "payload": {
+          "createSubaccount": {
+            "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266"
+          }
+        },
+        "signature": "0x9a25286bf554a9f468ea306de86ca2c48771417238811d14b4fd55a10c08dfd70139c4b6c7deb98c266f18af7f9ae0b9a2c34c3ddbf6df6f5c1de01a71278d6a1b"
+      },
+      "signingBytes": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb922667ba122ce99010000ab1623ce99010000010009f39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "signingHash": "0x54d1b0604d9bf8fe5d9aac3ad1be8ae1b6913700c44727ef19b908d93fa924a2"
+    },
+    {
+      "name": "transfer",
+      "scheme": "eip712",
+      "request": {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "nonce": 1760100000123,
+        "expiresAt": 1760100030123,
+        "chainId": 1,
+        "payload": {
+          "transfer": {
+            "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+            "to": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+            "assetId": 0,
+            "amount": "25",
+            "signatureChainId": 42161
+          }
+        },
+        "signature": "0x08c34b73984a52fa1d80c82668001639ca6e03e55dbd659d83be868958a78b4a3684d320e116ff9f1b72efaa73d40e618b6390212ddac8d7ce0f74eace9901581b"
+      },
+      "signingBytes": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb922667ba122ce99010000ab1623ce9901000001000af39fd6e51aad88f6f4ce6ab8827279cfffb9226670997970c51812dc3a010c7d01b50e0d17dc79c80000000000000000023235b1a4000000000000",
+      "signingHash": "0x5110fa8672f6c4f5b462d46030d280bff3d1eebf02afca3f3db952979a3bef39",
+      "typedData": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "Transfer": [
+            {
+              "name": "from",
+              "type": "address"
+            },
+            {
+              "name": "to",
+              "type": "address"
+            },
+            {
+              "name": "assetId",
+              "type": "uint64"
+            },
+            {
+              "name": "amount",
+              "type": "string"
+            },
+            {
+              "name": "signatureChainId",
+              "type": "uint64"
+            },
+            {
+              "name": "calabiChainId",
+              "type": "uint64"
+            },
+            {
+              "name": "nonce",
+              "type": "uint64"
+            },
+            {
+              "name": "expiresAt",
+              "type": "uint64"
+            }
+          ]
+        },
+        "primaryType": "Transfer",
+        "domain": {
+          "name": "Calabi::SigningTransaction",
+          "version": "2",
+          "chainId": 42161,
+          "verifyingContract": "0x0000000000000000000000000000000000000000"
+        },
+        "message": {
+          "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "to": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+          "assetId": 0,
+          "amount": "25",
+          "signatureChainId": 42161,
+          "calabiChainId": 1,
+          "nonce": 1760100000123,
+          "expiresAt": 1760100030123
+        }
+      },
+      "eip712": {
+        "encodeType": "Transfer(address from,address to,uint64 assetId,string amount,uint64 signatureChainId,uint64 calabiChainId,uint64 nonce,uint64 expiresAt)",
+        "typeHash": "0x5b7048c1c549ba0e5e8803aa19f442813423749d319d4ea8e7b6e7b18112000f",
+        "domainSeparator": "0xd6551a77292ee51fad41e9e588a81a336cdbaad33208aa2eb08d585a31198381",
+        "structHash": "0xe6e241e3fb8fe47182a25966ce6302ea380e616781bc1d31e2f12d9842fe0fe1"
+      }
+    },
+    {
+      "name": "transfer, signed without a wallet",
+      "scheme": "eip712",
+      "request": {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "nonce": 1760100000123,
+        "expiresAt": 1760100030123,
+        "chainId": 1,
+        "payload": {
+          "transfer": {
+            "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+            "to": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+            "assetId": 0,
+            "amount": "25",
+            "signatureChainId": 0
+          }
+        },
+        "signature": "0xfde40d875364c48ee8ef26d4673acb325b3514c727cf4d08989821b1f50bd35825adbdaaec6260d7dd0167d986772ca1084722a564a35f3aff2bfff3bd7524901c"
+      },
+      "signingBytes": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb922667ba122ce99010000ab1623ce9901000001000af39fd6e51aad88f6f4ce6ab8827279cfffb9226670997970c51812dc3a010c7d01b50e0d17dc79c800000000000000000232350000000000000000",
+      "signingHash": "0x02a63f9ac6d84c6dc4d0853bae6d3118acf4cf46c94716101f6f3d1e6e0c9ca9",
+      "typedData": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "Transfer": [
+            {
+              "name": "from",
+              "type": "address"
+            },
+            {
+              "name": "to",
+              "type": "address"
+            },
+            {
+              "name": "assetId",
+              "type": "uint64"
+            },
+            {
+              "name": "amount",
+              "type": "string"
+            },
+            {
+              "name": "signatureChainId",
+              "type": "uint64"
+            },
+            {
+              "name": "calabiChainId",
+              "type": "uint64"
+            },
+            {
+              "name": "nonce",
+              "type": "uint64"
+            },
+            {
+              "name": "expiresAt",
+              "type": "uint64"
+            }
+          ]
+        },
+        "primaryType": "Transfer",
+        "domain": {
+          "name": "Calabi::SigningTransaction",
+          "version": "2",
+          "chainId": 0,
+          "verifyingContract": "0x0000000000000000000000000000000000000000"
+        },
+        "message": {
+          "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "to": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+          "assetId": 0,
+          "amount": "25",
+          "signatureChainId": 0,
+          "calabiChainId": 1,
+          "nonce": 1760100000123,
+          "expiresAt": 1760100030123
+        }
+      },
+      "eip712": {
+        "encodeType": "Transfer(address from,address to,uint64 assetId,string amount,uint64 signatureChainId,uint64 calabiChainId,uint64 nonce,uint64 expiresAt)",
+        "typeHash": "0x5b7048c1c549ba0e5e8803aa19f442813423749d319d4ea8e7b6e7b18112000f",
+        "domainSeparator": "0x54ef6531a9f3591b67c30440b3e148b7bf55f7ca9ad09d539aacd49f0fda1967",
+        "structHash": "0xad50153a297b6c427f10ab4f8accf4a82aa76c1028b1c9f7985cd0afe22cb9d8"
+      }
+    },
+    {
+      "name": "requestWithdrawal",
+      "scheme": "eip712",
+      "request": {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "nonce": 1760100000123,
+        "expiresAt": 1760100030123,
+        "chainId": 1,
+        "payload": {
+          "requestWithdrawal": {
+            "assetId": 0,
+            "amount": "25.5",
+            "signatureChainId": 42161
+          }
+        },
+        "signature": "0xc0bbaeb911003e60a3417e8074347b40522361a983e4cc25cf8f4003a2b379aa668f083d87bebeb6138eaddffa9dfb83afd96112b814e9ed5aee5c4b593cff2f1c"
+      },
+      "signingBytes": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb922667ba122ce99010000ab1623ce9901000001000b00000000000000000432352e35b1a4000000000000",
+      "signingHash": "0x9e846ef47660a7a5c6623efeb84a65a3f25eb54274e49d2af6f1698e6d27754f",
+      "typedData": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "RequestWithdrawal": [
+            {
+              "name": "account",
+              "type": "address"
+            },
+            {
+              "name": "assetId",
+              "type": "uint64"
+            },
+            {
+              "name": "amount",
+              "type": "string"
+            },
+            {
+              "name": "signatureChainId",
+              "type": "uint64"
+            },
+            {
+              "name": "calabiChainId",
+              "type": "uint64"
+            },
+            {
+              "name": "nonce",
+              "type": "uint64"
+            },
+            {
+              "name": "expiresAt",
+              "type": "uint64"
+            }
+          ]
+        },
+        "primaryType": "RequestWithdrawal",
+        "domain": {
+          "name": "Calabi::SigningTransaction",
+          "version": "2",
+          "chainId": 42161,
+          "verifyingContract": "0x0000000000000000000000000000000000000000"
+        },
+        "message": {
+          "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "assetId": 0,
+          "amount": "25.5",
+          "signatureChainId": 42161,
+          "calabiChainId": 1,
+          "nonce": 1760100000123,
+          "expiresAt": 1760100030123
+        }
+      },
+      "eip712": {
+        "encodeType": "RequestWithdrawal(address account,uint64 assetId,string amount,uint64 signatureChainId,uint64 calabiChainId,uint64 nonce,uint64 expiresAt)",
+        "typeHash": "0xdfe143f49f33e4800948dbe1cf08e5a54a86e3f6eeacbf9f21a43ec659da5d37",
+        "domainSeparator": "0xd6551a77292ee51fad41e9e588a81a336cdbaad33208aa2eb08d585a31198381",
+        "structHash": "0x7e8ef0e82874d7585b9d36bab036cb9cbdb9d34df0d55614a0690323a8164cc6"
+      }
+    },
+    {
+      "name": "registerTradingKey",
+      "scheme": "eip712",
+      "request": {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "nonce": 1760100000123,
+        "expiresAt": 1760100030123,
+        "chainId": 1,
+        "payload": {
+          "registerTradingKey": {
+            "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+            "tradingKey": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+            "name": "bot",
+            "signatureChainId": 42161
+          }
+        },
+        "signature": "0xe6ad4cd8401e643c1ec707531f5e1d7bafc38f6bbec27cb62f1e374264b4ffc7001184afb300713bdcebc2ff642d47b1b508f6ef45cc1b5dc457894db83888021c"
+      },
+      "signingBytes": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb922667ba122ce99010000ab1623ce9901000001000cf39fd6e51aad88f6f4ce6ab8827279cfffb9226670997970c51812dc3a010c7d01b50e0d17dc79c803626f74b1a4000000000000",
+      "signingHash": "0x325eb0f1fdc08b88fa9accaadac41c675c11f83f3554bfae01a1164f745744e9",
+      "typedData": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "RegisterTradingKey": [
+            {
+              "name": "account",
+              "type": "address"
+            },
+            {
+              "name": "tradingKey",
+              "type": "address"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "signatureChainId",
+              "type": "uint64"
+            },
+            {
+              "name": "calabiChainId",
+              "type": "uint64"
+            },
+            {
+              "name": "nonce",
+              "type": "uint64"
+            },
+            {
+              "name": "expiresAt",
+              "type": "uint64"
+            }
+          ]
+        },
+        "primaryType": "RegisterTradingKey",
+        "domain": {
+          "name": "Calabi::SigningTransaction",
+          "version": "2",
+          "chainId": 42161,
+          "verifyingContract": "0x0000000000000000000000000000000000000000"
+        },
+        "message": {
+          "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "tradingKey": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+          "name": "bot",
+          "signatureChainId": 42161,
+          "calabiChainId": 1,
+          "nonce": 1760100000123,
+          "expiresAt": 1760100030123
+        }
+      },
+      "eip712": {
+        "encodeType": "RegisterTradingKey(address account,address tradingKey,string name,uint64 signatureChainId,uint64 calabiChainId,uint64 nonce,uint64 expiresAt)",
+        "typeHash": "0xf3fae21f4717428222305e73715f24f63709be6740e32fec096673437b9d9d8d",
+        "domainSeparator": "0xd6551a77292ee51fad41e9e588a81a336cdbaad33208aa2eb08d585a31198381",
+        "structHash": "0x6e846a7f9f1bcc9d6bdb9a078296e497ee766e7cdd1b6b0c1f9c682585667509"
+      }
+    },
+    {
+      "name": "revokeTradingKey",
+      "scheme": "eip712",
+      "request": {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "nonce": 1760100000123,
+        "expiresAt": 1760100030123,
+        "chainId": 1,
+        "payload": {
+          "revokeTradingKey": {
+            "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+            "tradingKey": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+            "signatureChainId": 42161
+          }
+        },
+        "signature": "0xba8a95b6e003808c0574f37e2f689165e07edc3cc77e361e3eef6256772545ec1d446c06e443e435a854c63f4a8e58d9cae7890b05a43e756977c02daeed16ef1b"
+      },
+      "signingBytes": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb922667ba122ce99010000ab1623ce9901000001000df39fd6e51aad88f6f4ce6ab8827279cfffb9226670997970c51812dc3a010c7d01b50e0d17dc79c8b1a4000000000000",
+      "signingHash": "0xf9c75157494ff25fce84b04042045d117c4fe16355b09e4e5c9b4a7fb7ef2d36",
+      "typedData": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "RevokeTradingKey": [
+            {
+              "name": "account",
+              "type": "address"
+            },
+            {
+              "name": "tradingKey",
+              "type": "address"
+            },
+            {
+              "name": "signatureChainId",
+              "type": "uint64"
+            },
+            {
+              "name": "calabiChainId",
+              "type": "uint64"
+            },
+            {
+              "name": "nonce",
+              "type": "uint64"
+            },
+            {
+              "name": "expiresAt",
+              "type": "uint64"
+            }
+          ]
+        },
+        "primaryType": "RevokeTradingKey",
+        "domain": {
+          "name": "Calabi::SigningTransaction",
+          "version": "2",
+          "chainId": 42161,
+          "verifyingContract": "0x0000000000000000000000000000000000000000"
+        },
+        "message": {
+          "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "tradingKey": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+          "signatureChainId": 42161,
+          "calabiChainId": 1,
+          "nonce": 1760100000123,
+          "expiresAt": 1760100030123
+        }
+      },
+      "eip712": {
+        "encodeType": "RevokeTradingKey(address account,address tradingKey,uint64 signatureChainId,uint64 calabiChainId,uint64 nonce,uint64 expiresAt)",
+        "typeHash": "0x1122eedeece80d3fd3950450a49d186b792409a70a2e1f361cf36e740117d2fe",
+        "domainSeparator": "0xd6551a77292ee51fad41e9e588a81a336cdbaad33208aa2eb08d585a31198381",
+        "structHash": "0x2bb42c71df6bc4c22ab48f4e46044b13ab2572b4d35c7ce8fcce7ca8735c9c9a"
+      }
+    },
+    {
+      "name": "renameTradingKey",
+      "scheme": "eip712",
+      "request": {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "nonce": 1760100000123,
+        "expiresAt": 1760100030123,
+        "chainId": 1,
+        "payload": {
+          "renameTradingKey": {
+            "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+            "tradingKey": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+            "name": "bot-2",
+            "signatureChainId": 42161
+          }
+        },
+        "signature": "0x6a7bc65daf396e6cbfe569c64359ef955d26c5782c81c6ebb2329280c5791116239b81ec94e5074a08cf78471216e4e51993272bde7d606f565f23ba3fab131e1c"
+      },
+      "signingBytes": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb922667ba122ce99010000ab1623ce9901000001000ef39fd6e51aad88f6f4ce6ab8827279cfffb9226670997970c51812dc3a010c7d01b50e0d17dc79c805626f742d32b1a4000000000000",
+      "signingHash": "0x15b018901110e624019ce93af3eb14fb891b6d45bc2932f68b4ac214a9a8da60",
+      "typedData": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "RenameTradingKey": [
+            {
+              "name": "account",
+              "type": "address"
+            },
+            {
+              "name": "tradingKey",
+              "type": "address"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "signatureChainId",
+              "type": "uint64"
+            },
+            {
+              "name": "calabiChainId",
+              "type": "uint64"
+            },
+            {
+              "name": "nonce",
+              "type": "uint64"
+            },
+            {
+              "name": "expiresAt",
+              "type": "uint64"
+            }
+          ]
+        },
+        "primaryType": "RenameTradingKey",
+        "domain": {
+          "name": "Calabi::SigningTransaction",
+          "version": "2",
+          "chainId": 42161,
+          "verifyingContract": "0x0000000000000000000000000000000000000000"
+        },
+        "message": {
+          "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "tradingKey": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+          "name": "bot-2",
+          "signatureChainId": 42161,
+          "calabiChainId": 1,
+          "nonce": 1760100000123,
+          "expiresAt": 1760100030123
+        }
+      },
+      "eip712": {
+        "encodeType": "RenameTradingKey(address account,address tradingKey,string name,uint64 signatureChainId,uint64 calabiChainId,uint64 nonce,uint64 expiresAt)",
+        "typeHash": "0xf589db079537dde942c4e84c9023a110e839c96c2dfd8dedbeb7656ad3c7ff93",
+        "domainSeparator": "0xd6551a77292ee51fad41e9e588a81a336cdbaad33208aa2eb08d585a31198381",
+        "structHash": "0xc03b13ce74deda49cb8310f85482791a7f3b0f2259ede77ee52f5a1dd32d7413"
+      }
+    },
+    {
+      "name": "bindReferrer",
+      "scheme": "eip712",
+      "request": {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "nonce": 1760100000123,
+        "expiresAt": 1760100030123,
+        "chainId": 1,
+        "payload": {
+          "bindReferrer": {
+            "referrer": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+            "signatureChainId": 42161
+          }
+        },
+        "signature": "0x37a109ed10d055a47dcccade35b6c01d49a87186472681e19aa6ed09aa6718447b164fe44c6d86ffa2defb64bb4036c02f2d6336113b1e2af9ac4b6cfece66ea1b"
+      },
+      "signingBytes": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb922667ba122ce99010000ab1623ce9901000001000f3c44cdddb6a900fa2b585dd299e03d12fa4293bcb1a4000000000000",
+      "signingHash": "0xc4e6ee1e9b583c5ddccbb2b05834e83e56ac03c98d2f9ab4d35624e59173846a",
+      "typedData": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "BindReferrer": [
+            {
+              "name": "account",
+              "type": "address"
+            },
+            {
+              "name": "referrer",
+              "type": "address"
+            },
+            {
+              "name": "signatureChainId",
+              "type": "uint64"
+            },
+            {
+              "name": "calabiChainId",
+              "type": "uint64"
+            },
+            {
+              "name": "nonce",
+              "type": "uint64"
+            },
+            {
+              "name": "expiresAt",
+              "type": "uint64"
+            }
+          ]
+        },
+        "primaryType": "BindReferrer",
+        "domain": {
+          "name": "Calabi::SigningTransaction",
+          "version": "2",
+          "chainId": 42161,
+          "verifyingContract": "0x0000000000000000000000000000000000000000"
+        },
+        "message": {
+          "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "referrer": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+          "signatureChainId": 42161,
+          "calabiChainId": 1,
+          "nonce": 1760100000123,
+          "expiresAt": 1760100030123
+        }
+      },
+      "eip712": {
+        "encodeType": "BindReferrer(address account,address referrer,uint64 signatureChainId,uint64 calabiChainId,uint64 nonce,uint64 expiresAt)",
+        "typeHash": "0xa9ab217816236b83ab96b4071c833a495f915ec4d75cf678ba23f4aa6837aead",
+        "domainSeparator": "0xd6551a77292ee51fad41e9e588a81a336cdbaad33208aa2eb08d585a31198381",
+        "structHash": "0x71be9c800a6247b456934e8eb4719f4ebc026a43d41359d06ae1db517d97c8aa"
+      }
+    },
+    {
+      "name": "vaultDeposit",
+      "scheme": "eip191",
+      "request": {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "nonce": 1760100000123,
+        "expiresAt": 1760100030123,
+        "chainId": 1,
+        "payload": {
+          "vaultDeposit": {
+            "amount": "1000"
+          }
+        },
+        "signature": "0xd1b82b3d311fca4ba705a3b1b1809a008ba5411808dff92bc5316589a45eef194c75601cb31a7a1212258d78af51ba8aae54f2516f2e9c561a51bf08a2ed1a491c"
+      },
+      "signingBytes": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb922667ba122ce99010000ab1623ce990100000100100431303030",
+      "signingHash": "0x85c1db30de1765463b119475e5ebe161c8f68e7cbfe67005283668b140e9c213"
+    },
+    {
+      "name": "vaultRequestWithdraw",
+      "scheme": "eip191",
+      "request": {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "nonce": 1760100000123,
+        "expiresAt": 1760100030123,
+        "chainId": 1,
+        "payload": {
+          "vaultRequestWithdraw": {
+            "amount": "250.5"
+          }
+        },
+        "signature": "0xb81853a24fe70cd706d41c716598f89702576dce6e31bef0f128aa172abd0c3f4becf8c4d888c7f89132b8aa5552564b659231df5dc0c60f8b7f5ab14ac290e91c"
+      },
+      "signingBytes": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb922667ba122ce99010000ab1623ce99010000010011053235302e35",
+      "signingHash": "0x76c76b0a30add2703fde534bf6da62683821ba409189420e8e67d4256b91f4ca"
+    },
+    {
+      "name": "vaultRequestWithdraw, whole balance",
+      "scheme": "eip191",
+      "request": {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "nonce": 1760100000123,
+        "expiresAt": 1760100030123,
+        "chainId": 1,
+        "payload": {
+          "vaultRequestWithdraw": {
+            "amount": null
+          }
+        },
+        "signature": "0xc3926c58a7eaa6935cb96eee1e319d4d7647f8298825b98a33b928d04adc71d64cbc8c3c900ad36df88833daf7c608b146cce94ea6cd41569431a6726945f4df1b"
+      },
+      "signingBytes": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb922667ba122ce99010000ab1623ce990100000100110130",
+      "signingHash": "0x6ff5547500b10143120a3f586748ac3c1aec0be8c9534df679ef608a09a4a224"
+    },
+    {
+      "name": "vaultCompleteWithdraw",
+      "scheme": "eip191",
+      "request": {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "nonce": 1760100000123,
+        "expiresAt": 1760100030123,
+        "chainId": 1,
+        "payload": {
+          "vaultCompleteWithdraw": {
+            "withdrawalId": 7
+          }
+        },
+        "signature": "0x4b7746bb3345a92940aeec051bfc09d06ee0e18cadfa1e6fc09dcc289d50af7d06403ff23e1b09592095f553c76c442d10d5cdd343fe1910214e6f98cb59c7cc1c"
+      },
+      "signingBytes": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb922667ba122ce99010000ab1623ce990100000100120700000000000000",
+      "signingHash": "0xc93a51c11c29f5287370dd1052d348e208707c5999de865f3d5c7a0ace59def3"
+    },
+    {
+      "name": "setReferralCode",
+      "scheme": "eip191",
+      "request": {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "nonce": 1760100000123,
+        "expiresAt": 1760100030123,
+        "chainId": 1,
+        "payload": {
+          "setReferralCode": {
+            "code": "alice"
+          }
+        },
+        "signature": "0x606515409042dc5f2403661a3f244187b8b7deea6bb3206759efcd6fb0afe42727b0f49f57e3b6f9e9bb6589f4177c73a2776c48f0ede0c7051e9a13ce9e98d91c"
+      },
+      "signingBytes": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb922667ba122ce99010000ab1623ce9901000001001305616c696365",
+      "signingHash": "0x604518a2324a804c81ef06755f456332c9a65d9a6f0ebdac7bcd0b6232542cd4"
+    },
+    {
+      "name": "claimReferralRewards",
+      "scheme": "eip712",
+      "request": {
+        "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "nonce": 1760100000123,
+        "expiresAt": 1760100030123,
+        "chainId": 1,
+        "payload": {
+          "claimReferralRewards": {
+            "signatureChainId": 1
+          }
+        },
+        "signature": "0x8869340b0fd52601c64de9a013bf6d25b5cb77638b06334ef94856da4a8bd2903983f64fda65dae60841bfda4378bd27e57e4d28fd3bf2669ba75a3fb81496591c"
+      },
+      "signingBytes": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb922667ba122ce99010000ab1623ce990100000100140100000000000000",
+      "signingHash": "0x13a20bce9841757395744b81e2a47eca5033e38f46ff9be782dad32396e5f44f",
+      "typedData": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "ClaimReferralRewards": [
+            {
+              "name": "account",
+              "type": "address"
+            },
+            {
+              "name": "signatureChainId",
+              "type": "uint64"
+            },
+            {
+              "name": "calabiChainId",
+              "type": "uint64"
+            },
+            {
+              "name": "nonce",
+              "type": "uint64"
+            },
+            {
+              "name": "expiresAt",
+              "type": "uint64"
+            }
+          ]
+        },
+        "primaryType": "ClaimReferralRewards",
+        "domain": {
+          "name": "Calabi::SigningTransaction",
+          "version": "2",
+          "chainId": 1,
+          "verifyingContract": "0x0000000000000000000000000000000000000000"
+        },
+        "message": {
+          "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "signatureChainId": 1,
+          "calabiChainId": 1,
+          "nonce": 1760100000123,
+          "expiresAt": 1760100030123
+        }
+      },
+      "eip712": {
+        "encodeType": "ClaimReferralRewards(address account,uint64 signatureChainId,uint64 calabiChainId,uint64 nonce,uint64 expiresAt)",
+        "typeHash": "0xafacc2b5f4a2e3879ecb7dd22cb6066782768e304c7a7dbc009a5b3fbe1b9094",
+        "domainSeparator": "0xe94fa2ce7d5e0e534c73ea0d91394bb4f8d082c8c49e81dcef219f35e7c9bfe6",
+        "structHash": "0x849f1b30dc73025bccc50720b600d2f20a40236481e42a8dfa4fac200a8ab096"
+      }
+    }
+  ]
+}

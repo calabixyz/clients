@@ -1,0 +1,11 @@
+{
+  "status": "err",
+  "details": {
+    "hash": null,
+    "account": null,
+    "nonce": null,
+    "code": "notFound",
+    "message": "not found",
+    "data": null
+  }
+}

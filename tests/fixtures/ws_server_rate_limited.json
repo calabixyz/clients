@@ -1,0 +1,8 @@
+{
+  "type": "error",
+  "code": "rateLimited",
+  "message": "rate limited",
+  "data": {
+    "retryAfterMs": 412
+  }
+}

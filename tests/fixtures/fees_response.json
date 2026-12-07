@@ -1,0 +1,28 @@
+{
+  "feeTiers": [
+    {
+      "level": "tier1",
+      "minVolume14d": "0",
+      "makerFeeRate": "0.00003",
+      "takerFeeRate": "0.0004"
+    },
+    {
+      "level": "vip1",
+      "minVolume14d": "300000000",
+      "makerFeeRate": "-0.00005",
+      "takerFeeRate": "0.0003"
+    }
+  ],
+  "account": {
+    "address": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+    "tierLevel": "tier1",
+    "volume14d": "1520000.5",
+    "makerFeeRate": "0.00003",
+    "takerFeeRate": "0.0004",
+    "refereeDiscount": {
+      "rate": "0.1",
+      "volumeCap": "100000000",
+      "volumeUsed": "1520000.5"
+    }
+  }
+}

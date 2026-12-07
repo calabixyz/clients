@@ -1,0 +1,11 @@
+{
+  "referrer": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+  "registration": {
+    "status": "ok",
+    "details": {
+      "hash": "0x8e1c9a1e5f0f0e6d4b1f6a9d2c3b4a5968778695a4b3c2d1e0f1a2b3c4d5e6f7",
+      "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
+      "nonce": 1760100000123
+    }
+  }
+}

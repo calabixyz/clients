@@ -1,0 +1,28 @@
+{
+  "orders": [
+    {
+      "orderId": 9140,
+      "clientOrderId": 42,
+      "marketId": 1,
+      "side": "sell",
+      "orderType": "limit",
+      "price": "64500",
+      "maxSlippage": null,
+      "triggerPrice": null,
+      "triggerOrigin": null,
+      "entryOrderId": null,
+      "size": "1",
+      "filledSize": "0.25",
+      "remainingSize": "0.75",
+      "timeInForce": "gtc",
+      "reduceOnly": false,
+      "status": "cancelled",
+      "placedTime": 1760099990112,
+      "updatedTime": 1760100000412,
+      "averagePrice": "64500",
+      "reason": "cancelled",
+      "blockTime": 1760100004012
+    }
+  ],
+  "nextCursor": "wQERi3MVdGBVsoUOgz501EYGugkiBJe-R3BXm6G-gUVqu--diYY3zZONcKU"
+}

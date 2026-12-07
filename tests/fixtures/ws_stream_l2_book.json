@@ -1,0 +1,27 @@
+{
+  "type": "stream",
+  "topic": "l2Book::1::2",
+  "data": {
+    "marketId": 1,
+    "nlevels": 2,
+    "bids": [
+      {
+        "price": "64000.5",
+        "size": "1.2",
+        "orderCount": 3
+      },
+      {
+        "price": "64000",
+        "size": "0.4",
+        "orderCount": 1
+      }
+    ],
+    "asks": [
+      {
+        "price": "64001.5",
+        "size": "0.8",
+        "orderCount": 2
+      }
+    ]
+  }
+}
