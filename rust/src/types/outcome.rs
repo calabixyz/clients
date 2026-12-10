@@ -40,8 +40,7 @@ pub struct CommittedTransaction {
     pub hash: B256,
     pub account: Option<Address>,
     pub nonce: Option<u64>,
-    /// `None` for payloads with nothing to report, such as
-    /// `claimReferralRewards`.
+    /// `None` for payloads with nothing to report.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub result: Option<ExecutionResult>,
 }
@@ -90,24 +89,6 @@ pub enum ExecutionResult {
         to: Address,
         asset_id: AssetId,
         amount: Decimal,
-    },
-    VaultDeposit {
-        amount: Decimal,
-        shares_minted: Decimal,
-        nav_per_share: Decimal,
-    },
-    VaultRequestWithdraw {
-        withdrawal_id: u64,
-        shares: Decimal,
-        /// Block time from which the withdrawal can be completed.
-        mature_time: u64,
-    },
-    VaultCompleteWithdraw {
-        withdrawal_id: u64,
-        owner: Address,
-        shares_burned: Decimal,
-        amount: Decimal,
-        nav_per_share: Decimal,
     },
     RegisterTradingKey {
         owner: Address,

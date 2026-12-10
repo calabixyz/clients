@@ -18,7 +18,6 @@ def test_exports_resolve() -> None:
         "calabi_client.tx",
         "calabi_client.types",
         "calabi_client.ws",
-        "calabi_client.invite",
     ):
         module = importlib.import_module(name)
         for export in module.__all__:

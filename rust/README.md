@@ -60,10 +60,9 @@ let committed = Transaction::new(signer.address(), PlaceOrder::single(order), Ch
   (subaccount 0) or a subaccount address.
 - The signer is the account's owner or a trading key the owner registered
   (`RegisterTradingKey`). A trading key signs for the owner and all of its
-  subaccounts. Trading keys, withdrawals, transfers and referral claims use
-  EIP-712, so a wallet can show what it signs. The owner must sign
-  `RegisterTradingKey`, `RevokeTradingKey`, `RenameTradingKey`, `BindReferrer`
-  and `ClaimReferralRewards` itself.
+  subaccounts. Trading keys, withdrawals and transfers use EIP-712, so a
+  wallet can show what it signs. The owner must sign `RegisterTradingKey`,
+  `RevokeTradingKey` and `RenameTradingKey` itself.
 - The EIP-712 payloads carry `signature_chain_id`, the `chainId` of the
   typed-data domain. A wallet sets it to the network it is connected to. It
   affects only the signature: no funds move on that network. The

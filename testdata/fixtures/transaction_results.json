@@ -266,53 +266,6 @@
       "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
       "nonce": 1760100000123,
       "result": {
-        "vaultDeposit": {
-          "amount": "1000",
-          "sharesMinted": "998.5",
-          "navPerShare": "1.0015"
-        }
-      }
-    }
-  },
-  {
-    "status": "ok",
-    "details": {
-      "hash": "0x8e1c9a1e5f0f0e6d4b1f6a9d2c3b4a5968778695a4b3c2d1e0f1a2b3c4d5e6f7",
-      "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
-      "nonce": 1760100000123,
-      "result": {
-        "vaultRequestWithdraw": {
-          "withdrawalId": 7,
-          "shares": "10",
-          "matureTime": 1760532000123
-        }
-      }
-    }
-  },
-  {
-    "status": "ok",
-    "details": {
-      "hash": "0x8e1c9a1e5f0f0e6d4b1f6a9d2c3b4a5968778695a4b3c2d1e0f1a2b3c4d5e6f7",
-      "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
-      "nonce": 1760100000123,
-      "result": {
-        "vaultCompleteWithdraw": {
-          "withdrawalId": 7,
-          "owner": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
-          "sharesBurned": "10",
-          "amount": "10.02",
-          "navPerShare": "1.002"
-        }
-      }
-    }
-  },
-  {
-    "status": "ok",
-    "details": {
-      "hash": "0x8e1c9a1e5f0f0e6d4b1f6a9d2c3b4a5968778695a4b3c2d1e0f1a2b3c4d5e6f7",
-      "account": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
-      "nonce": 1760100000123,
-      "result": {
         "registerTradingKey": {
           "owner": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6",
           "tradingKey": "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed",

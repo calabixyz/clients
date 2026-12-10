@@ -28,9 +28,7 @@ class ErrorCode(StrEnum):
     other checks of a submit have their own codes."""
     INVALID_REQUEST = "invalidRequest"
     INVALID_ADDRESS = "invalidAddress"
-    INVALID_HASH = "invalidHash"
     EXPIRY_OUT_OF_RANGE = "expiryOutOfRange"
-    TRANSACTION_NOT_FOUND = "transactionNotFound"
     TRANSACTION_NOT_INCLUDED = "transactionNotIncluded"
     """No outcome by the deadline. The transaction can still execute until it
     expires: send the same signed bytes again to learn the outcome."""
@@ -54,11 +52,6 @@ class ErrorCode(StrEnum):
     INVALID_TOPIC = "invalidTopic"
     UNKNOWN_MARKET = "unknownMarket"
     TOO_MANY_SUBSCRIPTIONS = "tooManySubscriptions"
-    REFERRAL_CODE_NOT_FOUND = "referralCodeNotFound"
-    INVITE_CODE_NOT_FOUND = "inviteCodeNotFound"
-    INVITE_CODE_USED = "inviteCodeUsed"
-    TOO_MANY_INVITE_CODES = "tooManyInviteCodes"
-    SIGNATURE_EXPIRED = "signatureExpired"
 
     # Envelope checks.
     INVALID_SIGNATURE = "invalidSignature"
@@ -92,23 +85,6 @@ class ErrorCode(StrEnum):
     WITHDRAWAL_AMOUNT_BELOW_FEE = "withdrawalAmountBelowFee"
     INVALID_WITHDRAWAL_FEE = "invalidWithdrawalFee"
 
-    # Referrals and invites.
-    SELF_REFERRAL = "selfReferral"
-    INVALID_REFERRER = "invalidReferrer"
-    REFERRER_NOT_WHITELISTED = "referrerNotWhitelisted"
-    REFERRER_ALREADY_BOUND = "referrerAlreadyBound"
-    REFERRER_NOT_QUALIFIED = "referrerNotQualified"
-    BIND_REFERRER_CLOSED = "bindReferrerClosed"
-    INVITES_NOT_ENABLED = "invitesNotEnabled"
-    REFERRAL_CODE_ALREADY_OWNED = "referralCodeAlreadyOwned"
-    REFERRAL_CODE_TAKEN = "referralCodeTaken"
-    NO_SEATS = "noSeats"
-    NO_SEATS_LEFT = "noSeatsLeft"
-    ALREADY_HAS_ACCESS = "alreadyHasAccess"
-    ACCESS_REVOKED = "accessRevoked"
-    INVITER_NO_ACCESS = "inviterNoAccess"
-    NO_REFERRAL_REWARDS = "noReferralRewards"
-
     # Markets and orders.
     MARKET_NOT_ACCEPTING_ORDERS = "marketNotAcceptingOrders"
     MARKET_POST_ONLY_MODE = "marketPostOnlyMode"
@@ -140,18 +116,6 @@ class ErrorCode(StrEnum):
     PRE_LIQUIDATION_SIZE_INCREASE = "preLiquidationSizeIncrease"
     PRE_LIQUIDATION_HEALTH_RATIO_DECREASE = "preLiquidationHealthRatioDecrease"
     OPEN_INTEREST_CAP_EXCEEDED = "openInterestCapExceeded"
-
-    # Protocol vault.
-    DEPOSIT_CAP_EXCEEDED = "depositCapExceeded"
-    NON_POSITIVE_DEPOSIT_AMOUNT = "nonPositiveDepositAmount"
-    NON_POSITIVE_WITHDRAWAL_SHARES = "nonPositiveWithdrawalShares"
-    INSUFFICIENT_SHARES = "insufficientShares"
-    INSUFFICIENT_VAULT_BALANCE = "insufficientVaultBalance"
-    WITHDRAWAL_NOT_FOUND = "withdrawalNotFound"
-    WITHDRAWAL_NOT_YET_MATURE = "withdrawalNotYetMature"
-    INSUFFICIENT_VAULT_LIQUIDITY = "insufficientVaultLiquidity"
-    VAULT_INSOLVENT = "vaultInsolvent"
-    OPERATION_NOT_ALLOWED_FOR_VAULT = "operationNotAllowedForVault"
 
 
 class ExchangeErrorView(Model):

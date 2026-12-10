@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 
 use super::{
     AssetId, FillDirection, FillLiquidity, LedgerEntryKind, MarketId, OrderId, OrderRemovalReason, OrderSide,
-    OrderView, PortfolioRange, TradeId,
+    OrderView, TradeId,
 };
 
 // Every list is newest first. Pass `next_cursor` back as the cursor of the
@@ -113,36 +113,4 @@ pub struct LedgerEntryView {
     pub size: Option<Decimal>,
     pub price: Option<Decimal>,
     pub block_time: u64,
-}
-
-/// `GET /v1/accounts/:address/portfolio`.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct PortfolioResponse {
-    pub range: PortfolioRange,
-    pub start_time: Option<u64>,
-    pub summary: PortfolioSummary,
-    pub points: Vec<PortfolioPoint>,
-}
-
-/// The change of the account's running totals over the range.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct PortfolioSummary {
-    pub account_equity: Decimal,
-    pub start_equity: Decimal,
-    pub net_flows: Decimal,
-    pub pnl: Decimal,
-    pub volume: Decimal,
-    pub fees: Decimal,
-    pub funding: Decimal,
-    pub max_drawdown: Decimal,
-}
-
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct PortfolioPoint {
-    pub time: u64,
-    pub account_equity: Decimal,
-    pub pnl: Decimal,
 }

@@ -2,12 +2,10 @@
 
 from __future__ import annotations
 
-import re
 from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from types import TracebackType
-from typing import Any, Self, TypeVar
-from urllib.parse import quote
+from typing import Self, TypeVar
 
 import httpx
 import msgspec
@@ -20,21 +18,17 @@ from calabi_client.errors import (
     HttpStatusError,
     TransactionFailedError,
 )
-from calabi_client.invite import InviteCodesRequest, InviteRedeemRequest
 from calabi_client.model import Model
 from calabi_client.tx.signing import SignedTransaction
-from calabi_client.types.account import AccountState, SignerNonces, WhitelistStatus
-from calabi_client.types.common import CandleResolution, LedgerEntryKind, PortfolioRange
+from calabi_client.types.account import AccountState, SignerNonces
+from calabi_client.types.common import CandleResolution, LedgerEntryKind
 from calabi_client.types.history import (
     FillsResponse,
     FundingResponse,
     LedgerResponse,
     OrdersResponse,
-    PortfolioResponse,
 )
-from calabi_client.types.leaderboard import LeaderboardResponse
 from calabi_client.types.market import (
-    ApiVersionResponse,
     CandlesResponse,
     FeesResponse,
     L2Book,
@@ -45,18 +39,8 @@ from calabi_client.types.market import (
 from calabi_client.types.outcome import (
     CommittedTransaction,
     FailedTransaction,
-    InviteRedeemResponse,
     outcome_from_json,
 )
-from calabi_client.types.referral import (
-    InviteCodesResponse,
-    InviteCodeView,
-    RefereesResponse,
-    ReferralCodeView,
-    ReferralConfigView,
-    ReferralSummary,
-)
-from calabi_client.types.vault import VaultAccountResponse, VaultResponse
 from calabi_client.values import address
 
 T = TypeVar("T")
@@ -64,8 +48,6 @@ T = TypeVar("T")
 #: Long enough for a transaction route, which waits up to about 10 s for the
 #: outcome.
 DEFAULT_TIMEOUT_SECONDS = 30.0
-
-_HASH = re.compile(r"0x[0-9a-f]{64}")
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -169,10 +151,6 @@ class RestClient:
     async def healthy(self) -> None:
         await self._get("/v1/-/healthy", {}, dict)
 
-    async def api_version(self) -> int:
-        response = await self._get("/v1/version", {}, ApiVersionResponse)
-        return response.api_version
-
     # ─── Markets ─────────────────────────────────────────────────────────────
 
     async def meta(self) -> MetaResponse:
@@ -205,9 +183,6 @@ class RestClient:
     async def account(self, account: str) -> AccountState:
         return await self._get(f"/v1/accounts/{address(account)}", {}, AccountState)
 
-    async def whitelisted(self, account: str) -> WhitelistStatus:
-        return await self._get(f"/v1/accounts/{address(account)}/whitelisted", {}, WhitelistStatus)
-
     async def nonces(self, signer: str) -> SignerNonces:
         """The highest nonce `signer` used. Nonces are per signer, not per account."""
         return await self._get(f"/v1/accounts/{address(signer)}/nonces", {}, SignerNonces)
@@ -233,68 +208,6 @@ class RestClient:
             params["kind"] = ",".join(LedgerEntryKind(kind).value for kind in kinds)
         return await self._get(f"/v1/accounts/{address(account)}/history", params, LedgerResponse)
 
-    async def portfolio(self, account: str, range: PortfolioRange) -> PortfolioResponse:
-        """One account's equity over `range`. A master address does not include
-        its subaccounts."""
-        return await self._get(
-            f"/v1/accounts/{address(account)}/portfolio",
-            {"range": PortfolioRange(range).value},
-            PortfolioResponse,
-        )
-
-    # ─── Referrals and invites ───────────────────────────────────────────────
-
-    async def referral(self, account: str) -> ReferralSummary:
-        return await self._get(f"/v1/accounts/{address(account)}/referral", {}, ReferralSummary)
-
-    async def referees(self, account: str, query: HistoryQuery | None = None) -> RefereesResponse:
-        return await self._history(account, "referees", query, RefereesResponse)
-
-    async def referral_config(self) -> ReferralConfigView:
-        return await self._get("/v1/referral/config", {}, ReferralConfigView)
-
-    async def referral_code(self, code: str) -> ReferralCodeView:
-        """`code` is sent as given: drop a leading `@` and lowercase it first."""
-        return await self._get(f"/v1/referral/codes/{quote(code, safe='')}", {}, ReferralCodeView)
-
-    async def invite_code(self, code: str) -> InviteCodeView:
-        return await self._get(f"/v1/invite-codes/{quote(code, safe='')}", {}, InviteCodeView)
-
-    async def invite_codes(self, request: InviteCodesRequest) -> InviteCodesResponse:
-        """Lists, creates or cancels the wallet's invite codes, by the request's
-        action."""
-        return await self._post(
-            f"/v1/invite-codes/{request.action.value}", request.to_json(), InviteCodesResponse
-        )
-
-    async def redeem_invite(
-        self, code: str, registration: SignedTransaction
-    ) -> InviteRedeemResponse:
-        """Joins with a referral or invite code. `registration` is the new
-        wallet's own signed `RegisterTradingKey`."""
-        body = InviteRedeemRequest(code=code, registration=registration).to_json()
-        response = await self._http.post(self._url("/v1/invite/redeem"), json=body)
-        data = _read(response, dict)
-        return InviteRedeemResponse.from_json(data)
-
-    # ─── Vault ───────────────────────────────────────────────────────────────
-
-    async def vault(self) -> VaultResponse:
-        return await self._get("/v1/vault", {}, VaultResponse)
-
-    async def vault_account(self, account: str) -> VaultAccountResponse:
-        return await self._get(f"/v1/vault/accounts/{address(account)}", {}, VaultAccountResponse)
-
-    # ─── Leaderboard ─────────────────────────────────────────────────────────
-
-    async def leaderboard(self, start_time: int | None = None) -> LeaderboardResponse:
-        """The wallets with a fill at or after `start_time` (unix ms), highest
-        PnL first. `None`: from the first block. The server keeps each answer
-        for 30 seconds."""
-        return await self._get(
-            "/v1/leaderboard", _params(startTime=start_time), LeaderboardResponse
-        )
-
     # ─── Transactions ────────────────────────────────────────────────────────
 
     async def submit(self, transaction: SignedTransaction) -> CommittedTransaction:
@@ -308,13 +221,6 @@ class RestClient:
         response = await self._http.post(self._url("/v1/exchange"), json=transaction.to_json())
         return _read_outcome(response)
 
-    async def transaction(self, hash: str) -> CommittedTransaction:
-        """The outcome of a transaction by hash, as `submit` answers it."""
-        if not isinstance(hash, str) or not _HASH.fullmatch(hash.lower()):
-            raise ValueError("a transaction hash is 0x and 64 hex digits")
-        response = await self._http.get(self._url(f"/v1/transactions/{hash.lower()}"))
-        return _read_outcome(response)
-
     # ─── Plumbing ────────────────────────────────────────────────────────────
 
     def _url(self, path: str) -> str:
@@ -322,10 +228,6 @@ class RestClient:
 
     async def _get(self, path: str, params: dict[str, str], cls: type[T]) -> T:
         response = await self._http.get(self._url(path), params=params)
-        return _read(response, cls)
-
-    async def _post(self, path: str, body: dict[str, Any], cls: type[T]) -> T:
-        response = await self._http.post(self._url(path), json=body)
         return _read(response, cls)
 
     async def _history(
@@ -367,7 +269,7 @@ def _read(response: httpx.Response, cls: type[T]) -> T:
 
 
 def _read_outcome(response: httpx.Response) -> CommittedTransaction:
-    """The transaction routes answer an outcome with every status."""
+    """The transaction route answers an outcome with every status."""
     try:
         outcome = outcome_from_json(msgspec.json.decode(response.content))
     except (msgspec.DecodeError, msgspec.ValidationError, ValueError, KeyError, TypeError):

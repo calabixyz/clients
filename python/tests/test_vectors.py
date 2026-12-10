@@ -25,16 +25,10 @@ from calabi_client.tx import (
     PlaceOrder,
     RegisterTradingKey,
     SetPositionTpSl,
-    SetReferralCode,
     SigningScheme,
     Transfer,
     Trigger,
-    VaultDeposit,
-    VaultRequestWithdraw,
-    payload_from_json,
     payload_to_json,
-    read_payload,
-    write_payload,
 )
 from calabi_client.tx.payload import (
     _MARGIN_MODES,
@@ -204,12 +198,8 @@ CODECS: dict[str, tuple[Callable[..., Any], ...]] = {
     "PlaceOrder": struct_codec(PlaceOrder),
     "CancelOrders": struct_codec(CancelOrders),
     "SetPositionTpSl": struct_codec(SetPositionTpSl),
-    "VaultDeposit": struct_codec(VaultDeposit),
     "AdjustIsolatedMargin": struct_codec(AdjustIsolatedMargin),
-    "VaultRequestWithdraw": struct_codec(VaultRequestWithdraw),
     "RegisterTradingKey": struct_codec(RegisterTradingKey),
-    "SetReferralCode": struct_codec(SetReferralCode),
-    "Payload": (payload_from_json, write_payload, read_payload, payload_to_json),
 }
 
 ENCODINGS = vectors("encoding.json")["vectors"]
@@ -232,7 +222,7 @@ def test_struct_helpers_match_the_serializer() -> None:
         "Trigger": Trigger,
         "OrderRequest": OrderRequest,
         "PlaceOrder": PlaceOrder,
-        "VaultDeposit": VaultDeposit,
+        "AdjustIsolatedMargin": AdjustIsolatedMargin,
     }
     for vector in ENCODINGS:
         cls = structs.get(vector["type"])

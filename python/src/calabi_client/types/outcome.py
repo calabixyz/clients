@@ -158,27 +158,6 @@ class TransferResult(Model):
     amount: Decimal
 
 
-class VaultDepositResult(Model):
-    amount: Decimal
-    shares_minted: Decimal
-    nav_per_share: Decimal
-
-
-class VaultRequestWithdrawResult(Model):
-    withdrawal_id: int
-    shares: Decimal
-    mature_time: int
-    """Block time from which the withdrawal can be completed."""
-
-
-class VaultCompleteWithdrawResult(Model):
-    withdrawal_id: int
-    owner: str
-    shares_burned: Decimal
-    amount: Decimal
-    nav_per_share: Decimal
-
-
 class RegisterTradingKeyResult(Model):
     owner: str
     trading_key: str
@@ -222,9 +201,6 @@ ExecutionResult = (
     | CreateSubaccountResult
     | RequestWithdrawalResult
     | TransferResult
-    | VaultDepositResult
-    | VaultRequestWithdrawResult
-    | VaultCompleteWithdrawResult
     | RegisterTradingKeyResult
     | RevokeTradingKeyResult
     | RenameTradingKeyResult
@@ -245,9 +221,6 @@ RESULT_TYPES: dict[str, type[ExecutionResult]] = {
     "createSubaccount": CreateSubaccountResult,
     "requestWithdrawal": RequestWithdrawalResult,
     "transfer": TransferResult,
-    "vaultDeposit": VaultDepositResult,
-    "vaultRequestWithdraw": VaultRequestWithdrawResult,
-    "vaultCompleteWithdraw": VaultCompleteWithdrawResult,
     "registerTradingKey": RegisterTradingKeyResult,
     "revokeTradingKey": RevokeTradingKeyResult,
     "renameTradingKey": RenameTradingKeyResult,
@@ -287,8 +260,7 @@ class CommittedTransaction:
     account: str | None
     nonce: int | None
     result: ExecutionResult | None
-    """`None` for payloads with nothing to report, such as
-    `claimReferralRewards`."""
+    """`None` for payloads with nothing to report."""
 
     @classmethod
     def from_json(cls, data: Any) -> CommittedTransaction:
@@ -351,20 +323,3 @@ def committed(outcome: TransactionOutcome) -> CommittedTransaction:
     if isinstance(outcome, FailedTransaction):
         raise TransactionFailedError(outcome)
     raise ApiError(outcome)
-
-
-@dataclass(frozen=True, slots=True, kw_only=True)
-class InviteRedeemResponse:
-    """`POST /v1/invite/redeem`."""
-
-    referrer: str
-    registration: TransactionOutcome
-    """The outcome of the trading key registration. The join stands even if it
-    did not commit."""
-
-    @classmethod
-    def from_json(cls, data: Any) -> InviteRedeemResponse:
-        return cls(referrer=data["referrer"], registration=outcome_from_json(data["registration"]))
-
-    def to_json(self) -> dict[str, Any]:
-        return {"referrer": self.referrer, "registration": outcome_to_json(self.registration)}

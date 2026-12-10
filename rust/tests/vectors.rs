@@ -16,8 +16,7 @@ use calabi_client::{
     PrivateKeySigner, SignedTransaction, Transaction,
     tx::{
         AdjustIsolatedMargin, CancelOrders, DEFAULT_SIGNATURE_CHAIN_ID, OrderRequest, OrderType, Payload, PlaceOrder,
-        RegisterTradingKey, SetPositionTpSl, SetReferralCode, SigningScheme, Transfer, Trigger, TriggerExecution,
-        VaultDeposit, VaultRequestWithdraw,
+        RegisterTradingKey, SetPositionTpSl, SigningScheme, Transfer, Trigger, TriggerExecution,
     },
     types::{MarginMode, OrderSide, TimeInForce},
 };
@@ -219,12 +218,8 @@ fn field_encodings() {
             "PlaceOrder" => check::<PlaceOrder>(vector),
             "CancelOrders" => check::<CancelOrders>(vector),
             "SetPositionTpSl" => check::<SetPositionTpSl>(vector),
-            "VaultDeposit" => check::<VaultDeposit>(vector),
             "AdjustIsolatedMargin" => check::<AdjustIsolatedMargin>(vector),
-            "VaultRequestWithdraw" => check::<VaultRequestWithdraw>(vector),
             "RegisterTradingKey" => check::<RegisterTradingKey>(vector),
-            "SetReferralCode" => check::<SetReferralCode>(vector),
-            "Payload" => check::<Payload>(vector),
             other => panic!("no test for type {other}"),
         }
     }

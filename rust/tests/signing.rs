@@ -9,10 +9,9 @@ use alloy_primitives::{Address, B256, Bytes, address};
 use calabi_client::{
     ChainId, PrivateKeySigner, Transaction,
     tx::{
-        AdjustIsolatedMargin, BindReferrer, CancelByCloid, CancelOrders, ClaimReferralRewards, CreateSubaccount,
-        ModifyOrderSize, OrderRequest, Payload, PlaceBracketOrder, PlaceOrder, RegisterTradingKey, RenameTradingKey,
-        RequestWithdrawal, RevokeTradingKey, SetLeverage, SetMarginMode, SetPositionTpSl, SetReferralCode,
-        SigningScheme, Transfer, Trigger, VaultCompleteWithdraw, VaultDeposit, VaultRequestWithdraw,
+        AdjustIsolatedMargin, CancelByCloid, CancelOrders, CreateSubaccount, ModifyOrderSize, OrderRequest, Payload,
+        PlaceBracketOrder, PlaceOrder, RegisterTradingKey, RenameTradingKey, RequestWithdrawal, RevokeTradingKey,
+        SetLeverage, SetMarginMode, SetPositionTpSl, SigningScheme, Transfer, Trigger,
     },
     types::{MarginMode, OrderSide},
 };
@@ -22,7 +21,6 @@ use serde::Deserialize;
 const ACCOUNT: Address = address!("276c57e99bc2cc04ebb73d055a489cec1b5859e6");
 const OTHER: Address = address!("40311e55f7770cc1de7330f7345ea87dac6d6ca8");
 const TRADING_KEY: Address = address!("8556b912b6430735c890dd9f78fd9e2604175774");
-const REFERRER: Address = address!("a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1");
 const NONCE: u64 = 1_760_100_000_123;
 const EXPIRES_AT: u64 = 1_760_100_030_123;
 /// The `signatureChainId` the chain's golden vectors were signed with.
@@ -144,34 +142,6 @@ fn samples() -> Vec<(&'static str, Payload)> {
             }
             .into(),
         ),
-        (
-            "BindReferrer",
-            BindReferrer {
-                signature_chain_id: SIGNATURE_CHAIN_ID,
-                ..BindReferrer::new(REFERRER)
-            }
-            .into(),
-        ),
-        ("VaultDeposit", VaultDeposit { amount: dec!(1000) }.into()),
-        (
-            "VaultRequestWithdraw",
-            VaultRequestWithdraw {
-                amount: Some(dec!(250.5)),
-            }
-            .into(),
-        ),
-        (
-            "VaultCompleteWithdraw",
-            VaultCompleteWithdraw { withdrawal_id: 7 }.into(),
-        ),
-        ("SetReferralCode", SetReferralCode::new("alice").into()),
-        (
-            "ClaimReferralRewards",
-            ClaimReferralRewards {
-                signature_chain_id: SIGNATURE_CHAIN_ID,
-            }
-            .into(),
-        ),
     ]
 }
 
@@ -256,7 +226,7 @@ fn variant_index_is_the_declaration_order() {
 }
 
 #[test]
-fn eip712_payloads_are_the_seven_wallet_payloads() {
+fn eip712_payloads_are_the_five_wallet_payloads() {
     let eip712: Vec<&str> = samples()
         .iter()
         .filter(|(_, payload)| payload.signing_scheme() == SigningScheme::Eip712)
@@ -270,8 +240,6 @@ fn eip712_payloads_are_the_seven_wallet_payloads() {
             "registerTradingKey",
             "revokeTradingKey",
             "renameTradingKey",
-            "bindReferrer",
-            "claimReferralRewards",
         ]
     );
 }
@@ -290,15 +258,18 @@ fn a_signed_transaction_recovers_its_signer() {
 /// The decimal string is signed as written: `0.50` is not `0.5`.
 #[test]
 fn decimals_keep_their_scale() {
-    let half = envelope(VaultDeposit { amount: dec!(0.5) }.into());
-    let half_padded = envelope(VaultDeposit { amount: dec!(0.50) }.into());
+    let adjust = |amount| {
+        envelope(
+            AdjustIsolatedMargin {
+                account: ACCOUNT,
+                market_id: 1,
+                amount,
+            }
+            .into(),
+        )
+    };
+    let half = adjust(dec!(0.5));
+    let half_padded = adjust(dec!(0.50));
     assert_ne!(half.signing_bytes().unwrap(), half_padded.signing_bytes().unwrap());
     assert!(hex::encode(half_padded.signing_bytes().unwrap()).ends_with("04302e3530"));
-}
-
-/// `null` is written as the string `"0"`.
-#[test]
-fn whole_vault_withdrawal_signs_zero() {
-    let all = envelope(VaultRequestWithdraw { amount: None }.into());
-    assert!(hex::encode(all.signing_bytes().unwrap()).ends_with("110130"));
 }

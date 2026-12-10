@@ -161,9 +161,7 @@ error_codes! {
     InvalidPayload = "invalidPayload",
     InvalidRequest = "invalidRequest",
     InvalidAddress = "invalidAddress",
-    InvalidHash = "invalidHash",
     ExpiryOutOfRange = "expiryOutOfRange",
-    TransactionNotFound = "transactionNotFound",
     /// No outcome by the deadline. The transaction can still execute until it
     /// expires: send the same signed bytes again to learn the outcome.
     TransactionNotIncluded = "transactionNotIncluded",
@@ -186,11 +184,6 @@ error_codes! {
     InvalidTopic = "invalidTopic",
     UnknownMarket = "unknownMarket",
     TooManySubscriptions = "tooManySubscriptions",
-    ReferralCodeNotFound = "referralCodeNotFound",
-    InviteCodeNotFound = "inviteCodeNotFound",
-    InviteCodeUsed = "inviteCodeUsed",
-    TooManyInviteCodes = "tooManyInviteCodes",
-    SignatureExpired = "signatureExpired",
 
     // Envelope checks.
     InvalidSignature = "invalidSignature",
@@ -224,23 +217,6 @@ error_codes! {
     WithdrawalAmountBelowFee = "withdrawalAmountBelowFee",
     InvalidWithdrawalFee = "invalidWithdrawalFee",
 
-    // Referrals and invites.
-    SelfReferral = "selfReferral",
-    InvalidReferrer = "invalidReferrer",
-    ReferrerNotWhitelisted = "referrerNotWhitelisted",
-    ReferrerAlreadyBound = "referrerAlreadyBound",
-    ReferrerNotQualified = "referrerNotQualified",
-    BindReferrerClosed = "bindReferrerClosed",
-    InvitesNotEnabled = "invitesNotEnabled",
-    ReferralCodeAlreadyOwned = "referralCodeAlreadyOwned",
-    ReferralCodeTaken = "referralCodeTaken",
-    NoSeats = "noSeats",
-    NoSeatsLeft = "noSeatsLeft",
-    AlreadyHasAccess = "alreadyHasAccess",
-    AccessRevoked = "accessRevoked",
-    InviterNoAccess = "inviterNoAccess",
-    NoReferralRewards = "noReferralRewards",
-
     // Markets and orders.
     MarketNotAcceptingOrders = "marketNotAcceptingOrders",
     MarketPostOnlyMode = "marketPostOnlyMode",
@@ -272,18 +248,6 @@ error_codes! {
     PreLiquidationSizeIncrease = "preLiquidationSizeIncrease",
     PreLiquidationHealthRatioDecrease = "preLiquidationHealthRatioDecrease",
     OpenInterestCapExceeded = "openInterestCapExceeded",
-
-    // Protocol vault.
-    DepositCapExceeded = "depositCapExceeded",
-    NonPositiveDepositAmount = "nonPositiveDepositAmount",
-    NonPositiveWithdrawalShares = "nonPositiveWithdrawalShares",
-    InsufficientShares = "insufficientShares",
-    InsufficientVaultBalance = "insufficientVaultBalance",
-    WithdrawalNotFound = "withdrawalNotFound",
-    WithdrawalNotYetMature = "withdrawalNotYetMature",
-    InsufficientVaultLiquidity = "insufficientVaultLiquidity",
-    VaultInsolvent = "vaultInsolvent",
-    OperationNotAllowedForVault = "operationNotAllowedForVault",
 }
 
 impl fmt::Display for ErrorCode {

@@ -4,7 +4,8 @@
 CALABI_LIVE=1 uv run pytest -m live
 ```
 
-Set `CALABI_REST_URL` and `CALABI_WS_URL` to check another fullnode.
+Set `CALABI_REST_URL` and `CALABI_WS_URL` to check another fullnode, and
+`CALABI_ACCOUNT` to read another account.
 """
 
 import asyncio
@@ -21,7 +22,7 @@ from calabi_client import (
     HistoryQuery,
     RestClient,
 )
-from calabi_client.types import CandleResolution, LedgerEntryKind, PortfolioRange, StrategyKind
+from calabi_client.types import CandleResolution, LedgerEntryKind
 from calabi_client.ws import (
     AccountSubscription,
     CandleSubscription,
@@ -43,18 +44,15 @@ def rest() -> RestClient:
     return RestClient(os.environ.get("CALABI_REST_URL", MAINNET_REST_URL))
 
 
-async def active_account(client: RestClient) -> str:
-    """The protocol vault's market making account: it always has orders and
-    fills."""
-    vault = await client.vault()
-    return next(s.address for s in vault.strategies if s.strategy is StrategyKind.MARKET_MAKING)
+def active_account() -> str:
+    """An account with orders and fills."""
+    return os.environ.get("CALABI_ACCOUNT", "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6")
 
 
 def test_rest_reads_decode() -> None:
     async def run() -> None:
         async with rest() as client:
             await client.healthy()
-            await client.api_version()
 
             meta = await client.meta()
             market_id = meta.markets[0].market_id
@@ -62,25 +60,18 @@ def test_rest_reads_decode() -> None:
             await client.market(market_id)
             await client.l2_book(market_id, 5)
             await client.candles(market_id, CandlesQuery(resolution=CandleResolution.ONE_HOUR))
-            await client.referral_config()
 
-            account = await active_account(client)
+            account = active_account()
             page = HistoryQuery(limit=50)
             await client.fees(account)
             await client.account(account)
-            await client.whitelisted(account)
             await client.nonces(account)
             await client.orders(account, page)
             await client.fills(account, page)
             await client.funding(account, page)
             await client.history(account, page)
-            await client.portfolio(account, PortfolioRange.ONE_DAY)
-            await client.referral(account)
-            await client.referees(account, page)
-            await client.vault_account(account)
-            await client.leaderboard()
 
-            kinds = [LedgerEntryKind.VAULT_ALLOCATION_IN, LedgerEntryKind.VAULT_ALLOCATION_OUT]
+            kinds = [LedgerEntryKind.DEPOSIT, LedgerEntryKind.WITHDRAWAL]
             first = await client.history(account, page, kinds)
             assert all(entry.kind in kinds for entry in first.history)
             if first.next_cursor is not None:
@@ -95,17 +86,13 @@ def test_errors_carry_the_api_code() -> None:
             with pytest.raises(ApiError) as market:
                 await client.market(2**64 - 1)
             assert market.value.code == ErrorCode.MARKET_NOT_FOUND
-            with pytest.raises(ApiError) as transaction:
-                await client.transaction("0x" + "11" * 32)
-            assert transaction.value.code == ErrorCode.TRANSACTION_NOT_FOUND
 
     asyncio.run(run())
 
 
 def test_websocket_snapshots_decode() -> None:
     async def run() -> None:
-        async with rest() as client:
-            account = await active_account(client)
+        account = active_account()
         url = os.environ.get("CALABI_WS_URL", MAINNET_WS_URL)
         async with await WsClient.connect(url) as ws:
             await ws.subscribe(

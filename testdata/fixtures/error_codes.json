@@ -177,46 +177,6 @@
     "hash": null,
     "account": null,
     "nonce": null,
-    "code": "selfReferral",
-    "message": "self referral",
-    "data": null
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "invalidReferrer",
-    "message": "invalid referrer",
-    "data": null
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "referrerNotWhitelisted",
-    "message": "referrer not whitelisted",
-    "data": null
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "referrerAlreadyBound",
-    "message": "referrer already bound",
-    "data": null
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "referrerNotQualified",
-    "message": "referrer not qualified",
-    "data": null
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
     "code": "cannotLowerIsolatedLeverage",
     "message": "cannot lower isolated leverage",
     "data": null
@@ -227,118 +187,6 @@
     "nonce": null,
     "code": "noIsolatedPosition",
     "message": "no isolated position",
-    "data": null
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "invitesNotEnabled",
-    "message": "invites not enabled",
-    "data": null
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "referralCodeAlreadyOwned",
-    "message": "referral code already owned",
-    "data": null
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "referralCodeTaken",
-    "message": "referral code taken",
-    "data": null
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "noSeats",
-    "message": "no seats",
-    "data": null
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "referralCodeNotFound",
-    "message": "referral code not found",
-    "data": null
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "noSeatsLeft",
-    "message": "no seats left",
-    "data": null
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "alreadyHasAccess",
-    "message": "already has access",
-    "data": null
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "accessRevoked",
-    "message": "access revoked",
-    "data": null
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "inviterNoAccess",
-    "message": "inviter has no access",
-    "data": null
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "bindReferrerClosed",
-    "message": "bind referrer closed",
-    "data": null
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "inviteCodeNotFound",
-    "message": "invite code not found",
-    "data": null
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "inviteCodeUsed",
-    "message": "invite code used",
-    "data": null
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "tooManyInviteCodes",
-    "message": "too many invite codes",
-    "data": null
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "noReferralRewards",
-    "message": "no referral rewards",
     "data": null
   },
   {
@@ -660,106 +508,6 @@
     "hash": null,
     "account": null,
     "nonce": null,
-    "code": "depositCapExceeded",
-    "message": "deposit cap exceeded",
-    "data": {
-      "amount": "100",
-      "cap": "50"
-    }
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "nonPositiveDepositAmount",
-    "message": "deposit amount must be positive",
-    "data": null
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "nonPositiveWithdrawalShares",
-    "message": "withdrawal shares must be positive",
-    "data": null
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "insufficientShares",
-    "message": "insufficient shares",
-    "data": {
-      "requested": "5",
-      "available": "4"
-    }
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "withdrawalNotFound",
-    "message": "withdrawal not found",
-    "data": {
-      "withdrawalId": 9
-    }
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "withdrawalNotYetMature",
-    "message": "withdrawal not yet mature",
-    "data": {
-      "withdrawalId": 9,
-      "matureTime": 1760100000000
-    }
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "insufficientVaultLiquidity",
-    "message": "insufficient vault liquidity",
-    "data": {
-      "amount": "10",
-      "available": "3"
-    }
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "vaultInsolvent",
-    "message": "vault insolvent",
-    "data": {
-      "nav": "-1",
-      "totalShares": "10"
-    }
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "operationNotAllowedForVault",
-    "message": "operation not allowed for the vault",
-    "data": null
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "insufficientVaultBalance",
-    "message": "insufficient vault balance",
-    "data": {
-      "requested": "250.5",
-      "available": "100.25"
-    }
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
     "code": "invalidRequest",
     "message": "invalid request",
     "data": null
@@ -784,24 +532,8 @@
     "hash": null,
     "account": null,
     "nonce": null,
-    "code": "invalidHash",
-    "message": "invalid transaction hash",
-    "data": null
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
     "code": "expiryOutOfRange",
     "message": "expiresAt out of range",
-    "data": null
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "transactionNotFound",
-    "message": "transaction not found",
     "data": null
   },
   {
@@ -940,14 +672,6 @@
     "nonce": null,
     "code": "apiDisabled",
     "message": "disabled",
-    "data": null
-  },
-  {
-    "hash": null,
-    "account": null,
-    "nonce": null,
-    "code": "signatureExpired",
-    "message": "signature expired",
     "data": null
   }
 ]

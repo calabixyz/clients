@@ -2,8 +2,8 @@
 
 Build a `Transaction` from an account and a payload, sign it into a
 `SignedTransaction`, then submit that. The signer is the account's owner or
-one of the owner's trading keys. Payloads that manage trading keys or
-referrals must be signed by the owner itself.
+one of the owner's trading keys. Payloads that manage trading keys must be
+signed by the owner itself.
 """
 
 from calabi_client.tx.nonce import next_nonce
@@ -11,10 +11,8 @@ from calabi_client.tx.payload import (
     DEFAULT_SIGNATURE_CHAIN_ID,
     PAYLOADS,
     AdjustIsolatedMargin,
-    BindReferrer,
     CancelByCloid,
     CancelOrders,
-    ClaimReferralRewards,
     CreateSubaccount,
     Limit,
     LimitExecution,
@@ -33,16 +31,12 @@ from calabi_client.tx.payload import (
     SetLeverage,
     SetMarginMode,
     SetPositionTpSl,
-    SetReferralCode,
     SigningScheme,
     StopLoss,
     TakeProfit,
     Transfer,
     Trigger,
     TriggerExecution,
-    VaultCompleteWithdraw,
-    VaultDeposit,
-    VaultRequestWithdraw,
     payload_from_json,
     payload_to_json,
     read_payload,
@@ -60,10 +54,8 @@ __all__ = [
     "DEFAULT_SIGNATURE_CHAIN_ID",
     "PAYLOADS",
     "AdjustIsolatedMargin",
-    "BindReferrer",
     "CancelByCloid",
     "CancelOrders",
-    "ClaimReferralRewards",
     "CreateSubaccount",
     "Limit",
     "LimitExecution",
@@ -83,7 +75,6 @@ __all__ = [
     "SetLeverage",
     "SetMarginMode",
     "SetPositionTpSl",
-    "SetReferralCode",
     "SignedTransaction",
     "SigningScheme",
     "StopLoss",
@@ -92,9 +83,6 @@ __all__ = [
     "Transfer",
     "Trigger",
     "TriggerExecution",
-    "VaultCompleteWithdraw",
-    "VaultDeposit",
-    "VaultRequestWithdraw",
     "next_nonce",
     "payload_from_json",
     "payload_to_json",

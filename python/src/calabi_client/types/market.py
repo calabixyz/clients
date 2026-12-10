@@ -12,15 +12,6 @@ from calabi_client.types.common import (
     MarketType,
     TierLevel,
 )
-from calabi_client.types.referral import RefereeDiscount
-
-
-class ApiVersionResponse(Model):
-    """`GET /v1/version`."""
-
-    api_version: int
-    """Goes up by one with every change a client can detect. Gate a feature on
-    the version it shipped in."""
 
 
 class MarketConfig(Model):
@@ -154,6 +145,15 @@ class CandleSnapshot(Model):
     """The snapshot of a `candle` topic, oldest first."""
 
     candles: list[CandleBar]
+
+
+class RefereeDiscount(Model):
+    """A referred wallet's fee discount. While `volume_used` is below
+    `volume_cap`, a positive fee is `rate` lower."""
+
+    rate: Decimal
+    volume_cap: Decimal
+    volume_used: Decimal
 
 
 class AccountFees(Model):

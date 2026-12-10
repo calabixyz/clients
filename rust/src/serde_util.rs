@@ -23,31 +23,6 @@ pub(crate) mod address {
     }
 }
 
-/// `vaultRequestWithdraw.amount`: an optional decimal in JSON. BCS writes one
-/// decimal string, with `"0"` for `null` (the whole balance), so records from
-/// before the field became optional still decode.
-pub(crate) mod vault_amount {
-    use rust_decimal::Decimal;
-    use serde::{Deserializer, Serializer};
-
-    pub(crate) fn serialize<S: Serializer>(amount: &Option<Decimal>, serializer: S) -> Result<S::Ok, S::Error> {
-        if serializer.is_human_readable() {
-            rust_decimal::serde::str_option::serialize(amount, serializer)
-        } else {
-            rust_decimal::serde::str::serialize(&amount.unwrap_or(Decimal::ZERO), serializer)
-        }
-    }
-
-    pub(crate) fn deserialize<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Option<Decimal>, D::Error> {
-        if deserializer.is_human_readable() {
-            rust_decimal::serde::str_option::deserialize(deserializer)
-        } else {
-            let amount = rust_decimal::serde::str::deserialize(deserializer)?;
-            Ok((!amount.is_zero()).then_some(amount))
-        }
-    }
-}
-
 /// A signature as `0x` followed by 65 bytes of hex (`r ‖ s ‖ v`).
 pub(crate) mod signature {
     use alloy_primitives::{Signature, hex};

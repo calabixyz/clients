@@ -1,19 +1,16 @@
 use std::time::Duration;
 
-use alloy_primitives::{Address, B256};
+use alloy_primitives::Address;
 use reqwest::{Response, StatusCode, header::HeaderMap};
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use url::Url;
 
 use crate::{
     ApiError, Error, ErrorDetails, MAINNET_REST_URL, SignedTransaction,
-    invite::{InviteCodesRequest, InviteRedeemRequest},
     types::{
-        AccountState, ApiVersionResponse, CandleResolution, CandlesResponse, CommittedTransaction, FeesResponse,
-        FillsResponse, FundingResponse, InviteCodeView, InviteCodesResponse, InviteRedeemResponse, L2Book,
-        LeaderboardResponse, LedgerEntryKind, LedgerResponse, MarketId, MarketState, MarketsResponse, MetaResponse,
-        OrdersResponse, PortfolioRange, PortfolioResponse, RefereesResponse, ReferralCodeView, ReferralConfigView,
-        ReferralSummary, SignerNonces, TransactionOutcome, VaultAccountResponse, VaultResponse, WhitelistStatus,
+        AccountState, CandleResolution, CandlesResponse, CommittedTransaction, FeesResponse, FillsResponse,
+        FundingResponse, L2Book, LedgerEntryKind, LedgerResponse, MarketId, MarketState, MarketsResponse, MetaResponse,
+        OrdersResponse, SignerNonces, TransactionOutcome,
     },
 };
 
@@ -118,11 +115,6 @@ impl RestClient {
             .map(drop)
     }
 
-    pub async fn api_version(&self) -> Result<u32, Error> {
-        let response: ApiVersionResponse = self.get("/v1/version", &NoQuery {}).await?;
-        Ok(response.api_version)
-    }
-
     // ─── Markets ─────────────────────────────────────────────────────────────
 
     pub async fn meta(&self) -> Result<MetaResponse, Error> {
@@ -168,11 +160,6 @@ impl RestClient {
         self.get(&format!("/v1/accounts/{address:#x}"), &NoQuery {}).await
     }
 
-    pub async fn whitelisted(&self, address: Address) -> Result<WhitelistStatus, Error> {
-        self.get(&format!("/v1/accounts/{address:#x}/whitelisted"), &NoQuery {})
-            .await
-    }
-
     /// The highest nonce `signer` used. Nonces are per signer, not per
     /// account.
     pub async fn nonces(&self, signer: Address) -> Result<SignerNonces, Error> {
@@ -213,87 +200,6 @@ impl RestClient {
         .await
     }
 
-    /// One account's equity over `range`. A master address does not include
-    /// its subaccounts.
-    pub async fn portfolio(&self, address: Address, range: PortfolioRange) -> Result<PortfolioResponse, Error> {
-        #[derive(Serialize)]
-        struct Query {
-            range: PortfolioRange,
-        }
-        self.get(&format!("/v1/accounts/{address:#x}/portfolio"), &Query { range })
-            .await
-    }
-
-    // ─── Referrals and invites ───────────────────────────────────────────────
-
-    pub async fn referral(&self, address: Address) -> Result<ReferralSummary, Error> {
-        self.get(&format!("/v1/accounts/{address:#x}/referral"), &NoQuery {})
-            .await
-    }
-
-    pub async fn referees(&self, address: Address, query: &HistoryQuery) -> Result<RefereesResponse, Error> {
-        self.get(&format!("/v1/accounts/{address:#x}/referees"), query).await
-    }
-
-    pub async fn referral_config(&self) -> Result<ReferralConfigView, Error> {
-        self.get("/v1/referral/config", &NoQuery {}).await
-    }
-
-    /// `code` is sent as given: drop a leading `@` and lowercase it first.
-    pub async fn referral_code(&self, code: &str) -> Result<ReferralCodeView, Error> {
-        self.get(&format!("/v1/referral/codes/{code}"), &NoQuery {}).await
-    }
-
-    pub async fn invite_code(&self, code: &str) -> Result<InviteCodeView, Error> {
-        self.get(&format!("/v1/invite-codes/{code}"), &NoQuery {}).await
-    }
-
-    /// Lists, creates or cancels the wallet's invite codes, by the request's
-    /// action.
-    pub async fn invite_codes(&self, request: &InviteCodesRequest) -> Result<InviteCodesResponse, Error> {
-        self.post(&format!("/v1/invite-codes/{}", request.action().as_str()), request)
-            .await
-    }
-
-    /// Joins with a referral or invite code. `registration` is the new
-    /// wallet's own signed `registerTradingKey`.
-    pub async fn redeem_invite(
-        &self,
-        code: &str,
-        registration: SignedTransaction,
-    ) -> Result<InviteRedeemResponse, Error> {
-        let request = InviteRedeemRequest {
-            code: code.to_owned(),
-            registration,
-        };
-        self.post("/v1/invite/redeem", &request).await
-    }
-
-    // ─── Vault ───────────────────────────────────────────────────────────────
-
-    pub async fn vault(&self) -> Result<VaultResponse, Error> {
-        self.get("/v1/vault", &NoQuery {}).await
-    }
-
-    pub async fn vault_account(&self, address: Address) -> Result<VaultAccountResponse, Error> {
-        self.get(&format!("/v1/vault/accounts/{address:#x}"), &NoQuery {}).await
-    }
-
-    // ─── Leaderboard ─────────────────────────────────────────────────────────
-
-    /// The wallets with a fill at or after `start_time` (unix ms), highest PnL
-    /// first. `None`: from the first block. The server keeps each answer for
-    /// 30 seconds.
-    pub async fn leaderboard(&self, start_time: Option<u64>) -> Result<LeaderboardResponse, Error> {
-        #[derive(Serialize)]
-        #[serde(rename_all = "camelCase")]
-        struct Query {
-            #[serde(skip_serializing_if = "Option::is_none")]
-            start_time: Option<u64>,
-        }
-        self.get("/v1/leaderboard", &Query { start_time }).await
-    }
-
     // ─── Transactions ────────────────────────────────────────────────────────
 
     /// Submits a transaction and waits for its final outcome (at most about
@@ -312,17 +218,6 @@ impl RestClient {
         read_outcome(response).await
     }
 
-    /// The outcome of a transaction by hash, as [`submit`](Self::submit)
-    /// answers it.
-    pub async fn transaction(&self, hash: B256) -> Result<CommittedTransaction, Error> {
-        let response = self
-            .http
-            .get(self.url(&format!("/v1/transactions/{hash:#x}")))
-            .send()
-            .await?;
-        read_outcome(response).await
-    }
-
     // ─── Plumbing ────────────────────────────────────────────────────────────
 
     fn url(&self, path: &str) -> String {
@@ -331,11 +226,6 @@ impl RestClient {
 
     async fn get<T: DeserializeOwned>(&self, path: &str, query: &impl Serialize) -> Result<T, Error> {
         let response = self.http.get(self.url(path)).query(query).send().await?;
-        read(response).await
-    }
-
-    async fn post<T: DeserializeOwned>(&self, path: &str, body: &impl Serialize) -> Result<T, Error> {
-        let response = self.http.post(self.url(path)).json(body).send().await?;
         read(response).await
     }
 }
@@ -359,7 +249,7 @@ async fn read<T: DeserializeOwned>(response: Response) -> Result<T, Error> {
     }
 }
 
-/// The transaction routes answer an outcome envelope with every status.
+/// The transaction route answers an outcome envelope with every status.
 async fn read_outcome(response: Response) -> Result<CommittedTransaction, Error> {
     let status = response.status();
     let retry_after = retry_after(response.headers());

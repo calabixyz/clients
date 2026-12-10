@@ -196,12 +196,11 @@ pub enum LedgerEntryKind {
     Adl,
     VaultDeposit,
     VaultWithdrawal,
-    VaultAllocationOut,
-    VaultAllocationIn,
-    FeeRevenue,
     ReferralReward,
     VaultTakeover,
-    BackstopLossCover,
+    /// A kind this crate does not list. It is not valid as a filter.
+    #[serde(other)]
+    Other,
 }
 
 impl LedgerEntryKind {
@@ -214,12 +213,9 @@ impl LedgerEntryKind {
             Self::Adl => "adl",
             Self::VaultDeposit => "vaultDeposit",
             Self::VaultWithdrawal => "vaultWithdrawal",
-            Self::VaultAllocationOut => "vaultAllocationOut",
-            Self::VaultAllocationIn => "vaultAllocationIn",
-            Self::FeeRevenue => "feeRevenue",
             Self::ReferralReward => "referralReward",
             Self::VaultTakeover => "vaultTakeover",
-            Self::BackstopLossCover => "backstopLossCover",
+            Self::Other => "other",
         }
     }
 }
@@ -264,37 +260,4 @@ impl CandleResolution {
     pub fn parse(text: &str) -> Option<Self> {
         Self::ALL.into_iter().find(|resolution| resolution.as_str() == text)
     }
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-pub enum PortfolioRange {
-    #[serde(rename = "1d")]
-    OneDay,
-    #[serde(rename = "1w")]
-    OneWeek,
-    #[serde(rename = "30d")]
-    ThirtyDays,
-    #[serde(rename = "all")]
-    All,
-}
-
-impl PortfolioRange {
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::OneDay => "1d",
-            Self::OneWeek => "1w",
-            Self::ThirtyDays => "30d",
-            Self::All => "all",
-        }
-    }
-}
-
-/// A strategy account of the protocol vault.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-#[non_exhaustive]
-pub enum StrategyKind {
-    TreasuryReserve,
-    MarketMaking,
-    LiquidationBackstop,
 }

@@ -33,12 +33,11 @@ from calabi_client.errors import (
     HttpStatusError,
     TransactionFailedError,
 )
-from calabi_client.invite import InviteCodeAction, InviteCodesRequest, InviteRedeemRequest
 from calabi_client.rest import CandlesQuery, HistoryQuery, RestClient
 from calabi_client.tx import Payload, SignedTransaction, Transaction
 from calabi_client.ws import WsClient
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "MAINNET_REST_URL",
@@ -52,9 +51,6 @@ __all__ = [
     "ExchangeErrorView",
     "HistoryQuery",
     "HttpStatusError",
-    "InviteCodeAction",
-    "InviteCodesRequest",
-    "InviteRedeemRequest",
     "Payload",
     "RestClient",
     "SignedTransaction",

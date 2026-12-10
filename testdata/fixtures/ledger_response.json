@@ -85,42 +85,6 @@
       "blockTime": 1760090000000
     },
     {
-      "kind": "vaultAllocationOut",
-      "assetId": 0,
-      "amount": "-2000",
-      "fee": null,
-      "netAmount": null,
-      "counterparty": "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
-      "marketId": null,
-      "size": null,
-      "price": null,
-      "blockTime": 1760090000000
-    },
-    {
-      "kind": "vaultAllocationIn",
-      "assetId": 0,
-      "amount": "2000",
-      "fee": null,
-      "netAmount": null,
-      "counterparty": "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
-      "marketId": null,
-      "size": null,
-      "price": null,
-      "blockTime": 1760090000000
-    },
-    {
-      "kind": "feeRevenue",
-      "assetId": 0,
-      "amount": "0.42",
-      "fee": null,
-      "netAmount": null,
-      "counterparty": null,
-      "marketId": null,
-      "size": null,
-      "price": null,
-      "blockTime": 1760090000000
-    },
-    {
       "kind": "referralReward",
       "assetId": 0,
       "amount": "2.4",

@@ -145,14 +145,6 @@ class AccountState(Model):
         return next((p for p in self.positions if p.market_id == market_id), None)
 
 
-class WhitelistStatus(Model):
-    """`GET /v1/accounts/{address}/whitelisted`."""
-
-    address: str
-    whitelisted: bool
-    """Whether the account may trade: whitelisted, or joined with a code."""
-
-
 class SignerNonces(Model):
     """`GET /v1/accounts/{signer}/nonces`. Nonces are per signer, not per account."""
 

@@ -13,7 +13,6 @@ from calabi_client.types.common import (
     LedgerEntryKind,
     OrderRemovalReason,
     OrderSide,
-    PortfolioRange,
 )
 
 
@@ -109,31 +108,3 @@ class LedgerResponse(Model):
 
     history: list[LedgerEntryView]
     next_cursor: str | None
-
-
-class PortfolioSummary(Model):
-    """The change of the account's running totals over the range."""
-
-    account_equity: Decimal
-    start_equity: Decimal
-    net_flows: Decimal
-    pnl: Decimal
-    volume: Decimal
-    fees: Decimal
-    funding: Decimal
-    max_drawdown: Decimal
-
-
-class PortfolioPoint(Model):
-    time: int
-    account_equity: Decimal
-    pnl: Decimal
-
-
-class PortfolioResponse(Model):
-    """`GET /v1/accounts/{address}/portfolio`."""
-
-    range: PortfolioRange
-    start_time: int | None
-    summary: PortfolioSummary
-    points: list[PortfolioPoint]

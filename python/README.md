@@ -54,10 +54,9 @@ async with RestClient() as client:
   (subaccount 0) or a subaccount address.
 - The signer is the account's owner or a trading key the owner registered
   (`RegisterTradingKey`). A trading key signs for the owner and all of its
-  subaccounts. Trading keys, withdrawals, transfers and referral claims use
-  EIP-712, so a wallet can show what it signs. The owner must sign
-  `RegisterTradingKey`, `RevokeTradingKey`, `RenameTradingKey`, `BindReferrer`
-  and `ClaimReferralRewards` itself.
+  subaccounts. Trading keys, withdrawals and transfers use EIP-712, so a
+  wallet can show what it signs. The owner must sign `RegisterTradingKey`,
+  `RevokeTradingKey` and `RenameTradingKey` itself.
 - A signer is anything with `sign_message`, such as an `eth_account`
   `LocalAccount`. For a wallet, `Transaction.typed_data()` gives the
   `eth_signTypedData_v4` document of an EIP-712 payload, and

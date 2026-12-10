@@ -9,19 +9,11 @@ from typing import Any
 
 import msgspec
 import pytest
-from eth_account import Account
 from helpers import TESTDATA, fixture, fixture_bytes
 
-from calabi_client import ChainId, ErrorCode, ErrorDetails, ExchangeErrorView, SignedTransaction
-from calabi_client.invite import (
-    InviteCodeAction,
-    InviteCodesRequest,
-    InviteRedeemRequest,
-    request_message,
-)
+from calabi_client import ErrorCode, ErrorDetails, ExchangeErrorView, SignedTransaction
 from calabi_client.types import (
     AccountState,
-    ApiVersionResponse,
     CandleBar,
     CandleSnapshot,
     CandlesResponse,
@@ -32,11 +24,8 @@ from calabi_client.types import (
     FillView,
     FundingPaymentView,
     FundingResponse,
-    InviteCodesResponse,
-    InviteCodeView,
-    InviteRedeemResponse,
     L2Book,
-    LeaderboardResponse,
+    LedgerEntryKind,
     LedgerResponse,
     MarketConfig,
     MarketsResponse,
@@ -45,17 +34,8 @@ from calabi_client.types import (
     OrderHistoryEntry,
     OrdersResponse,
     OrderView,
-    PortfolioRange,
-    PortfolioResponse,
     PositionView,
-    RefereesResponse,
-    ReferralCodeView,
-    ReferralConfigView,
-    ReferralSummary,
     SignerNonces,
-    VaultAccountResponse,
-    VaultResponse,
-    WhitelistStatus,
     outcome_from_json,
     outcome_to_json,
 )
@@ -88,7 +68,6 @@ def round_trip(name: str, cls: Any) -> Any:
 
 
 REST_RESPONSES: list[tuple[str, Any]] = [
-    ("api_version_response", ApiVersionResponse),
     ("meta_response", MetaResponse),
     ("market_config", MarketConfig),
     ("fee_tier", FeeTierView),
@@ -101,7 +80,6 @@ REST_RESPONSES: list[tuple[str, Any]] = [
     ("account_state", AccountState),
     ("position_view", PositionView),
     ("order_view", OrderView),
-    ("whitelist_status", WhitelistStatus),
     ("signer_nonces", SignerNonces),
     ("signer_nonces_empty", SignerNonces),
     ("orders_response", OrdersResponse),
@@ -111,18 +89,6 @@ REST_RESPONSES: list[tuple[str, Any]] = [
     ("funding_response", FundingResponse),
     ("funding_payment_view", FundingPaymentView),
     ("ledger_response", LedgerResponse),
-    ("portfolio_response", PortfolioResponse),
-    ("portfolio_response_no_account", PortfolioResponse),
-    ("portfolio_ranges", list[PortfolioRange]),
-    ("referral_config", ReferralConfigView),
-    ("referral_code", ReferralCodeView),
-    ("referral_summary", ReferralSummary),
-    ("referees_response", RefereesResponse),
-    ("invite_code", InviteCodeView),
-    ("invite_codes_response", InviteCodesResponse),
-    ("vault_response", VaultResponse),
-    ("vault_account_response", VaultAccountResponse),
-    ("leaderboard_response", LeaderboardResponse),
 ]
 
 
@@ -139,15 +105,17 @@ def test_models_are_immutable() -> None:
 
 def test_unknown_fields_are_ignored() -> None:
     """A newer server may add fields; an older client still reads the answer."""
-    data = load("whitelist_status") | {"addedLater": 1}
-    value = msgspec.json.decode(json.dumps(data), type=WhitelistStatus)
-    assert value.whitelisted == load("whitelist_status")["whitelisted"]
+    data = load("market_state") | {"addedLater": 1}
+    value = msgspec.json.decode(json.dumps(data), type=MarketState)
+    assert value == round_trip("market_state", MarketState)
 
 
-def test_invite_redeem_response() -> None:
-    expected = load("invite_redeem_response")
-    response = InviteRedeemResponse.from_json(expected)
-    assert response.to_json() == expected
+def test_unknown_ledger_kind_is_other() -> None:
+    """The server may add a ledger kind; the client reads it as `OTHER`."""
+    data = load("ledger_response")
+    data["history"][0]["kind"] = "someNewKind"
+    value = msgspec.json.decode(json.dumps(data), type=LedgerResponse)
+    assert value.history[0].kind == LedgerEntryKind.OTHER
 
 
 def test_transaction_outcomes() -> None:
@@ -188,58 +156,14 @@ def test_error_codes_are_the_servers() -> None:
 
 def test_requests_encode_as_the_server_expects() -> None:
     requests = [SignedTransaction.from_json(item) for item in load("transaction_requests")]
-    assert len(requests) == 21, "one request per user payload"
+    assert len(requests) == 15, "one request per user payload"
     assert [r.to_json() for r in requests] == load("transaction_requests")
-    assert [r.transaction.payload.INDEX for r in requests] == list(range(21))
-
-    redeem = InviteRedeemRequest.from_json(load("invite_redeem_request"))
-    assert redeem.to_json() == load("invite_redeem_request")
+    assert [r.transaction.payload.INDEX for r in requests] == list(range(15))
 
     for name in ("ws_client_subscribe", "ws_client_unsubscribe", "ws_client_ping"):
         message = msgspec.json.decode(fixture_bytes(name), type=ClientMessage)
         assert json.loads(encode_client_message(message)) == load(name), name
     round_trip("ws_subscriptions", list[Subscription])
-
-
-def test_invite_codes_request_encodes_as_the_server_expects() -> None:
-    # The fixture's signature is a placeholder; only the field layout is checked.
-    expected = load("invite_codes_request")
-    key = Account.create()
-    request = InviteCodesRequest.sign(
-        key,
-        InviteCodeAction.CANCEL,
-        expected["wallet"],
-        ChainId.MAINNET,
-        code=expected["code"],
-        issued_at=expected["issuedAt"],
-    )
-    encoded = request.to_json()
-    encoded["signature"] = expected["signature"]
-    assert encoded == expected
-    assert request.signer(ChainId.MAINNET) == key.address.lower()
-    assert request.signer(ChainId.TESTNET) != key.address.lower()
-    assert request_message(
-        InviteCodeAction.CANCEL, expected["wallet"], expected["code"], ChainId.MAINNET, 1
-    ) == (
-        "Calabi invite codes\n"
-        "Action: cancel\n"
-        f"Wallet: {expected['wallet']}\n"
-        f"Code: {expected['code']}\n"
-        "Chain: 1\n"
-        "Issued: 1"
-    )
-
-
-def test_invite_codes_request_names_a_code_only_to_cancel() -> None:
-    key = Account.create()
-    wallet = key.address
-    with pytest.raises(ValueError, match="cancel"):
-        InviteCodesRequest.sign(key, InviteCodeAction.CANCEL, wallet, ChainId.MAINNET)
-    for action in (InviteCodeAction.LIST, InviteCodeAction.CREATE):
-        with pytest.raises(ValueError, match="cancel"):
-            InviteCodesRequest.sign(key, action, wallet, ChainId.MAINNET, code="K7Q2-MX9P")
-        request = InviteCodesRequest.sign(key, action, wallet, ChainId.MAINNET)
-        assert request.to_json()["code"] is None
 
 
 def test_account_frames() -> None:

@@ -249,23 +249,6 @@ mod eip712 {
             uint64 nonce;
             uint64 expiresAt;
         }
-
-        struct BindReferrer {
-            address account;
-            address referrer;
-            uint64 signatureChainId;
-            uint64 calabiChainId;
-            uint64 nonce;
-            uint64 expiresAt;
-        }
-
-        struct ClaimReferralRewards {
-            address account;
-            uint64 signatureChainId;
-            uint64 calabiChainId;
-            uint64 nonce;
-            uint64 expiresAt;
-        }
     }
 
     /// The domain's chain id is the wallet's (`signatureChainId`), not the
@@ -329,23 +312,6 @@ mod eip712 {
                 to: p.to,
                 assetId: p.asset_id,
                 amount: p.amount.to_string(),
-                signatureChainId: p.signature_chain_id,
-                calabiChainId: calabi_chain_id,
-                nonce,
-                expiresAt: expires_at,
-            }
-            .eip712_signing_hash(&domain(p.signature_chain_id)),
-            Payload::BindReferrer(p) => BindReferrer {
-                account: tx.account,
-                referrer: p.referrer,
-                signatureChainId: p.signature_chain_id,
-                calabiChainId: calabi_chain_id,
-                nonce,
-                expiresAt: expires_at,
-            }
-            .eip712_signing_hash(&domain(p.signature_chain_id)),
-            Payload::ClaimReferralRewards(p) => ClaimReferralRewards {
-                account: tx.account,
                 signatureChainId: p.signature_chain_id,
                 calabiChainId: calabi_chain_id,
                 nonce,

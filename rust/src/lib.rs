@@ -33,7 +33,6 @@
 
 mod chain;
 mod error;
-pub mod invite;
 mod serde_util;
 pub mod tx;
 pub mod types;

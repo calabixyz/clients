@@ -2,16 +2,7 @@ use alloy_primitives::Address;
 use rust_decimal::Decimal;
 use serde::{Deserialize, Serialize};
 
-use super::{AssetId, CandleResolution, MarginMode, MarketId, MarketStatus, MarketType, RefereeDiscount, TierLevel};
-
-/// `GET /v1/version`.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ApiVersionResponse {
-    /// Goes up by one with every change a client can detect. Gate a feature
-    /// on the version it shipped in.
-    pub api_version: u32,
-}
+use super::{AssetId, CandleResolution, MarginMode, MarketId, MarketStatus, MarketType, TierLevel};
 
 /// `GET /v1/meta`: every market, the fee tiers and the assets.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -186,4 +177,14 @@ pub struct AccountFees {
     pub maker_fee_rate: Decimal,
     pub taker_fee_rate: Decimal,
     pub referee_discount: Option<RefereeDiscount>,
+}
+
+/// A referred wallet's fee discount. While `volume_used` is below
+/// `volume_cap`, a positive fee is `rate` lower.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RefereeDiscount {
+    pub rate: Decimal,
+    pub volume_cap: Decimal,
+    pub volume_used: Decimal,
 }

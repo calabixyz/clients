@@ -152,12 +152,14 @@ class LedgerEntryKind(StrEnum):
     ADL = "adl"
     VAULT_DEPOSIT = "vaultDeposit"
     VAULT_WITHDRAWAL = "vaultWithdrawal"
-    VAULT_ALLOCATION_OUT = "vaultAllocationOut"
-    VAULT_ALLOCATION_IN = "vaultAllocationIn"
-    FEE_REVENUE = "feeRevenue"
     REFERRAL_REWARD = "referralReward"
     VAULT_TAKEOVER = "vaultTakeover"
-    BACKSTOP_LOSS_COVER = "backstopLossCover"
+    OTHER = "other"
+    """A kind this package does not list. It is not valid as a filter."""
+
+    @classmethod
+    def _missing_(cls, value: object) -> "LedgerEntryKind":
+        return cls.OTHER
 
 
 class CandleResolution(StrEnum):
@@ -167,18 +169,3 @@ class CandleResolution(StrEnum):
     ONE_HOUR = "1h"
     FOUR_HOURS = "4h"
     ONE_DAY = "1d"
-
-
-class PortfolioRange(StrEnum):
-    ONE_DAY = "1d"
-    ONE_WEEK = "1w"
-    THIRTY_DAYS = "30d"
-    ALL = "all"
-
-
-class StrategyKind(StrEnum):
-    """A strategy account of the protocol vault."""
-
-    TREASURY_RESERVE = "treasuryReserve"
-    MARKET_MAKING = "marketMaking"
-    LIQUIDATION_BACKSTOP = "liquidationBackstop"

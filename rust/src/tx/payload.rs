@@ -16,7 +16,7 @@ use crate::{
 /// A transaction payload, tagged by its camelCase name: `{"placeOrder": {…}}`.
 ///
 /// The variant order is the BCS variant index (`PlaceOrder` is 0,
-/// `ClaimReferralRewards` is 20). Payloads that need a role on the chain are
+/// `RenameTradingKey` is 14). Payloads that need a role on the chain are
 /// not part of this crate.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -36,12 +36,6 @@ pub enum Payload {
     RegisterTradingKey(RegisterTradingKey),
     RevokeTradingKey(RevokeTradingKey),
     RenameTradingKey(RenameTradingKey),
-    BindReferrer(BindReferrer),
-    VaultDeposit(VaultDeposit),
-    VaultRequestWithdraw(VaultRequestWithdraw),
-    VaultCompleteWithdraw(VaultCompleteWithdraw),
-    SetReferralCode(SetReferralCode),
-    ClaimReferralRewards(ClaimReferralRewards),
 }
 
 /// How a payload is signed.
@@ -72,12 +66,6 @@ impl Payload {
             Self::RegisterTradingKey(_) => "registerTradingKey",
             Self::RevokeTradingKey(_) => "revokeTradingKey",
             Self::RenameTradingKey(_) => "renameTradingKey",
-            Self::BindReferrer(_) => "bindReferrer",
-            Self::VaultDeposit(_) => "vaultDeposit",
-            Self::VaultRequestWithdraw(_) => "vaultRequestWithdraw",
-            Self::VaultCompleteWithdraw(_) => "vaultCompleteWithdraw",
-            Self::SetReferralCode(_) => "setReferralCode",
-            Self::ClaimReferralRewards(_) => "claimReferralRewards",
         }
     }
 
@@ -87,9 +75,7 @@ impl Payload {
             | Self::RequestWithdrawal(_)
             | Self::RegisterTradingKey(_)
             | Self::RevokeTradingKey(_)
-            | Self::RenameTradingKey(_)
-            | Self::BindReferrer(_)
-            | Self::ClaimReferralRewards(_) => SigningScheme::Eip712,
+            | Self::RenameTradingKey(_) => SigningScheme::Eip712,
             _ => SigningScheme::Eip191,
         }
     }
@@ -121,12 +107,6 @@ impl_into_payload!(
     RegisterTradingKey,
     RevokeTradingKey,
     RenameTradingKey,
-    BindReferrer,
-    VaultDeposit,
-    VaultRequestWithdraw,
-    VaultCompleteWithdraw,
-    SetReferralCode,
-    ClaimReferralRewards,
 );
 
 // Decimals are strings in JSON and in BCS. The chain signs the string as sent,
@@ -567,88 +547,4 @@ impl RenameTradingKey {
             signature_chain_id: DEFAULT_SIGNATURE_CHAIN_ID,
         }
     }
-}
-
-// ─── Referral ────────────────────────────────────────────────────────────────
-
-/// Binds the signing wallet to a referrer, for life. EIP-712, signed by the
-/// wallet itself. Refused once invite mode is on (`bindReferrerClosed`): a
-/// wallet then gets its referrer from the code it joins with.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-pub struct BindReferrer {
-    #[serde(with = "serde_util::address")]
-    pub referrer: Address,
-    /// See [`DEFAULT_SIGNATURE_CHAIN_ID`].
-    pub signature_chain_id: u64,
-}
-
-impl BindReferrer {
-    pub fn new(referrer: Address) -> Self {
-        Self {
-            referrer,
-            signature_chain_id: DEFAULT_SIGNATURE_CHAIN_ID,
-        }
-    }
-}
-
-/// Claims the wallet's one public referral code.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-pub struct SetReferralCode {
-    /// 3 to 16 lowercase letters and digits.
-    pub code: String,
-}
-
-impl SetReferralCode {
-    /// Drops a leading `@` and lowercases the code, as the chain expects.
-    pub fn new(code: &str) -> Self {
-        Self {
-            code: code.trim().trim_start_matches('@').to_lowercase(),
-        }
-    }
-}
-
-/// Moves all unclaimed referral rewards to the wallet's master account.
-/// EIP-712, signed by the wallet itself.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-pub struct ClaimReferralRewards {
-    /// See [`DEFAULT_SIGNATURE_CHAIN_ID`].
-    pub signature_chain_id: u64,
-}
-
-impl Default for ClaimReferralRewards {
-    fn default() -> Self {
-        Self {
-            signature_chain_id: DEFAULT_SIGNATURE_CHAIN_ID,
-        }
-    }
-}
-
-// ─── Protocol vault ──────────────────────────────────────────────────────────
-
-/// Deposits USDC from the signer's master account into the vault.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-pub struct VaultDeposit {
-    #[serde(with = "rust_decimal::serde::str")]
-    pub amount: Decimal,
-}
-
-/// Locks the shares `amount` USDC is worth; they pay out after the vault's
-/// withdrawal delay.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-pub struct VaultRequestWithdraw {
-    /// At most 6 decimal places. `None` withdraws the whole balance.
-    #[serde(with = "serde_util::vault_amount")]
-    pub amount: Option<Decimal>,
-}
-
-/// Pays out a matured withdrawal to its owner. Anyone may send it.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-pub struct VaultCompleteWithdraw {
-    pub withdrawal_id: u64,
 }

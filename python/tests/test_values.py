@@ -15,20 +15,15 @@ from calabi_client.tx import (
     DEFAULT_EXPIRY_MS,
     DEFAULT_SIGNATURE_CHAIN_ID,
     PAYLOADS,
-    BindReferrer,
     CancelOrders,
-    ClaimReferralRewards,
     OrderRequest,
     PlaceOrder,
     RegisterTradingKey,
     RenameTradingKey,
     RequestWithdrawal,
     RevokeTradingKey,
-    SetReferralCode,
     SigningScheme,
     Transfer,
-    VaultDeposit,
-    VaultRequestWithdraw,
     next_nonce,
     payload_from_json,
 )
@@ -47,7 +42,7 @@ def test_float_and_bool_are_not_decimals(value: Any) -> None:
     with pytest.raises(TypeError, match="use Decimal or str"):
         decimal(value)
     with pytest.raises(TypeError, match="use Decimal or str"):
-        VaultDeposit(amount=value)
+        RequestWithdrawal(amount=value)
 
 
 @pytest.mark.parametrize("value", ["NaN", "sNaN", "Infinity", "-Infinity", "-0", "-0.00"])
@@ -86,9 +81,11 @@ def test_bcs_decimals_must_be_plain() -> None:
     comes from the chain, so it is refused on decode."""
     for text in ("1E+3", "1e3", " 1", "+1", "NaN"):
         serializer = Serializer()
+        serializer.u64(0)  # asset id
         serializer.str(text)
+        serializer.u64(0)  # signature chain id
         with pytest.raises(ValueError, match="decimal"):
-            decode(VaultDeposit, serializer.output())
+            decode(RequestWithdrawal, serializer.output())
 
 
 # ─── Addresses ───────────────────────────────────────────────────────────────
@@ -141,18 +138,18 @@ def test_enum_fields_are_checked() -> None:
 
 
 def test_payloads_are_immutable() -> None:
-    deposit = VaultDeposit(amount=Decimal(1))
+    withdrawal = RequestWithdrawal(amount=Decimal(1))
     with pytest.raises(dataclasses.FrozenInstanceError):
-        deposit.amount = Decimal(2)  # type: ignore[misc]
+        withdrawal.amount = Decimal(2)  # type: ignore[misc]
 
 
 @pytest.mark.parametrize(
     "data",
     [
-        {"vaultDeposit": {"amount": "1", "extra": 1}},
-        {"vaultDeposit": {}},
-        {"vaultDeposit": {"amount": 1.5}},
-        {"vaultDeposit": {"amount": "1"}, "transfer": {}},
+        {"requestWithdrawal": {"assetId": 0, "amount": "1", "signatureChainId": 0, "extra": 1}},
+        {"requestWithdrawal": {}},
+        {"requestWithdrawal": {"assetId": 0, "amount": 1.5, "signatureChainId": 0}},
+        {"requestWithdrawal": {"assetId": 0, "amount": "1", "signatureChainId": 0}, "transfer": {}},
         {"unknownPayload": {}},
         {"cancelOrders": {"orderIds": [1], "cancelAll": False}},
         [],
@@ -168,45 +165,16 @@ def test_cancel_all_may_be_omitted() -> None:
     assert payload == CancelOrders.ids([5])
 
 
-def test_vault_withdraw_of_everything() -> None:
-    with pytest.raises(ValueError, match="None"):
-        VaultRequestWithdraw(amount=Decimal(0))
-    assert VaultRequestWithdraw.from_json({"amount": None}) == VaultRequestWithdraw(amount=None)
-    for text, valid in (("0", True), ("0.0", False), ("0.00", False)):
-        serializer = Serializer()
-        serializer.str(text)
-        if valid:
-            decoded = decode(VaultRequestWithdraw, serializer.output())
-            assert decoded.amount is None
-        else:
-            with pytest.raises(ValueError, match='"0"'):
-                decode(VaultRequestWithdraw, serializer.output())
-
-
-def test_referral_code_text() -> None:
-    assert SetReferralCode.from_text(" @Alice ") == SetReferralCode(code="alice")
-    # The plain constructor signs the code as given.
-    assert SetReferralCode(code="Alice").code == "Alice"
-
-
 def test_eip712_payloads_default_to_chain_id_zero() -> None:
     assert DEFAULT_SIGNATURE_CHAIN_ID == 0
     defaults: list[
-        Transfer
-        | RequestWithdrawal
-        | RegisterTradingKey
-        | RevokeTradingKey
-        | RenameTradingKey
-        | BindReferrer
-        | ClaimReferralRewards
+        Transfer | RequestWithdrawal | RegisterTradingKey | RevokeTradingKey | RenameTradingKey
     ] = [
         Transfer(from_=ACCOUNT, to=ACCOUNT, amount=Decimal(1)),
         RequestWithdrawal(amount=Decimal(1)),
         RegisterTradingKey(account=ACCOUNT, trading_key=ACCOUNT, name="bot"),
         RevokeTradingKey(account=ACCOUNT, trading_key=ACCOUNT),
         RenameTradingKey(account=ACCOUNT, trading_key=ACCOUNT, name="bot"),
-        BindReferrer(referrer=ACCOUNT),
-        ClaimReferralRewards(),
     ]
     assert sorted(type(p).__name__ for p in defaults) == sorted(
         cls.__name__ for cls in PAYLOADS if cls.SCHEME is SigningScheme.EIP712
@@ -224,13 +192,13 @@ def test_eip712_payloads_default_to_chain_id_zero() -> None:
 
 
 def test_envelope_fields_are_checked() -> None:
-    deposit = VaultDeposit(amount=Decimal(1))
+    withdrawal = RequestWithdrawal(amount=Decimal(1))
     good: dict[str, Any] = {
         "account": ACCOUNT,
         "nonce": 1,
         "expires_at": 2,
         "chain_id": ChainId.MAINNET,
-        "payload": deposit,
+        "payload": withdrawal,
     }
     Transaction(**good)
     for field, bad, error in (
@@ -239,7 +207,7 @@ def test_envelope_fields_are_checked() -> None:
         ("nonce", True, TypeError),
         ("expires_at", 2**64, ValueError),
         ("chain_id", 2, ValueError),
-        ("payload", {"vaultDeposit": {"amount": "1"}}, TypeError),
+        ("payload", {"requestWithdrawal": {"amount": "1"}}, TypeError),
     ):
         with pytest.raises(error):
             Transaction(**(good | {field: bad}))
@@ -247,14 +215,14 @@ def test_envelope_fields_are_checked() -> None:
 
 def test_new_transactions_expire_soon() -> None:
     before = unix_ms()
-    transaction = Transaction.new(ACCOUNT, VaultDeposit(amount=Decimal(1)), ChainId.MAINNET)
+    transaction = Transaction.new(ACCOUNT, RequestWithdrawal(amount=Decimal(1)), ChainId.MAINNET)
     after = unix_ms()
     assert before + DEFAULT_EXPIRY_MS <= transaction.expires_at <= after + DEFAULT_EXPIRY_MS
     assert transaction.nonce >= before
 
 
 def test_signatures_are_65_bytes() -> None:
-    transaction = Transaction.new(ACCOUNT, VaultDeposit(amount=Decimal(1)), ChainId.MAINNET)
+    transaction = Transaction.new(ACCOUNT, RequestWithdrawal(amount=Decimal(1)), ChainId.MAINNET)
     for size in (0, 64, 66):
         with pytest.raises(ValueError, match="65"):
             transaction.with_signature(bytes(size))

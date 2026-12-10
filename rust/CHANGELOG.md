@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.1] — unreleased
+
+### Removed
+
+- Old endpoints.
+
 ## [0.1.0] — unreleased
 
 First release, tested against exchange API version 21.

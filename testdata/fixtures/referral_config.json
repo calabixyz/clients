@@ -1,8 +1,0 @@
-{
-  "inviteMode": true,
-  "rewardRate": "0.2",
-  "rewardVolumeCapUsdc": null,
-  "refereeDiscountRate": "0.1",
-  "refereeDiscountVolumeUsdc": "100000000",
-  "inviteVolumeUsdc": "100000"
-}

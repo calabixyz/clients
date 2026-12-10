@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "calabi-client"
-version = "0.1.0"
+version = "0.1.1"
 description = "Python client for the Calabi exchange: REST, WebSocket and transaction signing"
 readme = "README.md"
 license = "Apache-2.0"

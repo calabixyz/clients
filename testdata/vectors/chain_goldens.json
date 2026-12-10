@@ -248,67 +248,6 @@
       },
       "signingBytes": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce9901000001000e276c57e99bc2cc04ebb73d055a489cec1b5859e68556b912b6430735c890dd9f78fd9e260417577405626f742d32b1a4000000000000",
       "signingHash": "0xb410a3d360c23722f709a29c9b145609dc2e984e1e07203777c26c1fe1fe833c"
-    },
-    {
-      "name": "bindReferrer",
-      "payload": {
-        "bindReferrer": {
-          "referrer": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
-          "signatureChainId": 42161
-        }
-      },
-      "signingBytes": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce9901000001000fa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1b1a4000000000000",
-      "signingHash": "0x49d9a6f0bfea84062a58fd34bb2825241c5f3713d838e9b1378ca969ba6e11b2"
-    },
-    {
-      "name": "vaultDeposit",
-      "payload": {
-        "vaultDeposit": {
-          "amount": "1000"
-        }
-      },
-      "signingBytes": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce990100000100100431303030",
-      "signingHash": "0xbf5aeac7b0a06da73fa8594010c38b72467c3caf2ddafb76bccf26685fa19d74"
-    },
-    {
-      "name": "vaultRequestWithdraw",
-      "payload": {
-        "vaultRequestWithdraw": {
-          "amount": "250.5"
-        }
-      },
-      "signingBytes": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce99010000010011053235302e35",
-      "signingHash": "0xb5f3dd66a20829a0340812190efe4e0ed924a4716f99875c387bfc08b864fdab"
-    },
-    {
-      "name": "vaultCompleteWithdraw",
-      "payload": {
-        "vaultCompleteWithdraw": {
-          "withdrawalId": 7
-        }
-      },
-      "signingBytes": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce990100000100120700000000000000",
-      "signingHash": "0x06a27d75e100a8f83abf7c005d15ebfefffdced19288bb3d43cd58b52a1b63cb"
-    },
-    {
-      "name": "setReferralCode",
-      "payload": {
-        "setReferralCode": {
-          "code": "alice"
-        }
-      },
-      "signingBytes": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce9901000001001305616c696365",
-      "signingHash": "0x1c5c9804149d1dca7ff6f4775deef49e05617f0fb1df46b10407b5335b2266a2"
-    },
-    {
-      "name": "claimReferralRewards",
-      "payload": {
-        "claimReferralRewards": {
-          "signatureChainId": 42161
-        }
-      },
-      "signingBytes": "0x276c57e99bc2cc04ebb73d055a489cec1b5859e67ba122ce99010000ab1623ce99010000010014b1a4000000000000",
-      "signingHash": "0x0b62ff34d74b1dd64ce91f8c148ad65d206fb21c69c365e2cd3ffa5f50615629"
     }
   ]
 }

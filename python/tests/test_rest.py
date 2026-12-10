@@ -4,7 +4,6 @@ typed answer, and each kind of error."""
 import asyncio
 import json
 from collections.abc import Awaitable, Callable
-from decimal import Decimal
 from typing import Any, TypeVar
 
 import httpx
@@ -19,21 +18,18 @@ from calabi_client import (
     ErrorCode,
     HistoryQuery,
     HttpStatusError,
-    InviteCodeAction,
-    InviteCodesRequest,
     RestClient,
     SignedTransaction,
     Transaction,
     TransactionFailedError,
 )
-from calabi_client.tx import RegisterTradingKey, VaultDeposit
+from calabi_client.tx import CancelOrders
 from calabi_client.types import (
     AccountState,
     CandleResolution,
     CommittedTransaction,
     LedgerEntryKind,
     PlaceOrderResult,
-    PortfolioRange,
 )
 
 T = TypeVar("T")
@@ -73,13 +69,12 @@ def call(server: Server, method: Callable[[RestClient], Awaitable[T]]) -> T:
     return asyncio.run(run())
 
 
-def signed_deposit() -> SignedTransaction:
+def signed_cancel() -> SignedTransaction:
     key = Account.create()
-    return Transaction.new(key.address, VaultDeposit(amount=Decimal(10)), ChainId.TESTNET).sign(key)
+    return Transaction.new(key.address, CancelOrders.ids([1]), ChainId.TESTNET).sign(key)
 
 
 GETS: list[tuple[str, Callable[[RestClient], Awaitable[Any]], str, dict[str, str]]] = [
-    ("api_version_response", lambda c: c.api_version(), "/v1/version", {}),
     ("meta_response", lambda c: c.meta(), "/v1/meta", {}),
     ("markets_response", lambda c: c.markets(), "/v1/markets", {}),
     ("market_state", lambda c: c.market(3), "/v1/markets/3", {}),
@@ -96,12 +91,6 @@ GETS: list[tuple[str, Callable[[RestClient], Awaitable[Any]], str, dict[str, str
     ("fees_response", lambda c: c.fees(), "/v1/fees", {}),
     ("fees_response", lambda c: c.fees(CHECKSUMMED), "/v1/fees", {"address": ACCOUNT}),
     ("account_state", lambda c: c.account(CHECKSUMMED), f"/v1/accounts/{ACCOUNT}", {}),
-    (
-        "whitelist_status",
-        lambda c: c.whitelisted(ACCOUNT),
-        f"/v1/accounts/{ACCOUNT}/whitelisted",
-        {},
-    ),
     ("signer_nonces", lambda c: c.nonces(ACCOUNT), f"/v1/accounts/{ACCOUNT}/nonces", {}),
     ("orders_response", lambda c: c.orders(ACCOUNT), f"/v1/accounts/{ACCOUNT}/orders", {}),
     (
@@ -124,36 +113,6 @@ GETS: list[tuple[str, Callable[[RestClient], Awaitable[Any]], str, dict[str, str
         ),
         f"/v1/accounts/{ACCOUNT}/history",
         {"kind": "deposit,withdrawal"},
-    ),
-    (
-        "portfolio_response",
-        lambda c: c.portfolio(ACCOUNT, PortfolioRange("1w")),
-        f"/v1/accounts/{ACCOUNT}/portfolio",
-        {"range": "1w"},
-    ),
-    ("referral_summary", lambda c: c.referral(ACCOUNT), f"/v1/accounts/{ACCOUNT}/referral", {}),
-    (
-        "referees_response",
-        lambda c: c.referees(ACCOUNT),
-        f"/v1/accounts/{ACCOUNT}/referees",
-        {},
-    ),
-    ("referral_config", lambda c: c.referral_config(), "/v1/referral/config", {}),
-    ("referral_code", lambda c: c.referral_code("alice"), "/v1/referral/codes/alice", {}),
-    ("invite_code", lambda c: c.invite_code("K7Q2-MX9P"), "/v1/invite-codes/K7Q2-MX9P", {}),
-    ("vault_response", lambda c: c.vault(), "/v1/vault", {}),
-    (
-        "vault_account_response",
-        lambda c: c.vault_account(ACCOUNT),
-        f"/v1/vault/accounts/{ACCOUNT}",
-        {},
-    ),
-    ("leaderboard_response", lambda c: c.leaderboard(), "/v1/leaderboard", {}),
-    (
-        "leaderboard_response",
-        lambda c: c.leaderboard(1_700_000_000_000),
-        "/v1/leaderboard",
-        {"startTime": "1700000000000"},
     ),
 ]
 
@@ -178,14 +137,6 @@ def test_answers_are_typed() -> None:
     state = call(Server(fixture_bytes("account_state")), lambda c: c.account(ACCOUNT))
     assert isinstance(state, AccountState)
     assert state.address == fixture("account_state")["address"]
-    version = call(Server(fixture_bytes("api_version_response")), lambda c: c.api_version())
-    assert version == fixture("api_version_response")["apiVersion"]
-
-
-def test_path_segments_are_escaped() -> None:
-    server = Server(fixture_bytes("referral_code"))
-    call(server, lambda c: c.referral_code("a/b?c"))
-    assert server.last.url.raw_path == b"/v1/referral/codes/a%2Fb%3Fc"
 
 
 def test_invalid_addresses_are_refused_before_sending() -> None:
@@ -205,33 +156,6 @@ def test_base_url() -> None:
             RestClient(url)
 
 
-def test_invite_codes_posts_the_signed_request() -> None:
-    key = Account.create()
-    request = InviteCodesRequest.sign(key, InviteCodeAction.CREATE, key.address, ChainId.MAINNET)
-    server = Server(fixture_bytes("invite_codes_response"))
-    call(server, lambda c: c.invite_codes(request))
-    assert server.last.method == "POST"
-    assert server.last.url.path == "/v1/invite-codes/create"
-    assert json.loads(server.last.content) == request.to_json()
-
-
-def test_redeem_invite() -> None:
-    key = Account.create()
-    registration = Transaction.new(
-        key.address,
-        RegisterTradingKey(account=key.address, trading_key=Account.create().address, name="bot"),
-        ChainId.MAINNET,
-    ).sign(key)
-    server = Server(fixture_bytes("invite_redeem_response"))
-    response = call(server, lambda c: c.redeem_invite("alice", registration))
-    assert server.last.url.path == "/v1/invite/redeem"
-    assert json.loads(server.last.content) == {
-        "code": "alice",
-        "registration": registration.to_json(),
-    }
-    assert response.to_json() == fixture("invite_redeem_response")
-
-
 # ─── Transactions ────────────────────────────────────────────────────────────
 
 
@@ -245,7 +169,7 @@ def committed_outcome() -> dict[str, Any]:
 
 
 def test_submit_posts_the_request_and_returns_the_result() -> None:
-    signed = signed_deposit()
+    signed = signed_cancel()
     server = Server(json.dumps(committed_outcome()).encode())
     committed = call(server, lambda c: c.submit(signed))
     assert server.last.method == "POST"
@@ -274,7 +198,7 @@ def test_submit_failed_payload() -> None:
     }
     server = Server(json.dumps(failed).encode())
     with pytest.raises(TransactionFailedError) as raised:
-        call(server, lambda c: c.submit(signed_deposit()))
+        call(server, lambda c: c.submit(signed_cancel()))
     assert raised.value.code == ErrorCode.INSUFFICIENT_MARGIN
     assert raised.value.failed.hash == HASH
 
@@ -289,19 +213,9 @@ def test_submit_failed_payload() -> None:
 def test_submit_refused(name: str, status: int, code: ErrorCode) -> None:
     server = Server(fixture_bytes(name), status=status)
     with pytest.raises(ApiError) as raised:
-        call(server, lambda c: c.submit(signed_deposit()))
+        call(server, lambda c: c.submit(signed_cancel()))
     assert raised.value.code == code
     assert raised.value.status == status
-
-
-def test_transaction_lookup() -> None:
-    server = Server(json.dumps(committed_outcome()).encode())
-    committed = call(server, lambda c: c.transaction(HASH.upper().replace("0X", "0x")))
-    assert server.last.url.path == f"/v1/transactions/{HASH}"
-    assert isinstance(committed, CommittedTransaction)
-    for bad in ("0x1234", HASH[2:], HASH + "00"):
-        with pytest.raises(ValueError, match="hash"):
-            call(server, lambda c, bad=bad: c.transaction(bad))  # type: ignore[misc]
 
 
 # ─── Errors ──────────────────────────────────────────────────────────────────
@@ -352,9 +266,9 @@ def test_status_without_an_error_body(body: bytes, status: int) -> None:
         call(Server(body, status=status), lambda c: c.meta())
     assert raised.value.status == status
     with pytest.raises(HttpStatusError):
-        call(Server(body, status=status), lambda c: c.submit(signed_deposit()))
+        call(Server(body, status=status), lambda c: c.submit(signed_cancel()))
 
 
 def test_a_malformed_success_is_not_hidden() -> None:
     with pytest.raises(Exception, match="Expected"):
-        call(Server(b'{"apiVersion": "x"}'), lambda c: c.api_version())
+        call(Server(b'{"markets": 1}'), lambda c: c.meta())

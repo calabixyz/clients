@@ -156,15 +156,6 @@ pub struct TradingKeyView {
     pub name: String,
 }
 
-/// `GET /v1/accounts/:address/whitelisted`.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct WhitelistStatus {
-    pub address: Address,
-    /// Whether the account may trade: whitelisted, or joined with a code.
-    pub whitelisted: bool,
-}
-
 /// `GET /v1/accounts/:signer/nonces`. Nonces are per signer, not per account.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]

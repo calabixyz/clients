@@ -205,41 +205,6 @@
       "bcs": "0x01000000000000000000"
     },
     {
-      "type": "VaultDeposit",
-      "json": {
-        "amount": "1000"
-      },
-      "bcs": "0x0431303030"
-    },
-    {
-      "type": "VaultDeposit",
-      "json": {
-        "amount": "0.5"
-      },
-      "bcs": "0x03302e35"
-    },
-    {
-      "type": "VaultDeposit",
-      "json": {
-        "amount": "0.50"
-      },
-      "bcs": "0x04302e3530"
-    },
-    {
-      "type": "VaultDeposit",
-      "json": {
-        "amount": "0.000001"
-      },
-      "bcs": "0x08302e303030303031"
-    },
-    {
-      "type": "VaultDeposit",
-      "json": {
-        "amount": "12345678.123456789"
-      },
-      "bcs": "0x1231323334353637382e313233343536373839"
-    },
-    {
       "type": "AdjustIsolatedMargin",
       "json": {
         "account": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
@@ -247,20 +212,6 @@
         "amount": "-25.5"
       },
       "bcs": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb922660100000000000000052d32352e35"
-    },
-    {
-      "type": "VaultRequestWithdraw",
-      "json": {
-        "amount": "250.5"
-      },
-      "bcs": "0x053235302e35"
-    },
-    {
-      "type": "VaultRequestWithdraw",
-      "json": {
-        "amount": null
-      },
-      "bcs": "0x0130"
     },
     {
       "type": "RegisterTradingKey",
@@ -271,31 +222,6 @@
         "signatureChainId": 42161
       },
       "bcs": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb9226670997970c51812dc3a010c7d01b50e0d17dc79c80862c3b87420e29aa1b1a4000000000000"
-    },
-    {
-      "type": "SetReferralCode",
-      "json": {
-        "code": "alice"
-      },
-      "bcs": "0x05616c696365"
-    },
-    {
-      "type": "Payload",
-      "json": {
-        "vaultCompleteWithdraw": {
-          "withdrawalId": 7
-        }
-      },
-      "bcs": "0x120700000000000000"
-    },
-    {
-      "type": "Payload",
-      "json": {
-        "claimReferralRewards": {
-          "signatureChainId": 42161
-        }
-      },
-      "bcs": "0x14b1a4000000000000"
     }
   ]
 }

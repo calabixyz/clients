@@ -15,10 +15,8 @@ from calabi_client import ChainId, Transaction
 from calabi_client.tx import (
     PAYLOADS,
     AdjustIsolatedMargin,
-    BindReferrer,
     CancelByCloid,
     CancelOrders,
-    ClaimReferralRewards,
     CreateSubaccount,
     ModifyOrderSize,
     OrderRequest,
@@ -32,13 +30,9 @@ from calabi_client.tx import (
     SetLeverage,
     SetMarginMode,
     SetPositionTpSl,
-    SetReferralCode,
     SigningScheme,
     Transfer,
     Trigger,
-    VaultCompleteWithdraw,
-    VaultDeposit,
-    VaultRequestWithdraw,
     payload_from_json,
     payload_to_json,
 )
@@ -47,7 +41,6 @@ from calabi_client.types import MarginMode, OrderSide
 ACCOUNT = "0x276c57e99bc2cc04ebb73d055a489cec1b5859e6"
 OTHER = "0x40311e55f7770cc1de7330f7345ea87dac6d6ca8"
 TRADING_KEY = "0x8556b912b6430735c890dd9f78fd9e2604175774"
-REFERRER = "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
 NONCE = 1_760_100_000_123
 EXPIRES_AT = 1_760_100_030_123
 #: The `signatureChainId` the chain's golden vectors were signed with.
@@ -130,18 +123,6 @@ def samples() -> list[tuple[str, Payload]]:
                 signature_chain_id=SIGNATURE_CHAIN_ID,
             ),
         ),
-        (
-            "BindReferrer",
-            BindReferrer(referrer=REFERRER, signature_chain_id=SIGNATURE_CHAIN_ID),
-        ),
-        ("VaultDeposit", VaultDeposit(amount=Decimal(1000))),
-        ("VaultRequestWithdraw", VaultRequestWithdraw(amount=Decimal("250.5"))),
-        ("VaultCompleteWithdraw", VaultCompleteWithdraw(withdrawal_id=7)),
-        ("SetReferralCode", SetReferralCode(code="alice")),
-        (
-            "ClaimReferralRewards",
-            ClaimReferralRewards(signature_chain_id=SIGNATURE_CHAIN_ID),
-        ),
     ]
 
 
@@ -208,8 +189,8 @@ def test_malformed_bytes_are_refused() -> None:
         Transaction.from_signing_bytes(good[:37] + b"\x01" + good[38:])
     with pytest.raises(BcsError):
         Transaction.from_signing_bytes(good + b"\x00")
-    # 21 is the first index past the user payloads; 100 and up need a role.
-    for index in (21, 100):
+    # 15 is the first index past the user payloads; 100 and up need a role.
+    for index in (15, 100):
         with pytest.raises(BcsError, match="variant index"):
             Transaction.from_signing_bytes(good[:38] + bytes([index]) + good[39:])
 
@@ -222,7 +203,7 @@ def test_variant_index_is_the_declaration_order() -> None:
         assert index == payload.INDEX
 
 
-def test_eip712_payloads_are_the_seven_wallet_payloads() -> None:
+def test_eip712_payloads_are_the_five_wallet_payloads() -> None:
     eip712 = [p.KIND for _, p in samples() if p.SCHEME is SigningScheme.EIP712]
     assert eip712 == [
         "transfer",
@@ -230,8 +211,6 @@ def test_eip712_payloads_are_the_seven_wallet_payloads() -> None:
         "registerTradingKey",
         "revokeTradingKey",
         "renameTradingKey",
-        "bindReferrer",
-        "claimReferralRewards",
     ]
     for _, payload in samples():
         typed = envelope(payload).typed_data()
@@ -247,7 +226,7 @@ def test_a_signed_transaction_recovers_its_signer() -> None:
 
 def test_the_signature_covers_every_header_field() -> None:
     key = Account.create()
-    transaction = envelope(VaultDeposit(amount=Decimal(1)))
+    transaction = envelope(SetLeverage(account=ACCOUNT, market_id=1, leverage=Decimal(10)))
     signed = transaction.sign(key)
     for other in (
         Transaction(
@@ -283,13 +262,11 @@ def test_the_signature_covers_every_header_field() -> None:
 
 
 def test_decimals_keep_their_scale() -> None:
-    half = envelope(VaultDeposit(amount=Decimal("0.5"))).signing_bytes()
-    half_padded = envelope(VaultDeposit(amount=Decimal("0.50"))).signing_bytes()
+    def adjust(amount: str) -> bytes:
+        payload = AdjustIsolatedMargin(account=ACCOUNT, market_id=1, amount=Decimal(amount))
+        return envelope(payload).signing_bytes()
+
+    half = adjust("0.5")
+    half_padded = adjust("0.50")
     assert half != half_padded
     assert half_padded.hex().endswith("04302e3530")
-
-
-def test_whole_vault_withdrawal_signs_zero() -> None:
-    every_share = envelope(VaultRequestWithdraw(amount=None))
-    assert every_share.signing_bytes().hex().endswith("110130")
-    assert Transaction.from_signing_bytes(every_share.signing_bytes()) == every_share

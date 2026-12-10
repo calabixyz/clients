@@ -15,8 +15,6 @@ from calabi_client.chain import ChainId
 from calabi_client.tx.nonce import next_nonce, unix_ms
 from calabi_client.tx.payload import (
     PAYLOADS,
-    BindReferrer,
-    ClaimReferralRewards,
     Payload,
     RegisterTradingKey,
     RenameTradingKey,
@@ -176,13 +174,6 @@ class Transaction:
                 ("assetId", "uint64", payload.asset_id),
                 ("amount", "string", decimal_text(payload.amount)),
             ]
-        elif isinstance(payload, BindReferrer):
-            members = [
-                ("account", "address", self.account),
-                ("referrer", "address", payload.referrer),
-            ]
-        elif isinstance(payload, ClaimReferralRewards):
-            members = [("account", "address", self.account)]
         else:
             return None
 

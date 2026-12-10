@@ -12,10 +12,8 @@ from calabi_client import ChainId, SignedTransaction, Transaction
 from calabi_client.tx import (
     PAYLOADS,
     AdjustIsolatedMargin,
-    BindReferrer,
     CancelByCloid,
     CancelOrders,
-    ClaimReferralRewards,
     CreateSubaccount,
     Limit,
     LimitExecution,
@@ -33,14 +31,10 @@ from calabi_client.tx import (
     SetLeverage,
     SetMarginMode,
     SetPositionTpSl,
-    SetReferralCode,
     StopLoss,
     TakeProfit,
     Transfer,
     Trigger,
-    VaultCompleteWithdraw,
-    VaultDeposit,
-    VaultRequestWithdraw,
     payload_from_json,
     payload_to_json,
 )
@@ -54,7 +48,6 @@ decimals = st.builds(
     st.integers(-(10**30), 10**30),
     st.integers(0, 18),
 )
-nonzero_decimals = decimals.filter(lambda value: not value.is_zero())
 texts = st.text(max_size=40)
 
 executions = st.one_of(
@@ -137,12 +130,6 @@ STRATEGIES: dict[type[Any], st.SearchStrategy[Any]] = {
         name=texts,
         signature_chain_id=u64,
     ),
-    BindReferrer: st.builds(BindReferrer, referrer=addresses, signature_chain_id=u64),
-    VaultDeposit: st.builds(VaultDeposit, amount=decimals),
-    VaultRequestWithdraw: st.builds(VaultRequestWithdraw, amount=st.none() | nonzero_decimals),
-    VaultCompleteWithdraw: st.builds(VaultCompleteWithdraw, withdrawal_id=u64),
-    SetReferralCode: st.builds(SetReferralCode, code=texts),
-    ClaimReferralRewards: st.builds(ClaimReferralRewards, signature_chain_id=u64),
 }
 
 payloads = st.one_of(*(STRATEGIES[cls] for cls in PAYLOADS))

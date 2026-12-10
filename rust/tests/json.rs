@@ -6,14 +6,11 @@ use std::{fs, path::Path};
 
 use calabi_client::{
     ErrorCode, ErrorDetails, ExchangeErrorView, SignedTransaction,
-    invite::InviteRedeemRequest,
     types::{
-        AccountState, ApiVersionResponse, CandleBar, CandlesResponse, FeeTierView, FeesResponse, FillView,
-        FillsResponse, FundingPaymentView, FundingResponse, InviteCodeView, InviteCodesResponse, InviteRedeemResponse,
-        L2Book, LeaderboardResponse, LedgerResponse, MarketConfig, MarketState, MarketsResponse, MetaResponse,
-        OrderHistoryEntry, OrderView, OrdersResponse, PortfolioRange, PortfolioResponse, PositionView,
-        RefereesResponse, ReferralCodeView, ReferralConfigView, ReferralSummary, SignerNonces, TransactionOutcome,
-        VaultAccountResponse, VaultResponse, WhitelistStatus,
+        AccountState, CandleBar, CandlesResponse, FeeTierView, FeesResponse, FillView, FillsResponse,
+        FundingPaymentView, FundingResponse, L2Book, LedgerEntryKind, LedgerResponse, MarketConfig, MarketState,
+        MarketsResponse, MetaResponse, OrderHistoryEntry, OrderView, OrdersResponse, PositionView, SignerNonces,
+        TransactionOutcome,
     },
     ws::{AccountFrame, ClientMessage, OrderUpdateStatus, ServerMessage, StreamData, Subscription, Topic},
 };
@@ -37,7 +34,6 @@ fn round_trip<T: Serialize + DeserializeOwned>(name: &str) -> T {
 
 #[test]
 fn rest_responses() {
-    round_trip::<ApiVersionResponse>("api_version_response");
     round_trip::<MetaResponse>("meta_response");
     round_trip::<MarketConfig>("market_config");
     round_trip::<FeeTierView>("fee_tier");
@@ -50,7 +46,6 @@ fn rest_responses() {
     round_trip::<AccountState>("account_state");
     round_trip::<PositionView>("position_view");
     round_trip::<OrderView>("order_view");
-    round_trip::<WhitelistStatus>("whitelist_status");
     round_trip::<SignerNonces>("signer_nonces");
     round_trip::<SignerNonces>("signer_nonces_empty");
     round_trip::<OrdersResponse>("orders_response");
@@ -60,19 +55,6 @@ fn rest_responses() {
     round_trip::<FundingResponse>("funding_response");
     round_trip::<FundingPaymentView>("funding_payment_view");
     round_trip::<LedgerResponse>("ledger_response");
-    round_trip::<PortfolioResponse>("portfolio_response");
-    round_trip::<PortfolioResponse>("portfolio_response_no_account");
-    round_trip::<Vec<PortfolioRange>>("portfolio_ranges");
-    round_trip::<ReferralConfigView>("referral_config");
-    round_trip::<ReferralCodeView>("referral_code");
-    round_trip::<ReferralSummary>("referral_summary");
-    round_trip::<RefereesResponse>("referees_response");
-    round_trip::<InviteCodeView>("invite_code");
-    round_trip::<InviteCodesResponse>("invite_codes_response");
-    round_trip::<InviteRedeemResponse>("invite_redeem_response");
-    round_trip::<VaultResponse>("vault_response");
-    round_trip::<VaultAccountResponse>("vault_account_response");
-    round_trip::<LeaderboardResponse>("leaderboard_response");
 }
 
 #[test]
@@ -113,47 +95,11 @@ fn every_error_code_is_known() {
 #[test]
 fn requests_encode_as_the_server_expects() {
     let requests = round_trip::<Vec<SignedTransaction>>("transaction_requests");
-    assert_eq!(requests.len(), 21, "one request per user payload");
-    round_trip::<InviteRedeemRequest>("invite_redeem_request");
+    assert_eq!(requests.len(), 15, "one request per user payload");
     round_trip::<ClientMessage>("ws_client_subscribe");
     round_trip::<ClientMessage>("ws_client_unsubscribe");
     round_trip::<ClientMessage>("ws_client_ping");
     round_trip::<Vec<Subscription>>("ws_subscriptions");
-}
-
-#[test]
-fn invite_codes_request_encodes_as_the_server_expects() {
-    use alloy_primitives::{Signature, hex};
-    use calabi_client::invite::{InviteCodeAction, request_message};
-
-    // The fixture's signature is a placeholder; only the field layout is checked.
-    let json = fixture("invite_codes_request");
-    let wallet = json["wallet"].as_str().unwrap().parse().unwrap();
-    let code = json["code"].as_str();
-    let issued_at = json["issuedAt"].as_u64().unwrap();
-    let signer = calabi_client::PrivateKeySigner::random();
-    let request = calabi_client::invite::InviteCodesRequest::sign(
-        &signer,
-        InviteCodeAction::Cancel,
-        wallet,
-        code,
-        calabi_client::ChainId::Mainnet,
-        issued_at,
-    )
-    .unwrap();
-    let mut encoded = serde_json::to_value(&request).unwrap();
-    encoded["signature"] = json["signature"].clone();
-    assert_eq!(encoded, json);
-
-    let message = request_message(
-        InviteCodeAction::Cancel,
-        wallet,
-        code,
-        calabi_client::ChainId::Mainnet,
-        issued_at,
-    );
-    let signature = Signature::try_from(hex::decode(&request.signature).unwrap().as_slice()).unwrap();
-    assert_eq!(signature.recover_address_from_msg(message).unwrap(), signer.address());
 }
 
 #[test]
@@ -210,4 +156,11 @@ fn topics_match_subscriptions() {
         .to_string(),
         "l2Book::1::10"
     );
+}
+
+/// A ledger kind this crate does not list decodes as `Other`.
+#[test]
+fn unknown_ledger_kind_is_other() {
+    let kind: LedgerEntryKind = serde_json::from_str("\"someNewKind\"").unwrap();
+    assert_eq!(kind, LedgerEntryKind::Other);
 }
