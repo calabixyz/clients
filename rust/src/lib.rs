@@ -56,6 +56,3 @@ pub use ws::WsClient;
 
 /// `Result` with this crate's [`Error`].
 pub type Result<T, E = Error> = std::result::Result<T, E>;
-
-/// The exchange API version (`GET /v1/version`) this crate implements.
-pub const API_VERSION: u32 = 20;

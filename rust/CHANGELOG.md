@@ -2,7 +2,7 @@
 
 ## [0.1.0] — unreleased
 
-First release, for exchange API version 20.
+First release, tested against exchange API version 21.
 
 ### Added
 

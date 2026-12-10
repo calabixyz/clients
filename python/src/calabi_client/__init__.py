@@ -40,11 +40,7 @@ from calabi_client.ws import WsClient
 
 __version__ = "0.1.0"
 
-#: The exchange API version (`GET /v1/version`) this package implements.
-API_VERSION = 20
-
 __all__ = [
-    "API_VERSION",
     "MAINNET_REST_URL",
     "MAINNET_WS_URL",
     "ApiError",
