@@ -13,10 +13,16 @@ static LAST: AtomicU64 = AtomicU64::new(0);
 /// same key must not use this counter alone.
 pub fn next() -> u64 {
     let now = unix_ms();
-    let previous = LAST
-        .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |last| Some(now.max(last + 1)))
-        .unwrap_or_else(|last| last);
-    now.max(previous + 1)
+    // Not `fetch_update`: Rust 1.100 deprecates it, and its replacement
+    // `try_update` is newer than this crate's `rust-version`.
+    let mut last = LAST.load(Ordering::Relaxed);
+    loop {
+        let nonce = now.max(last + 1);
+        match LAST.compare_exchange_weak(last, nonce, Ordering::Relaxed, Ordering::Relaxed) {
+            Ok(_) => return nonce,
+            Err(current) => last = current,
+        }
+    }
 }
 
 pub(crate) fn unix_ms() -> u64 {
