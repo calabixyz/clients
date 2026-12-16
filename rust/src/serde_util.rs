@@ -23,6 +23,39 @@ pub(crate) mod address {
     }
 }
 
+/// A decimal in canonical plain form (no trailing fractional zeros, no `-0`),
+/// as a string in both JSON and BCS.
+pub(crate) mod decimal {
+    use rust_decimal::Decimal;
+    use serde::{Deserialize, Deserializer, Serializer, de::Error};
+
+    pub(crate) fn canonical(value: Decimal) -> Decimal {
+        if value.is_zero() {
+            Decimal::ZERO
+        } else {
+            value.normalize()
+        }
+    }
+
+    pub(crate) fn serialize<S: Serializer>(value: &Decimal, serializer: S) -> Result<S::Ok, S::Error> {
+        rust_decimal::serde::str::serialize(&canonical(*value), serializer)
+    }
+
+    pub(crate) fn deserialize<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Decimal, D::Error> {
+        if deserializer.is_human_readable() {
+            rust_decimal::serde::str::deserialize(deserializer).map(canonical)
+        } else {
+            let text = String::deserialize(deserializer)?;
+            let value: Decimal = text.parse().map_err(D::Error::custom)?;
+            let normalized = canonical(value);
+            if text != normalized.to_string() {
+                return Err(D::Error::custom(format!("decimal is not canonical: {text:?}")));
+            }
+            Ok(normalized)
+        }
+    }
+}
+
 /// A signature as `0x` followed by 65 bytes of hex (`r ‖ s ‖ v`).
 pub(crate) mod signature {
     use alloy_primitives::{Signature, hex};

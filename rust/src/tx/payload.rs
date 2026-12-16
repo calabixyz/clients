@@ -109,9 +109,8 @@ impl_into_payload!(
     RenameTradingKey,
 );
 
-// Decimals are strings in JSON and in BCS. The chain signs the string as sent,
-// so `"0.5"` and `"0.50"` are different payloads; `Decimal` keeps the scale it
-// was built with.
+// Decimals are strings in JSON and in BCS, written in canonical plain form
+// (no trailing fractional zeros, no `-0`): `0.50` is signed and sent as `0.5`.
 
 // ─── Orders ──────────────────────────────────────────────────────────────────
 
@@ -135,7 +134,7 @@ pub struct OrderRequest {
     pub market_id: MarketId,
     pub side: OrderSide,
     /// Base units: a multiple of the lot size, at least the minimum size.
-    #[serde(with = "rust_decimal::serde::str")]
+    #[serde(with = "serde_util::decimal")]
     pub size: Decimal,
     pub order_type: OrderType,
     /// Must be `ioc` for a market order, and for a trigger order with a
@@ -240,11 +239,11 @@ impl OrderRequest {
 #[serde(rename_all = "camelCase", rename_all_fields = "camelCase", deny_unknown_fields)]
 pub enum OrderType {
     Market {
-        #[serde(with = "rust_decimal::serde::str")]
+        #[serde(with = "serde_util::decimal")]
         max_slippage: Decimal,
     },
     Limit {
-        #[serde(with = "rust_decimal::serde::str")]
+        #[serde(with = "serde_util::decimal")]
         price: Decimal,
     },
     StopLoss(Trigger),
@@ -256,7 +255,7 @@ pub enum OrderType {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct Trigger {
-    #[serde(with = "rust_decimal::serde::str")]
+    #[serde(with = "serde_util::decimal")]
     pub trigger_price: Decimal,
     pub execution: TriggerExecution,
 }
@@ -290,11 +289,11 @@ impl Trigger {
 #[serde(rename_all = "camelCase", rename_all_fields = "camelCase", deny_unknown_fields)]
 pub enum TriggerExecution {
     Market {
-        #[serde(with = "rust_decimal::serde::str")]
+        #[serde(with = "serde_util::decimal")]
         max_slippage: Decimal,
     },
     Limit {
-        #[serde(with = "rust_decimal::serde::str")]
+        #[serde(with = "serde_util::decimal")]
         price: Decimal,
     },
 }
@@ -305,7 +304,7 @@ pub enum TriggerExecution {
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct ModifyOrderSize {
     pub order_id: OrderId,
-    #[serde(with = "rust_decimal::serde::str")]
+    #[serde(with = "serde_util::decimal")]
     pub size: Decimal,
 }
 
@@ -380,7 +379,7 @@ pub struct AdjustIsolatedMargin {
     #[serde(with = "serde_util::address")]
     pub account: Address,
     pub market_id: MarketId,
-    #[serde(with = "rust_decimal::serde::str")]
+    #[serde(with = "serde_util::decimal")]
     pub amount: Decimal,
 }
 
@@ -391,7 +390,7 @@ pub struct SetLeverage {
     #[serde(with = "serde_util::address")]
     pub account: Address,
     pub market_id: MarketId,
-    #[serde(with = "rust_decimal::serde::str")]
+    #[serde(with = "serde_util::decimal")]
     pub leverage: Decimal,
 }
 
@@ -438,7 +437,7 @@ pub struct Transfer {
     #[serde(with = "serde_util::address")]
     pub to: Address,
     pub asset_id: AssetId,
-    #[serde(with = "rust_decimal::serde::str")]
+    #[serde(with = "serde_util::decimal")]
     pub amount: Decimal,
     /// See [`DEFAULT_SIGNATURE_CHAIN_ID`].
     pub signature_chain_id: u64,
@@ -463,7 +462,7 @@ impl Transfer {
 pub struct RequestWithdrawal {
     pub asset_id: AssetId,
     /// The total debit, bridge fee included. At most 6 decimal places.
-    #[serde(with = "rust_decimal::serde::str")]
+    #[serde(with = "serde_util::decimal")]
     pub amount: Decimal,
     /// See [`DEFAULT_SIGNATURE_CHAIN_ID`].
     pub signature_chain_id: u64,

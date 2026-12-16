@@ -15,7 +15,7 @@ use calabi_client::{
     },
     types::{MarginMode, OrderSide},
 };
-use rust_decimal::dec;
+use rust_decimal::{Decimal, dec};
 use serde::Deserialize;
 
 const ACCOUNT: Address = address!("276c57e99bc2cc04ebb73d055a489cec1b5859e6");
@@ -255,9 +255,10 @@ fn a_signed_transaction_recovers_its_signer() {
     }
 }
 
-/// The decimal string is signed as written: `0.50` is not `0.5`.
+/// Decimals are canonicalized on serialization and signing: trailing fractional
+/// zeros and `-0` are stripped so BCS, EIP-712 and JSON always agree.
 #[test]
-fn decimals_keep_their_scale() {
+fn decimals_are_canonicalized() {
     let adjust = |amount| {
         envelope(
             AdjustIsolatedMargin {
@@ -270,6 +271,102 @@ fn decimals_keep_their_scale() {
     };
     let half = adjust(dec!(0.5));
     let half_padded = adjust(dec!(0.50));
-    assert_ne!(half.signing_bytes().unwrap(), half_padded.signing_bytes().unwrap());
-    assert!(hex::encode(half_padded.signing_bytes().unwrap()).ends_with("04302e3530"));
+    let half_new = adjust(Decimal::new(50, 2));
+    assert_eq!(half.signing_bytes().unwrap(), half_padded.signing_bytes().unwrap());
+    assert_eq!(half.signing_bytes().unwrap(), half_new.signing_bytes().unwrap());
+    assert_eq!(half.signing_hash().unwrap(), half_padded.signing_hash().unwrap());
+    assert!(hex::encode(half_padded.signing_bytes().unwrap()).ends_with("03302e35"));
+    assert_eq!(
+        serde_json::to_value(&half_padded.payload).unwrap(),
+        serde_json::json!({
+            "adjustIsolatedMargin": {
+                "account": ACCOUNT,
+                "marketId": 1,
+                "amount": "0.5",
+            }
+        })
+    );
+
+    let hundred = adjust(dec!(100));
+    let hundred_padded = adjust(dec!(100.00));
+    assert_eq!(
+        hundred.signing_bytes().unwrap(),
+        hundred_padded.signing_bytes().unwrap()
+    );
+    assert_eq!(
+        serde_json::to_value(&hundred_padded.payload).unwrap()["adjustIsolatedMargin"]["amount"],
+        "100"
+    );
+
+    let zero = adjust(Decimal::ZERO);
+    let zero_padded = adjust(dec!(0.000));
+    let neg_zero = adjust(-Decimal::ZERO);
+    assert_eq!(zero.signing_bytes().unwrap(), zero_padded.signing_bytes().unwrap());
+    assert_eq!(zero.signing_bytes().unwrap(), neg_zero.signing_bytes().unwrap());
+    assert_eq!(
+        serde_json::to_value(&neg_zero.payload).unwrap()["adjustIsolatedMargin"]["amount"],
+        "0"
+    );
+
+    // Non-canonical BCS decimal bytes are rejected on decode.
+    let mut non_canonical_bytes = half.signing_bytes().unwrap();
+    let len = non_canonical_bytes.len();
+    non_canonical_bytes.truncate(len - 4);
+    non_canonical_bytes.extend_from_slice(&[4, b'0', b'.', b'5', b'0']);
+    assert!(Transaction::from_signing_bytes(&non_canonical_bytes).is_err());
+
+    // EIP-712 payloads canonicalize amounts in typed data, BCS and JSON alike.
+    let withdraw = envelope(
+        RequestWithdrawal {
+            signature_chain_id: SIGNATURE_CHAIN_ID,
+            ..RequestWithdrawal::usdc(dec!(2.5))
+        }
+        .into(),
+    );
+    let withdraw_padded = envelope(
+        RequestWithdrawal {
+            signature_chain_id: SIGNATURE_CHAIN_ID,
+            ..RequestWithdrawal::usdc(dec!(2.50))
+        }
+        .into(),
+    );
+    assert_eq!(
+        withdraw.signing_hash().unwrap(),
+        withdraw_padded.signing_hash().unwrap()
+    );
+    assert_eq!(
+        withdraw.signing_bytes().unwrap(),
+        withdraw_padded.signing_bytes().unwrap()
+    );
+    assert_eq!(
+        serde_json::to_value(&withdraw_padded.payload).unwrap()["requestWithdrawal"]["amount"],
+        "2.5"
+    );
+
+    let transfer = envelope(
+        Transfer {
+            signature_chain_id: SIGNATURE_CHAIN_ID,
+            ..Transfer::usdc(ACCOUNT, OTHER, dec!(100))
+        }
+        .into(),
+    );
+    let transfer_padded = envelope(
+        Transfer {
+            signature_chain_id: SIGNATURE_CHAIN_ID,
+            ..Transfer::usdc(ACCOUNT, OTHER, dec!(100.00))
+        }
+        .into(),
+    );
+    assert_eq!(
+        transfer.signing_hash().unwrap(),
+        transfer_padded.signing_hash().unwrap()
+    );
+    assert_eq!(
+        transfer.signing_bytes().unwrap(),
+        transfer_padded.signing_bytes().unwrap()
+    );
+    assert_eq!(
+        serde_json::to_value(&transfer_padded.payload).unwrap()["transfer"]["amount"],
+        "100"
+    );
 }

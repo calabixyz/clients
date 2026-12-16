@@ -36,9 +36,25 @@ def address_bytes(value: str) -> bytes:
     return bytes.fromhex(address(value)[2:])
 
 
+def _canonical(value: Decimal) -> Decimal:
+    """`value` with trailing fractional zeros removed; zero is `Decimal(0)`."""
+    if value.is_zero():
+        return Decimal(0)
+    sign, digits, exponent = value.as_tuple()
+    assert isinstance(exponent, int)
+    if exponent < 0:
+        end = len(digits)
+        while exponent < 0 and end > 0 and digits[end - 1] == 0:
+            end -= 1
+            exponent += 1
+        return Decimal((sign, digits[:end], exponent))
+    return value
+
+
 def decimal(value: DecimalLike) -> Decimal:
-    """A finite `Decimal`. Keeps the scale it is written with: `"0.50"` stays
-    `0.50`."""
+    """A finite `Decimal` in canonical form (no trailing fractional zeros, no
+    `-0`). `"0.50"` becomes `0.5`, `"100.00"` becomes `100`, `"0.000"` becomes
+    `0`."""
     if isinstance(value, bool | float):
         raise TypeError(f"a decimal cannot be a {type(value).__name__}: use Decimal or str")
     if isinstance(value, Decimal):
@@ -54,11 +70,12 @@ def decimal(value: DecimalLike) -> Decimal:
         raise ValueError(f"a decimal must be finite, got {result}")
     if result.is_zero() and result.is_signed():
         raise ValueError("a decimal cannot be negative zero")
-    return result
+    return _canonical(result)
 
 
 def decimal_text(value: Decimal) -> str:
-    """The digits the chain signs: plain notation, never an exponent, with the
-    scale of `value`. `Decimal("0.50")` gives `"0.50"`, `Decimal("1E+3")`
-    gives `"1000"`."""
-    return format(value, "f")
+    """The digits the chain signs: canonical plain notation, never an exponent,
+    with no trailing fractional zeros and no `-0`. `Decimal("0.50")` gives
+    `"0.5"`, `Decimal("100.00")` gives `"100"`, `Decimal("0.000")` gives `"0"`,
+    `Decimal("1E+3")` gives `"1000"`, `Decimal("1E-7")` gives `"0.0000001"`."""
+    return format(decimal(value), "f")

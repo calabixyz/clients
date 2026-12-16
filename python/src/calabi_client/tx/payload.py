@@ -89,7 +89,7 @@ def _read_decimal(deserializer: Deserializer) -> Decimal:
     text = deserializer.str()
     value = decimal(text)
     if decimal_text(value) != text:
-        raise ValueError(f"decimal is not in plain notation: {text!r}")
+        raise ValueError(f"decimal is not in canonical plain notation: {text!r}")
     return value
 
 

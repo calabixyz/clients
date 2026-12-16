@@ -62,24 +62,39 @@ def test_non_decimals_are_refused(value: Any) -> None:
 @pytest.mark.parametrize(
     ("value", "text"),
     [
-        ("0.50", "0.50"),
+        ("0.50", "0.5"),
         ("0.5", "0.5"),
+        ("100.00", "100"),
         (Decimal("1E+3"), "1000"),
         (Decimal("1E-7"), "0.0000001"),
         (25, "25"),
         ("-25.5", "-25.5"),
+        ("-25.50", "-25.5"),
         ("0", "0"),
-        ("0.000", "0.000"),
+        ("0.000", "0"),
     ],
 )
-def test_decimals_keep_their_text(value: Any, text: str) -> None:
+def test_decimals_are_canonical(value: Any, text: str) -> None:
     assert decimal_text(decimal(value)) == text
+    if isinstance(value, Decimal):
+        assert decimal_text(value) == text
 
 
-def test_bcs_decimals_must_be_plain() -> None:
-    """A signed decimal is the digits as written. Exponent notation never
-    comes from the chain, so it is refused on decode."""
-    for text in ("1E+3", "1e3", " 1", "+1", "NaN"):
+def test_decimal_text_canonicalizes_raw_decimals_and_refuses_negative_zero() -> None:
+    assert decimal_text(Decimal("0.50")) == "0.5"
+    assert decimal_text(Decimal("100.00")) == "100"
+    assert decimal_text(Decimal("0.000")) == "0"
+    with pytest.raises(ValueError, match="decimal"):
+        decimal_text(Decimal("-0"))
+    with pytest.raises(ValueError, match="decimal"):
+        decimal_text(Decimal("-0.00"))
+
+
+def test_bcs_decimals_must_be_canonical() -> None:
+    """A signed decimal is canonical plain digits. Exponents, trailing
+    fractional zeros and `-0` never come from the chain, so they are refused on
+    decode."""
+    for text in ("1E+3", "1e3", " 1", "+1", "NaN", "0.50", "100.0", "0.000", "-0", "02.5"):
         serializer = Serializer()
         serializer.u64(0)  # asset id
         serializer.str(text)

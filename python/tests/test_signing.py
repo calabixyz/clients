@@ -261,12 +261,70 @@ def test_the_signature_covers_every_header_field() -> None:
         assert other.with_signature(signed.signature).signer() != key.address.lower()
 
 
-def test_decimals_keep_their_scale() -> None:
-    def adjust(amount: str) -> bytes:
+def test_decimals_are_canonicalized() -> None:
+    def adjust(amount: str) -> Transaction:
         payload = AdjustIsolatedMargin(account=ACCOUNT, market_id=1, amount=Decimal(amount))
-        return envelope(payload).signing_bytes()
+        return envelope(payload)
 
     half = adjust("0.5")
     half_padded = adjust("0.50")
-    assert half != half_padded
-    assert half_padded.hex().endswith("04302e3530")
+    assert half.signing_bytes() == half_padded.signing_bytes()
+    assert half.signing_hash() == half_padded.signing_hash()
+    assert payload_to_json(half_padded.payload) == {
+        "adjustIsolatedMargin": {"account": ACCOUNT, "marketId": 1, "amount": "0.5"}
+    }
+    assert half_padded.signing_bytes().hex().endswith("03302e35")
+
+    hundred = adjust("100")
+    hundred_padded = adjust("100.00")
+    assert hundred.signing_bytes() == hundred_padded.signing_bytes()
+    assert payload_to_json(hundred_padded.payload) == {
+        "adjustIsolatedMargin": {"account": ACCOUNT, "marketId": 1, "amount": "100"}
+    }
+
+    zero = adjust("0")
+    zero_padded = adjust("0.000")
+    assert zero.signing_bytes() == zero_padded.signing_bytes()
+    assert payload_to_json(zero_padded.payload) == {
+        "adjustIsolatedMargin": {"account": ACCOUNT, "marketId": 1, "amount": "0"}
+    }
+
+    withdraw = envelope(
+        RequestWithdrawal(amount=Decimal("2.5"), signature_chain_id=SIGNATURE_CHAIN_ID)
+    )
+    withdraw_padded = envelope(
+        RequestWithdrawal(amount=Decimal("2.50"), signature_chain_id=SIGNATURE_CHAIN_ID)
+    )
+    assert withdraw.typed_data() == withdraw_padded.typed_data()
+    assert withdraw.signing_hash() == withdraw_padded.signing_hash()
+    assert payload_to_json(withdraw_padded.payload) == {
+        "requestWithdrawal": {"assetId": 0, "amount": "2.5", "signatureChainId": SIGNATURE_CHAIN_ID}
+    }
+
+    transfer = envelope(
+        Transfer(
+            from_=ACCOUNT,
+            to=OTHER,
+            amount=Decimal("100"),
+            signature_chain_id=SIGNATURE_CHAIN_ID,
+        )
+    )
+    transfer_padded = envelope(
+        Transfer(
+            from_=ACCOUNT,
+            to=OTHER,
+            amount=Decimal("100.00"),
+            signature_chain_id=SIGNATURE_CHAIN_ID,
+        )
+    )
+    assert transfer.typed_data() == transfer_padded.typed_data()
+    assert transfer.signing_hash() == transfer_padded.signing_hash()
+    assert payload_to_json(transfer_padded.payload) == {
+        "transfer": {
+            "from": ACCOUNT,
+            "to": OTHER,
+            "assetId": 0,
+            "amount": "100",
+            "signatureChainId": SIGNATURE_CHAIN_ID,
+        }
+    }

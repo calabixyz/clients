@@ -197,7 +197,7 @@ mod eip712 {
     use alloy_sol_types::{Eip712Domain, SolStruct, eip712_domain, sol};
 
     use super::Transaction;
-    use crate::tx::Payload;
+    use crate::{serde_util, tx::Payload};
 
     sol! {
         struct RegisterTradingKey {
@@ -300,7 +300,7 @@ mod eip712 {
             Payload::RequestWithdrawal(p) => RequestWithdrawal {
                 account: tx.account,
                 assetId: p.asset_id,
-                amount: p.amount.to_string(),
+                amount: serde_util::decimal::canonical(p.amount).to_string(),
                 signatureChainId: p.signature_chain_id,
                 calabiChainId: calabi_chain_id,
                 nonce,
@@ -311,7 +311,7 @@ mod eip712 {
                 from: p.from,
                 to: p.to,
                 assetId: p.asset_id,
-                amount: p.amount.to_string(),
+                amount: serde_util::decimal::canonical(p.amount).to_string(),
                 signatureChainId: p.signature_chain_id,
                 calabiChainId: calabi_chain_id,
                 nonce,
