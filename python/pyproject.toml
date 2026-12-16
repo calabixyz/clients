@@ -35,7 +35,7 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/calabifi/clients"
+Repository = "https://github.com/calabixyz/clients"
 
 [dependency-groups]
 dev = [

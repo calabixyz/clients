@@ -1,12 +1,12 @@
 # Changelog
 
-## [0.1.1] — unreleased
+## [0.1.1] — 2026-12-16
 
 ### Removed
 
 - Old endpoints.
 
-## [0.1.0] — unreleased
+## [0.1.0] — 2026-12-10
 
 First release, tested against exchange API version 21.
 

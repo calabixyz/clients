@@ -6,7 +6,7 @@ rust-version = "1.88"
 description = "Rust client for the Calabi exchange: REST, WebSocket and transaction signing"
 license = "Apache-2.0"
 readme = "README.md"
-repository = "https://github.com/calabifi/clients"
+repository = "https://github.com/calabixyz/clients"
 keywords = ["calabi", "exchange", "trading", "perpetuals", "api"]
 categories = ["api-bindings", "cryptography::cryptocurrencies"]
 # The tests read `../testdata`, outside the crate: the package leaves them out.

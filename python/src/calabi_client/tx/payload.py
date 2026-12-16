@@ -937,8 +937,13 @@ class CreateSubaccount:
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class Transfer:
-    """Moves USDC between two exchange accounts of the same owner, such as the
-    master account and a subaccount. `from_` must be the envelope account."""
+    """Moves USDC from one exchange account to another: between the owner's
+    accounts, such as the master account and a subaccount, or to another
+    wallet's account. `from_` must be the envelope account.
+
+    Only the owner itself pays another wallet. A trading key gets
+    `signerNotAuthorizedForAccount`. A transfer cannot be reversed.
+    """
 
     from_: str
     to: str

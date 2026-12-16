@@ -424,8 +424,12 @@ pub struct CreateSubaccount {
 /// signs without a wallet can keep this value.
 pub const DEFAULT_SIGNATURE_CHAIN_ID: u64 = 0;
 
-/// Moves USDC between two exchange accounts of the same owner, such as the
-/// master account and a subaccount. `from` must be the envelope account.
+/// Moves USDC from one exchange account to another: between the owner's
+/// accounts, such as the master account and a subaccount, or to another
+/// wallet's account. `from` must be the envelope account.
+///
+/// Only the owner itself pays another wallet. A trading key gets
+/// `signerNotAuthorizedForAccount`. A transfer cannot be reversed.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct Transfer {
