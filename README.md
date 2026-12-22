@@ -44,4 +44,4 @@ The signed bytes are a 37-byte header, then the payload:
 
 ## License
 
-Apache-2.0. See [`LICENSE`](LICENSE).
+MIT. See [`LICENSE`](LICENSE).
